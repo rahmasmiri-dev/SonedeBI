@@ -1,1 +1,0 @@
-SELECT COUNT(*) AS Nb_Lignes FROM SA_SONEDE.dbo.Stg_Wael_Conso_Par_Usage;
