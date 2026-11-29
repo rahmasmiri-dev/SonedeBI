@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAXqe89EuW/0yN5Cd8pGZZ5gAAAAACAAAAAAAQZgAAAAEAACAAAABzwgIAZWotDhgRIMj0LDmj93qXgZhpLRxzn4fB2u1O3gAAAAAOgAAAAAIAACAAAAAI4JBsoKXp6AZhDZHZnWGKp0YElhCcyPsXnnVrHrnmrJAAAABAgM2u0gFlg+pN3CpKZf7mqkPkiwt+LWG+p7s8V3NL0hdDa6grxRWpV4ibpZKGobavqghG7+7uvfDqXkjUQObnSPWwqkpiM65VfVbi2z5Nd1IdPfIqgUvezY2Ns6vrEgihcBWP7Lay/VLMgFRtR2xhvsBE9uAE6UiDElca3qA5F4McAGMCEGYeobrmKQDAQflAAAAAFIut+xUfkdhEJdBTe9okQlIoYlGf1SbL5iGJ2XMWa2kHdFYynE38WvjvuNvILMe40DYQ998bkf22aqB1flzFVA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAXqe89EuW/0yN5Cd8pGZZ5gAAAAACAAAAAAAQZgAAAAEAACAAAAAJJpFAo1J4TXsIIthQir1yYMrlczewrwL2H41kgZ/7jwAAAAAOgAAAAAIAACAAAAAygo+01KMVMmuMrBGEyh81KAtYmqqcqaxI0b+yEkENV5AAAAAKUVqEHKByda4QLPJZBHR+V643pnvnoZE5k3c1a4Py+nQV/m6piIXZH5ADdhCeEP+eY8H9gquc14HmOpgq8l/QhS672eG9j2Dmodct5P+FriR2kjYaqdci93mX0/WQWHtz6ScWH8Y3+dEsJ5YLc5c2V/mf2SNXCNHP08tSy7OeOHJbvdTjv4BzaR4o5EumWeRAAAAAdg2mEeZH2EYLMOyJ1fGvY2IF1ElhS1tz2OuG2PtWsqUu78jmcmpS/e8eIVGYTw48GISokJoVgFjK0CET3kSGqw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -34,6 +34,7 @@
           <SSIS:Package SSIS:Name="STG_Melak_Branchements.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Ahlem_Abonnes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="DIM_Territoire.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="FAIT_Melak_Branchement.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -769,6 +770,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{4C89B312-5973-4463-B9A5-AC93133A55B2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="FAIT_Melak_Branchement.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{61EBCE26-5237-450C-9171-844C32B73451}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">FAIT_Melak_Branchement</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">77</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{8E02362C-88CA-4157-B5B9-405C9A363488}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
