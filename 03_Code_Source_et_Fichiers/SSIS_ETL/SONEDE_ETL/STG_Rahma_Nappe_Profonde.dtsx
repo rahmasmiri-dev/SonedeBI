@@ -1,0 +1,615 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 9:18:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2LT1TP5"
+  DTS:CreatorName="DESKTOP-2LT1TP5\pc-Rahma"
+  DTS:DTSID="{BFE536AE-1B92-477E-97BB-CFA4CBAD4A2E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{EEF5129D-281B-469D-9A94-BA5E37E9F9B4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{CB3DCE42-5BF7-42CF-B238-0C7260941C53}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-profonde.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Nappe Profonde"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{2D0AA881-B8F6-42B0-A088-C521251FB8E4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Nappe Profonde"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Nappe Profonde\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Nappe Profonde\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Nappe Profonde\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="19"
+                      lineageId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"nappe-profonde.xlsx"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"nappe-profonde.xlsx"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Nappe Profonde\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Nappe Profonde\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Nappe_Profonde]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Nappe Profonde\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="19"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nombre de puits]"
+                      cachedDataType="r8"
+                      cachedName="Nombre de puits"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Puits]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Nombre de puits]" />
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ressources (Mm3 )]"
+                      cachedDataType="r8"
+                      cachedName="Ressources (Mm3 )"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ressources_Mm3]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Ressources (Mm3 )]" />
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Exploitation (Mm3)]"
+                      cachedDataType="r8"
+                      cachedName="Exploitation (Mm3)"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Exploitation_Mm3]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Exploitation (Mm3)]" />
+                    <inputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Délégation]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Délégation"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Delegation]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Délégation]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="255"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Delegation]"
+                      dataType="wstr"
+                      length="255"
+                      name="Delegation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Puits]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Puits" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ressources_Mm3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Ressources_Mm3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Exploitation_Mm3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Exploitation_Mm3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Nappe Profonde\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="DFT - Nappe Profonde"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Année]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Délégation]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Délégation]"
+                      length="255"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Délégation]"
+                      name="Délégation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Nombre de puits]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Nombre de puits]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Nombre de puits]"
+                      name="Nombre de puits"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Ressources (Mm3 )]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Ressources (Mm3 )]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Ressources (Mm3 )]"
+                      name="Ressources (Mm3 )"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Exploitation (Mm3)]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Exploitation (Mm3)]"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].Columns[Exploitation (Mm3)]"
+                      name="Exploitation (Mm3)"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      dataType="r8"
+                      name="Année" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Délégation]"
+                      dataType="wstr"
+                      length="255"
+                      name="Délégation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Nombre de puits]"
+                      dataType="r8"
+                      name="Nombre de puits" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Ressources (Mm3 )]"
+                      dataType="r8"
+                      name="Ressources (Mm3 )" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel].ExternalColumns[Exploitation (Mm3)]"
+                      dataType="r8"
+                      name="Exploitation (Mm3)" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      name="Année" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Délégation]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Délégation]"
+                      name="Délégation" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Nombre de puits]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Nombre de puits]"
+                      name="Nombre de puits" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Ressources (Mm3 )]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Ressources (Mm3 )]"
+                      name="Ressources (Mm3 )" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Exploitation (Mm3)]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[Exploitation (Mm3)]"
+                      name="Exploitation (Mm3)" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Nappe Profonde.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - Nappe Profonde\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - Nappe Profonde\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Nappe Profonde.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Nappe Profonde\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Nappe Profonde\DFT - Nappe Profonde.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\DFT - Nappe Profonde"
+          TopLeft="90.7142859073927,29.8235293856232" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Nappe Profonde">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\DFT - Nappe Profonde\DFT - Nappe Profonde"
+          TopLeft="106.42857165513,66.5294117063903" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT - Nappe Profonde\Colonne dérivée"
+          TopLeft="115.714285960611,152.176470454847" />
+        <EdgeLayout
+          Id="Package\DFT - Nappe Profonde.Paths[Sortie de source Excel]"
+          TopLeft="195.47142880787,108.12941170639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.0470587484564"
+              Start="0,0"
+              End="0,36.5470587484564">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5470587484564" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Nappe Profonde\Destination OLE DB"
+          TopLeft="141.428571729636,231.705882149842" />
+        <EdgeLayout
+          Id="Package\DFT - Nappe Profonde.Paths[Sortie de colonne dérivée]"
+          TopLeft="192.914285960611,193.776470454847">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="33.7142857690248,37.9294116949953"
+              Start="0,0"
+              End="33.7142857690248,30.4294116949953">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.9647058474976" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.9647058474976"
+                    Point2="0,18.9647058474976"
+                    Point3="4,18.9647058474976" />
+                  <mssgle:LineSegment
+                    End="29.7142857690248,18.9647058474976" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.7142857690248,18.9647058474976"
+                    Point2="33.7142857690248,18.9647058474976"
+                    Point3="33.7142857690248,22.9647058474976" />
+                  <mssgle:LineSegment
+                    End="33.7142857690248,30.4294116949953" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Nappe Profonde\DFT - Nappe Profonde">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Nappe Profonde\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,884 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 9:55:58 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2LT1TP5"
+  DTS:CreatorName="DESKTOP-2LT1TP5\pc-Rahma"
+  DTS:DTSID="{03C62BFF-317D-44DD-B7E1-57843FA7659E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{8753F382-55C7-46B5-884A-DD4FDF43A507}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{50DA779A-5A51-42EA-ADE1-17EF8DEE2568}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Production"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{2783ECDE-CC47-4DA4-9498-CBB8DAAE4EFD}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Production"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Production\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Production\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Production\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="73"
+                      lineageId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Production\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Production\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Production]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Production\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="r8"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="73"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                    <inputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Source"
+                      externalMetadataColumnId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Eau]"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Source]" />
+                    <inputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_produit_million_m3]"
+                      cachedDataType="r8"
+                      cachedName="Volume_produit_million_m3"
+                      externalMetadataColumnId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume]"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Volume_produit_million_m3]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="10"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Eau]"
+                      dataType="wstr"
+                      length="100"
+                      name="Source_Eau" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume]"
+                      dataType="wstr"
+                      length="30"
+                      name="Volume" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Unite]"
+                      dataType="wstr"
+                      length="20"
+                      name="Unite" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Production\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Production\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Production\SRC - Production"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="SRC - Production"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Production\SRC - Production.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Annee]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Source]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Source]"
+                      name="Source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Volume_produit_million_m3]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Volume_produit_million_m3]"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[Volume_produit_million_m3]"
+                      name="Volume_produit_million_m3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F4]"
+                      name="F4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F5]"
+                      name="F5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F6]"
+                      name="F6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F7]"
+                      name="F7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F8]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F8]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F8]"
+                      name="F8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F9]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F9]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F9]"
+                      name="F9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F10]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F10]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F10]"
+                      name="F10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F11]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F11]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F11]"
+                      name="F11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F12]"
+                      name="F12"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F13]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F13]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F13]"
+                      name="F13"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F14]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F14]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F14]"
+                      name="F14"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F15]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F15]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F15]"
+                      name="F15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F16]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F16]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F16]"
+                      name="F16"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F17]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F17]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F17]"
+                      name="F17"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F18]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F18]"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].Columns[F18]"
+                      name="F18"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Annee]"
+                      dataType="r8"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Source]"
+                      dataType="wstr"
+                      length="255"
+                      name="Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[Volume_produit_million_m3]"
+                      dataType="r8"
+                      name="Volume_produit_million_m3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      name="F4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      name="F5" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      name="F6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      name="F7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      name="F8" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      name="F9" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      name="F10" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      name="F11" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      name="F12" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      name="F13" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      name="F14" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      name="F15" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      name="F16" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F17]"
+                      dataType="wstr"
+                      length="255"
+                      name="F17" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel].ExternalColumns[F18]"
+                      dataType="wstr"
+                      length="255"
+                      name="F18" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Annee]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Source]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Source]"
+                      name="Source" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Volume_produit_million_m3]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[Volume_produit_million_m3]"
+                      name="Volume_produit_million_m3" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      name="F4" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      name="F5" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      name="F6" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      name="F7" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F8]"
+                      name="F8" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F9]"
+                      name="F9" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F10]"
+                      name="F10" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F11]"
+                      name="F11" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      name="F12" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F13]"
+                      name="F13" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F14]"
+                      name="F14" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F15]"
+                      name="F15" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F16]"
+                      name="F16" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F17]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F17]"
+                      name="F17" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F18]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[F18]"
+                      name="F18" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Production\SRC - Production.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Production.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - Production\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - Production\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Production.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Production\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Production\SRC - Production.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\DFT - Production"
+          TopLeft="145.714286024473,81.0588234583606" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Production">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\DFT - Production\SRC - Production"
+          TopLeft="156.428571761567,94.0588234469656" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT - Production\Colonne dérivée"
+          TopLeft="77.142857307074,160.588235153356" />
+        <EdgeLayout
+          Id="Package\DFT - Production.Paths[Sortie de source Excel]"
+          TopLeft="235.228571761567,135.658823446966">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-80.8857144544928,24.9294117063903"
+              Start="0,0"
+              End="-80.8857144544928,17.4294117063903">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.46470585319513" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.46470585319513"
+                    Point2="0,12.4647058531951"
+                    Point3="-4,12.4647058531951" />
+                  <mssgle:LineSegment
+                    End="-76.8857144544928,12.4647058531951" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-76.8857144544928,12.4647058531951"
+                    Point2="-80.8857144544928,12.4647058531951"
+                    Point3="-80.8857144544928,16.4647058531951" />
+                  <mssgle:LineSegment
+                    End="-80.8857144544928,17.4294117063903" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Production\Destination OLE DB"
+          TopLeft="94.2857144864238,237.05882332162" />
+        <EdgeLayout
+          Id="Package\DFT - Production.Paths[Sortie de colonne dérivée]"
+          TopLeft="154.342857307074,202.188235153356">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.1428571793498,34.8705881682647"
+              Start="0,0"
+              End="25.1428571793498,27.3705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4352940841323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4352940841323"
+                    Point2="0,17.4352940841323"
+                    Point3="4,17.4352940841323" />
+                  <mssgle:LineSegment
+                    End="21.1428571793498,17.4352940841323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.1428571793498,17.4352940841323"
+                    Point2="25.1428571793498,17.4352940841323"
+                    Point3="25.1428571793498,21.4352940841323" />
+                  <mssgle:LineSegment
+                    End="25.1428571793498,27.3705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Production\SRC - Production">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Production\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,700 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 8:11:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2LT1TP5"
+  DTS:CreatorName="DESKTOP-2LT1TP5\pc-Rahma"
+  DTS:DTSID="{23FF3D46-D9ED-4627-A188-E688005AB63A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="STG_Rahma_Branchements"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{A37A2A69-2903-4A48-A506-49B75103F8C2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{5D34F42A-C033-431D-8A7F-16C7480296C0}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nombre_branchement-_2020.xls;Extended Properties=&quot;Excel 8.0;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{1A78FAB0-169F-453A-96E6-4755F1846EC9}"
+      DTS:ObjectName="Gestionnaire de connexions Excel 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nombre_branchement-_2020.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Branchements"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{BC22E2DF-41D4-49C5-9361-E70A41A86A3E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Branchements"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Branchements\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Branchements\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Branchements\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Annee]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="4"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"2020"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"2020"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="29"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"nombre_branchement-_2020.xlsx"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"nombre_branchement-_2020.xlsx"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Branchements\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Branchements\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Branchements]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Branchements\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="29"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[F1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F1"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F1]" />
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ENTREP#]"
+                      cachedDataType="r8"
+                      cachedName="ENTREP#"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Entrep]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[ENTREP#]" />
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SONEDE]"
+                      cachedDataType="r8"
+                      cachedName="SONEDE"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Sonede]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[SONEDE]" />
+                    <inputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[TOTAL]"
+                      cachedDataType="r8"
+                      cachedName="TOTAL"
+                      externalMetadataColumnId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Total]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[TOTAL]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="255"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
+                      dataType="wstr"
+                      length="255"
+                      name="District" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Entrep]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Entrep" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Sonede]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Sonede" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Total]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Total" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Branchements\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Branchements\SRC - Branchements 2020"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="SRC - Branchements 2020"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">'2020$'</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Branchements\SRC - Branchements 2020.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F1]"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F1]"
+                      name="F1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[ENTREP#]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[ENTREP#]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[ENTREP#]"
+                      name="ENTREP#"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[SONEDE]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[SONEDE]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[SONEDE]"
+                      name="SONEDE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[TOTAL]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[TOTAL]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[TOTAL]"
+                      name="TOTAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F5]"
+                      name="F5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F6]"
+                      name="F6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F7]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].Columns[F7]"
+                      name="F7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F1]"
+                      dataType="wstr"
+                      length="255"
+                      name="F1" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[ENTREP#]"
+                      dataType="r8"
+                      name="ENTREP#" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[SONEDE]"
+                      dataType="r8"
+                      name="SONEDE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[TOTAL]"
+                      dataType="r8"
+                      name="TOTAL" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      name="F5" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      name="F6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      dataType="r8"
+                      name="F7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F1]"
+                      name="F1" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ENTREP#]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ENTREP#]"
+                      name="ENTREP#" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[SONEDE]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[SONEDE]"
+                      name="SONEDE" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[TOTAL]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[TOTAL]"
+                      name="TOTAL" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      name="F5" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      name="F6" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      name="F7" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Branchements.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - Branchements\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - Branchements\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Branchements.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Branchements\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Branchements\SRC - Branchements 2020.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\DFT - Branchements"
+          TopLeft="115.714285960611,74.9411764048994" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Branchements">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\DFT - Branchements\SRC - Branchements 2020"
+          TopLeft="104.285714507711,58.8823528895638" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT - Branchements\Colonne dérivée"
+          TopLeft="143.571428877054,155.235293981577" />
+        <EdgeLayout
+          Id="Package\DFT - Branchements.Paths[Sortie de source Excel]"
+          TopLeft="205.085714507711,100.482352889564">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.6857143693432,54.7529410920135"
+              Start="0,0"
+              End="15.6857143693432,47.2529410920135">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.3764705460067" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.3764705460067"
+                    Point2="0,27.3764705460067"
+                    Point3="4,27.3764705460067" />
+                  <mssgle:LineSegment
+                    End="11.6857143693432,27.3764705460067" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.6857143693432,27.3764705460067"
+                    Point2="15.6857143693432,27.3764705460067"
+                    Point3="15.6857143693432,31.3764705460067" />
+                  <mssgle:LineSegment
+                    End="15.6857143693432,47.2529410920135" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Branchements\Destination OLE DB"
+          TopLeft="153.571428898342,241.647058611716" />
+        <EdgeLayout
+          Id="Package\DFT - Branchements.Paths[Sortie de colonne dérivée]"
+          TopLeft="220.771428877054,196.835293981577">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.0000000212873,44.811764630139"
+              Start="0,0"
+              End="18.0000000212873,37.311764630139">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.4058823150695" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.4058823150695"
+                    Point2="0,22.4058823150695"
+                    Point3="4,22.4058823150695" />
+                  <mssgle:LineSegment
+                    End="14.0000000212873,22.4058823150695" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.0000000212873,22.4058823150695"
+                    Point2="18.0000000212873,22.4058823150695"
+                    Point3="18.0000000212873,26.4058823150695" />
+                  <mssgle:LineSegment
+                    End="18.0000000212873,37.311764630139" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Branchements\SRC - Branchements 2020">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Branchements\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
