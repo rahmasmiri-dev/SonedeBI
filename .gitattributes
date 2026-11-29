@@ -26,3 +26,5 @@
 *.sln text
 *.csproj text
 *.config text
+
+*.csv -text
