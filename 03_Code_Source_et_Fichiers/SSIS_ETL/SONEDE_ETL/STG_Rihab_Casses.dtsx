@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rihab_Casses"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{9CD08DE3-F7B5-40D2-8B30-D0040DAE0B97}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{1112EF6F-023D-47CC-A09F-999C11685BE1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -137,6 +137,29 @@
                           description="Expression claire de colonne dérivée"
                           expressionType="Notify"
                           name="FriendlyExpression">FINDSTRING((DT_WSTR,100)Cle_Casse,"spontan",1) &gt; 0 ? (DT_WSTR,50)"spontanée" : (DT_WSTR,50)"provoquée"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,255)"casses.xlsx"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,255)"casses.xlsx"</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -265,6 +288,13 @@
                       cachedName="Origine"
                       externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Origine]"
                       lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Origine]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -732,17 +762,55 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="138.4,41.6"
-          Id="Package\Tâche de flux de données\Source Excel"
-          TopLeft="24.2857143374122,15.2941176336529" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Tâche de flux de données\Destination OLE DB"
-          TopLeft="189.485714614148,258.164705665178" />
-        <NodeLayout
           Size="261.6,41.6"
           Id="Package\Tâche de flux de données\Supprimer le tableau croisé dynamique"
           TopLeft="55.0000001170806,97.8823528553788" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Tâche de flux de données\Colonne dérivée"
+          TopLeft="74.4571430122361,170.52941161523" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB"
+          TopLeft="90.2000001170805,255.105882138447" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\Tâche de flux de données\Source Excel"
+          TopLeft="24.2857143374122,15.2941176336529" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie Unpivot]"
+          TopLeft="185.800000117081,139.482352855379">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-34.1428571048445,31.0470587598512"
+              Start="0,0"
+              End="-34.1428571048445,23.5470587598512">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.5235293799256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.5235293799256"
+                    Point2="0,15.5235293799256"
+                    Point3="-4,15.5235293799256" />
+                  <mssgle:LineSegment
+                    End="-30.1428571048445,15.5235293799256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.1428571048445,15.5235293799256"
+                    Point2="-34.1428571048445,15.5235293799256"
+                    Point3="-34.1428571048445,19.5235293799256" />
+                  <mssgle:LineSegment
+                    End="-34.1428571048445,23.5470587598512" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de source Excel]"
           TopLeft="93.4857143374122,56.8941176336529">
@@ -777,70 +845,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="154.4,41.6"
-          Id="Package\Tâche de flux de données\Colonne dérivée"
-          TopLeft="145.171428877054,168.235293970182" />
-        <EdgeLayout
-          Id="Package\Tâche de flux de données.Paths[Sortie Unpivot]"
-          TopLeft="185.800000117081,139.482352855379">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="36.5714287599738,28.7529411148035"
-              Start="0,0"
-              End="36.5714287599738,21.2529411148035">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.3764705574017" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.3764705574017"
-                    Point2="0,14.3764705574017"
-                    Point3="4,14.3764705574017" />
-                  <mssgle:LineSegment
-                    End="32.5714287599738,14.3764705574017" />
-                  <mssgle:CubicBezierSegment
-                    Point1="32.5714287599738,14.3764705574017"
-                    Point2="36.5714287599738,14.3764705574017"
-                    Point3="36.5714287599738,18.3764705574017" />
-                  <mssgle:LineSegment
-                    End="36.5714287599738,21.2529411148035" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
-          TopLeft="222.371428877054,209.835293970182">
+          TopLeft="151.657143012236,212.12941161523">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="52.3142857370937,48.3294116949953"
+              EndConnector="23.7428571048444,42.9764705232175"
               Start="0,0"
-              End="52.3142857370937,40.8294116949953">
+              End="23.7428571048444,35.4764705232175">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.1647058474976" />
+                    End="0,17.4882352616088" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,20.1647058474976"
-                    Point2="0,24.1647058474976"
-                    Point3="4,24.1647058474976" />
+                    Point1="0,17.4882352616088"
+                    Point2="0,21.4882352616088"
+                    Point3="4,21.4882352616088" />
                   <mssgle:LineSegment
-                    End="48.3142857370937,24.1647058474976" />
+                    End="19.7428571048444,21.4882352616088" />
                   <mssgle:CubicBezierSegment
-                    Point1="48.3142857370937,24.1647058474976"
-                    Point2="52.3142857370937,24.1647058474976"
-                    Point3="52.3142857370937,28.1647058474976" />
+                    Point1="19.7428571048444,21.4882352616088"
+                    Point2="23.7428571048444,21.4882352616088"
+                    Point3="23.7428571048444,25.4882352616088" />
                   <mssgle:LineSegment
-                    End="52.3142857370937,40.8294116949953" />
+                    End="23.7428571048444,35.4764705232175" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

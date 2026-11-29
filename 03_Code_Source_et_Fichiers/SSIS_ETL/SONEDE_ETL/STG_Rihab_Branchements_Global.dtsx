@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rihab_Branchements_Global"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{16E4ABEA-2744-4D86-969C-2B9F72722566}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{E7167E81-DC15-4BB5-82B7-2A97744729B6}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -62,6 +62,80 @@
         <pipeline
           version="1">
           <components>
+            <component
+              refId="Package\Tâche de flux de données\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,255)"branchements-global.xlsx"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,255)"branchements-global.xlsx"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
             <component
               refId="Package\Tâche de flux de données\Destination OLE DB"
               componentClassID="Microsoft.OLEDBDestination"
@@ -153,6 +227,13 @@
                       cachedName="annee"
                       externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       lineageId="Package\Tâche de flux de données\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[annee]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -511,13 +592,18 @@
           </components>
           <paths>
             <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+              endId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
               refId="Package\Tâche de flux de données.Paths[Sortie de source Excel]"
               endId="Package\Tâche de flux de données\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot]"
               name="Sortie de source Excel"
               startId="Package\Tâche de flux de données\Source Excel.Outputs[Sortie de source Excel]" />
             <path
               refId="Package\Tâche de flux de données.Paths[Sortie Unpivot]"
-              endId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              endId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
               name="Sortie Unpivot"
               startId="Package\Tâche de flux de données\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot]" />
           </paths>
@@ -550,25 +636,25 @@
         <NodeLayout
           Size="200,41.6"
           Id="Package\Tâche de flux de données"
-          TopLeft="151.057142959018,129.99999988605" />
+          TopLeft="61.7714284832378,138.411764584559" />
         <NodeLayout
           Size="244.8,41.6"
           Id="Package\Tâche d'exécution de requêtes SQL"
-          TopLeft="132.857143139961,46.6470587826415" />
+          TopLeft="43.5714286641809,49.7058823093721" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="253.15714304949,88.2470587826415">
+          TopLeft="163.871428573709,91.3058823093721">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,41.7529411034085"
+              EndConnector="0,47.105882275187"
               Start="0,0"
-              End="0,34.2529411034085">
+              End="0,39.605882275187">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.2529411034085" />
+                    End="0,39.605882275187" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -596,29 +682,7 @@
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Tâche de flux de données\Destination OLE DB"
-          TopLeft="76.3428572644993,184.294117485518" />
-        <EdgeLayout
-          Id="Package\Tâche de flux de données.Paths[Sortie Unpivot]"
-          TopLeft="164.385714385309,144.070588145475">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,40.2235293400431"
-              Start="0,0"
-              End="0,32.7235293400431">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,32.7235293400431" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="79.2000001277243,251.588235073591" />
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de source Excel]"
           TopLeft="102.057142927087,57.6588235153356">
@@ -645,6 +709,78 @@
                     Point3="65.1714285790312,26.4058823150695" />
                   <mssgle:LineSegment
                     End="65.1714285790312,37.3117646301391" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Tâche de flux de données\Colonne dérivée"
+          TopLeft="125.371428759974,181.235293958787" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie Unpivot]"
+          TopLeft="167.228571506118,144.070588145475">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.3428572538556,37.1647058133123"
+              Start="0,0"
+              End="35.3428572538556,29.6647058133123">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5823529066561" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5823529066561"
+                    Point2="0,18.5823529066561"
+                    Point3="4,18.5823529066561" />
+                  <mssgle:LineSegment
+                    End="31.3428572538556,18.5823529066561" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.3428572538556,18.5823529066561"
+                    Point2="35.3428572538556,18.5823529066561"
+                    Point3="35.3428572538556,22.5823529066561" />
+                  <mssgle:LineSegment
+                    End="35.3428572538556,29.6647058133123" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+          TopLeft="202.571428759974,222.835293958787">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-38.1714286322496,28.7529411148036"
+              Start="0,0"
+              End="-38.1714286322496,21.2529411148036">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.3764705574018" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.3764705574018"
+                    Point2="0,14.3764705574018"
+                    Point3="-4,14.3764705574018" />
+                  <mssgle:LineSegment
+                    End="-34.1714286322496,14.3764705574018" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-34.1714286322496,14.3764705574018"
+                    Point2="-38.1714286322496,14.3764705574018"
+                    Point3="-38.1714286322496,18.3764705574018" />
+                  <mssgle:LineSegment
+                    End="-38.1714286322496,21.2529411148036" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
