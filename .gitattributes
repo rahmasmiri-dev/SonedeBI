@@ -28,3 +28,5 @@
 *.config text
 
 *.csv -text
+
+*.csv -text
