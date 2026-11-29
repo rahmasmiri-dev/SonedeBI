@@ -1,0 +1,738 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 1:26:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-50OEDK2E"
+  DTS:CreatorName="LAPTOP-50OEDK2E\ksour"
+  DTS:DTSID="{A1E5A740-6881-4A04-8BC1-F106FAB61062}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="STG_Wael_Conso_Par_Usage"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{95714751-9B46-4918-8A3F-A89E82E48B2C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Excel_Usage]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{F04DC8E9-460F-478E-9A07-D6FC8EF75D9B}"
+      DTS:ObjectName="CM_Excel_Usage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ksour\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\consommation-eau-potable-par-usage-1.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Conso Par Usage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{65DFB9F3-76CE-40F3-B051-E7C706A43068}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Conso Par Usage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Conso Par Usage\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Wael_Conso_Par_Usage]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Commerce]"
+                      cachedDataType="r8"
+                      cachedName="Commerce"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Commerce]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Commerce]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[administration]"
+                      cachedDataType="r8"
+                      cachedName="administration"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Administration]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[administration]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Municipal]"
+                      cachedDataType="r8"
+                      cachedName="Municipal"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Municipal]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Municipal]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Industrie]"
+                      cachedDataType="r8"
+                      cachedName="Industrie"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Industrie]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Industrie]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Tourisme]"
+                      cachedDataType="r8"
+                      cachedName="Tourisme"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Tourisme]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Tourisme]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Usage]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Usage"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Usage]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Domestique-branché]"
+                      cachedDataType="r8"
+                      cachedName="Domestique-branché"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Branche]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-branché]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Domestique-non-branché]"
+                      cachedDataType="r8"
+                      cachedName="Domestique-non-branché"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Non_Branche]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-non-branché]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code-district]"
+                      cachedDataType="r8"
+                      cachedName="Code-district"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_District]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Code-district]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Divers]"
+                      cachedDataType="r8"
+                      cachedName="Divers"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Divers]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Divers]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
+                      dataType="wstr"
+                      length="100"
+                      name="District" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_District]"
+                      dataType="i4"
+                      name="Code_District" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Branche]"
+                      dataType="r8"
+                      name="Domestique_Branche" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Non_Branche]"
+                      dataType="r8"
+                      name="Domestique_Non_Branche" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Commerce]"
+                      dataType="r8"
+                      name="Commerce" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Administration]"
+                      dataType="r8"
+                      name="Administration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Municipal]"
+                      dataType="r8"
+                      name="Municipal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Industrie]"
+                      dataType="r8"
+                      name="Industrie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Tourisme]"
+                      dataType="r8"
+                      name="Tourisme" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Divers]"
+                      dataType="r8"
+                      name="Divers" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Conso Par Usage\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">'Consommation par usage$'</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Conso Par Usage\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Usage]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Usage]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Usage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Usage]"
+                      length="255"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Usage]"
+                      name="Usage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Code-district]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Code-district]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Code-district]"
+                      name="Code-district"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-branché]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Domestique-branché]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-branché]"
+                      name="Domestique-branché"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-non-branché]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Domestique-non-branché]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Domestique-non-branché]"
+                      name="Domestique-non-branché"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Commerce]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Commerce]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Commerce]"
+                      name="Commerce"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[administration]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[administration]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[administration]"
+                      name="administration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Municipal]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Municipal]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Municipal]"
+                      name="Municipal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Industrie]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Industrie]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Industrie]"
+                      name="Industrie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Tourisme]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Tourisme]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Tourisme]"
+                      name="Tourisme"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Divers]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Divers]"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Divers]"
+                      name="Divers"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      length="255"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[F12]"
+                      name="F12"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      dataType="r8"
+                      name="Année" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Usage]"
+                      dataType="wstr"
+                      length="255"
+                      name="Usage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Code-district]"
+                      dataType="r8"
+                      name="Code-district" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Domestique-branché]"
+                      dataType="r8"
+                      name="Domestique-branché" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Domestique-non-branché]"
+                      dataType="r8"
+                      name="Domestique-non-branché" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Commerce]"
+                      dataType="r8"
+                      name="Commerce" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[administration]"
+                      dataType="r8"
+                      name="administration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Municipal]"
+                      dataType="r8"
+                      name="Municipal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Industrie]"
+                      dataType="r8"
+                      name="Industrie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Tourisme]"
+                      dataType="r8"
+                      name="Tourisme" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Divers]"
+                      dataType="r8"
+                      name="Divers" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      name="F12" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      name="Année" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Usage]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Usage]"
+                      name="Usage" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Code-district]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Code-district]"
+                      name="Code-district" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Domestique-branché]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Domestique-branché]"
+                      name="Domestique-branché" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Domestique-non-branché]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Domestique-non-branché]"
+                      name="Domestique-non-branché" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Commerce]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Commerce]"
+                      name="Commerce" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[administration]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[administration]"
+                      name="administration" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Municipal]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Municipal]"
+                      name="Municipal" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Industrie]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Industrie]"
+                      name="Industrie" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Tourisme]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Tourisme]"
+                      name="Tourisme" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Divers]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Divers]"
+                      name="Divers" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      name="F12" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Conso Par Usage.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Truncate Usage"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{E489870A-8E85-4846-9EAD-C1288155F514}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Truncate Usage"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Wael_Conso_Par_Usage;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{04AA9A33-B77C-4027-8CC1-CA05121053AE}"
+      DTS:From="Package\SQL - Truncate Usage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT - Load Conso Par Usage" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="213.6,41.6"
+          Id="Package\DFT - Load Conso Par Usage"
+          TopLeft="280.714286311853,119.294117542493" />
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\SQL - Truncate Usage"
+          TopLeft="206.428571868004,49.705882309372" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="297.228571868004,91.305882309372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="90.2857144438491,27.9882352331209"
+              Start="0,0"
+              End="90.2857144438491,20.4882352331209">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.99411761656045" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.99411761656045"
+                    Point2="0,13.9941176165605"
+                    Point3="4,13.9941176165605" />
+                  <mssgle:LineSegment
+                    End="86.2857144438491,13.9941176165605" />
+                  <mssgle:CubicBezierSegment
+                    Point1="86.2857144438491,13.9941176165605"
+                    Point2="90.2857144438491,13.9941176165605"
+                    Point3="90.2857144438491,17.9941176165605" />
+                  <mssgle:LineSegment
+                    End="90.2857144438491,20.4882352331209" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Conso Par Usage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT - Load Conso Par Usage\Source Excel"
+          TopLeft="383.999994277954,42.9999993592501" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Conso Par Usage\Destination OLE DB"
+          TopLeft="376.999994382262,155.999997675419" />
+        <EdgeLayout
+          Id="Package\DFT - Load Conso Par Usage.Paths[Sortie de source Excel]"
+          TopLeft="453.199994277954,84.5999993592501">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.00000010430813,71.3999983161688"
+              Start="0,0"
+              End="9.00000010430813,63.8999983161688">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.6999991580844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.6999991580844"
+                    Point2="0,35.6999991580844"
+                    Point3="4,35.6999991580844" />
+                  <mssgle:LineSegment
+                    End="5.00000010430813,35.6999991580844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.00000010430813,35.6999991580844"
+                    Point2="9.00000010430813,35.6999991580844"
+                    Point3="9.00000010430813,39.6999991580844" />
+                  <mssgle:LineSegment
+                    End="9.00000010430813,63.8999983161688" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Conso Par Usage\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Conso Par Usage\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

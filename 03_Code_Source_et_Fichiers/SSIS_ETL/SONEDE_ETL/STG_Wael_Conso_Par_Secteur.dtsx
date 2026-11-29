@@ -1,0 +1,3026 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 3:59:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-50OEDK2E"
+  DTS:CreatorName="LAPTOP-50OEDK2E\ksour"
+  DTS:DTSID="{B3035F88-5B9C-4F17-A8F1-0DDDC25F1AB6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="STG_Wael_Conso_Par_Secteur"
+  DTS:PackageType="5"
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{8A744842-3D88-41F1-9B8E-B12BBA132E1D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Excel_Collectif]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{CCA7382C-6A05-4E8E-BC76-044A8DB818A6}"
+      DTS:ObjectName="CM_Excel_Collectif">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ksour\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\consommation-de-leau-potable-du-secteur-collectif-en-m3-par-an-par-abonne-1.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Excel_Domestique]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{405C16C9-8E97-472A-868F-4EB1CE5B4BFD}"
+      DTS:ObjectName="CM_Excel_Domestique">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ksour\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\consommation-de-leau-potable-du-secteur-domestique-en-m3-par-an-par-abonne.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Excel_Industriel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{07D2E6B9-754C-4172-A68F-968614FDEA9F}"
+      DTS:ObjectName="CM_Excel_Industriel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ksour\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\consommation-de-leau-potable-du-secteur-industriel-en-m3-par-an-par-abonne-1.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DF1D8929-ACCB-4912-B404-06F564FF1B1A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CCCDEEF5-C937-4106-8E86-C119474983C6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{23C8E1D6-0098-4BE1-A0E2-3334880D52CD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C2FAA743-2A7A-4F14-BE4C-568A06A72110}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Variable">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Collectif"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{c912a81a-8a84-4e72-bfc3-14fe26e82af5}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Collectif"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Collectif\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Wael_Conso_Collectif]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Collectif\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Secteur collectif]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Secteur collectif"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Collectif]"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Consommation_eau_potable_m3_par an_par abonné]"
+                      cachedDataType="r8"
+                      cachedName="Consommation_eau_potable_m3_par an_par abonné"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="50"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      dataType="wstr"
+                      length="100"
+                      name="Conso_M3_An_Abonne" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Collectif]"
+                      dataType="wstr"
+                      length="200"
+                      name="Secteur_Collectif" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Collectif\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Collectif\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[Secteur collectif]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Secteur collectif"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Lignes_Valides]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lignes_Valides"
+                  synchronousInputId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">![ISNULL](#{Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Année]}) &amp;&amp; ![ISNULL](#{Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]}) &amp;&amp; [TRIM]((DT_WSTR,255)#{Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]}) != ""</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL([Année]) &amp;&amp; !ISNULL([Secteur collectif]) &amp;&amp; TRIM((DT_WSTR,255)[Secteur collectif]) != ""</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Collectif\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Collectif\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Collectif\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Load Collectif\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Collectif\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Collectif\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Collectif\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Load Collectif\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Collectif\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Collectif\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Collectif]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Collectif]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Secteur collectif]"
+                      length="255"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]"
+                      name="Secteur collectif"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Consommation_eau_potable_m3_par an_par abonné]"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]"
+                      name="Consommation_eau_potable_m3_par an_par abonné"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      dataType="r8"
+                      name="Année" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Secteur collectif]"
+                      dataType="wstr"
+                      length="255"
+                      name="Secteur collectif" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Consommation_eau_potable_m3_par an_par abonné]"
+                      dataType="r8"
+                      name="Consommation_eau_potable_m3_par an_par abonné" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      name="Année" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Secteur collectif]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Secteur collectif]"
+                      name="Secteur collectif" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]"
+                      name="Consommation_eau_potable_m3_par an_par abonné" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Collectif.Paths[Lignes_Valides]"
+              endId="Package\DFT - Load Collectif\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Lignes_Valides"
+              startId="Package\DFT - Load Collectif\Fractionnement conditionnel.Outputs[Lignes_Valides]" />
+            <path
+              refId="Package\DFT - Load Collectif.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT - Load Collectif\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Load Collectif\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Load Collectif.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Load Collectif\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Load Collectif.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Load Collectif\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Domestique"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{CA5884D4-92BC-4D1C-87D8-00E2D739D32F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Domestique"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Domestique\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Wael_Conso_Domestique]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Domestique\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Conso_M3_An_Abonne]"
+                      cachedDataType="r8"
+                      cachedName="Conso_M3_An_Abonne"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[designation]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="designation"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Designation]"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[designation]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Designation]"
+                      dataType="wstr"
+                      length="200"
+                      name="Designation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="50"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      dataType="wstr"
+                      length="100"
+                      name="Conso_M3_An_Abonne" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Domestique\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Domestique\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[designation ]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="designation "
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Lignes_Valides]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lignes_Valides"
+                  synchronousInputId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">![ISNULL](#{Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]}) &amp;&amp; [TRIM]((DT_WSTR,255)#{Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]}) != ""</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL([designation ]) &amp;&amp; TRIM((DT_WSTR,255)[designation ]) != ""</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Domestique\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Domestique\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Domestique]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Domestique]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[designation ]"
+                      length="255"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]"
+                      name="designation "
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2002]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2002]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2002]"
+                      name="2002"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2003]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2003]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2003]"
+                      name="2003"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2004]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2004]"
+                      name="2004"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2005]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2005]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2005]"
+                      name="2005"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2006]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2006]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2006]"
+                      name="2006"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2007]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2007]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2007]"
+                      name="2007"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2008]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2008]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2008]"
+                      name="2008"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2009]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2009]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2009]"
+                      name="2009"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2010]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2010]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2010]"
+                      name="2010"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2011]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2011]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2011]"
+                      name="2011"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2012]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2012]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2012]"
+                      name="2012"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2013]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2013]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2013]"
+                      name="2013"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2014]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2014]"
+                      name="2014"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2015]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2015]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2015]"
+                      name="2015"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2016]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2016]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2016]"
+                      name="2016"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2017]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2017]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2017]"
+                      name="2017"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2018]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2018]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2018]"
+                      name="2018"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2019]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2019]"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2019]"
+                      name="2019"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[designation ]"
+                      dataType="wstr"
+                      length="255"
+                      name="designation " />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2002]"
+                      dataType="r8"
+                      name="2002" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2003]"
+                      dataType="r8"
+                      name="2003" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      dataType="r8"
+                      name="2004" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2005]"
+                      dataType="r8"
+                      name="2005" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2006]"
+                      dataType="r8"
+                      name="2006" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2007]"
+                      dataType="r8"
+                      name="2007" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2008]"
+                      dataType="r8"
+                      name="2008" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2009]"
+                      dataType="r8"
+                      name="2009" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2010]"
+                      dataType="r8"
+                      name="2010" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2011]"
+                      dataType="r8"
+                      name="2011" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2012]"
+                      dataType="r8"
+                      name="2012" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2013]"
+                      dataType="r8"
+                      name="2013" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      dataType="r8"
+                      name="2014" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2015]"
+                      dataType="r8"
+                      name="2015" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2016]"
+                      dataType="r8"
+                      name="2016" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2017]"
+                      dataType="r8"
+                      name="2017" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2018]"
+                      dataType="r8"
+                      name="2018" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[2019]"
+                      dataType="r8"
+                      name="2019" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[designation ]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[designation ]"
+                      name="designation " />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2002]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2002]"
+                      name="2002" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2003]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2003]"
+                      name="2003" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      name="2004" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2005]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2005]"
+                      name="2005" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2006]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2006]"
+                      name="2006" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2007]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2007]"
+                      name="2007" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2008]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2008]"
+                      name="2008" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2009]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2009]"
+                      name="2009" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2010]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2010]"
+                      name="2010" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2011]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2011]"
+                      name="2011" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2012]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2012]"
+                      name="2012" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2013]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2013]"
+                      name="2013" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      name="2014" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2015]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2015]"
+                      name="2015" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2016]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2016]"
+                      name="2016" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2017]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2017]"
+                      name="2017" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2018]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2018]"
+                      name="2018" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2019]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[2019]"
+                      name="2019" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique"
+              componentClassID="Microsoft.UnPivot"
+              contactInfo="Supprimer le tableau croisé dynamique;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Développe un flux de données non normalisé en une version plus normalisée. Les valeurs provenant de plusieurs colonnes d'un même enregistrement sont développées en plusieurs enregistrements dans une colonne unique. Par exemple, développez une table qui répertorie les résultats d'athlétisme avec une colonne pour chaque discipline en plusieurs enregistrements et une seule colonne de résultats."
+              name="Supprimer le tableau croisé dynamique">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot]"
+                  hasSideEffects="true"
+                  name="Entrée Unpivot">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2003]"
+                      cachedDataType="r8"
+                      cachedName="2003"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2003]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2003</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2017]"
+                      cachedDataType="r8"
+                      cachedName="2017"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2017]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2017</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2016]"
+                      cachedDataType="r8"
+                      cachedName="2016"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2016]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2016</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2015]"
+                      cachedDataType="r8"
+                      cachedName="2015"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2015]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2015</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2014]"
+                      cachedDataType="r8"
+                      cachedName="2014"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2014]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2014</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2013]"
+                      cachedDataType="r8"
+                      cachedName="2013"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2013]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2013</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2012]"
+                      cachedDataType="r8"
+                      cachedName="2012"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2012]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2012</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2011]"
+                      cachedDataType="r8"
+                      cachedName="2011"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2011]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2011</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2010]"
+                      cachedDataType="r8"
+                      cachedName="2010"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2010]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2010</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2009]"
+                      cachedDataType="r8"
+                      cachedName="2009"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2009]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2009</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2008]"
+                      cachedDataType="r8"
+                      cachedName="2008"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2008]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2008</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2007]"
+                      cachedDataType="r8"
+                      cachedName="2007"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2007]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2007</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2006]"
+                      cachedDataType="r8"
+                      cachedName="2006"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2006]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2006</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2005]"
+                      cachedDataType="r8"
+                      cachedName="2005"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2005]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2005</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2004]"
+                      cachedDataType="r8"
+                      cachedName="2004"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2004]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2004</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2002]"
+                      cachedDataType="r8"
+                      cachedName="2002"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2002]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2002</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2018]"
+                      cachedDataType="r8"
+                      cachedName="2018"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2018]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2018</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[2019]"
+                      cachedDataType="r8"
+                      cachedName="2019"
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[2019]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2019</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot].Columns[designation ]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="designation "
+                      lineageId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel].Columns[designation ]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[designation]}</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot]"
+                  name="Sortie Unpivot">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Annee]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Annee]"
+                      name="Annee">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">true</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]"
+                      name="Conso_M3_An_Abonne">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[designation]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[designation]"
+                      name="designation">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Domestique.Paths[Lignes_Valides]"
+              endId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Inputs[Entrée Unpivot]"
+              name="Lignes_Valides"
+              startId="Package\DFT - Load Domestique\Fractionnement conditionnel.Outputs[Lignes_Valides]" />
+            <path
+              refId="Package\DFT - Load Domestique.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Load Domestique\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Load Domestique\Source Excel.Outputs[Sortie de source Excel]" />
+            <path
+              refId="Package\DFT - Load Domestique.Paths[Sortie Unpivot]"
+              endId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie Unpivot"
+              startId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Industriel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{9BC40EA2-4FF0-40E4-9E4E-CAD520112922}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Industriel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Industriel\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Wael_Conso_Industriel]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Industriel\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Secteur industriel]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Secteur industriel"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Industriel]"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      cachedDataType="r8"
+                      cachedName="Consommation_eau_potable_m3_par_an_par_abonné"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="50"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Industriel]"
+                      dataType="wstr"
+                      length="200"
+                      name="Secteur_Industriel" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      dataType="wstr"
+                      length="100"
+                      name="Conso_M3_An_Abonne" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Industriel\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Industriel\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[Secteur industriel]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Secteur industriel"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Lignes_Valides]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lignes_Valides"
+                  synchronousInputId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">![ISNULL](#{Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Année]}) &amp;&amp; ![ISNULL](#{Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]}) &amp;&amp; [TRIM]((DT_WSTR,255)#{Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]}) != ""</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL([Année]) &amp;&amp; !ISNULL([Secteur industriel]) &amp;&amp; TRIM((DT_WSTR,255)[Secteur industriel]) != ""</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Industriel\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Industriel\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Industriel\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Load Industriel\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Industriel\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Industriel\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Industriel\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Load Industriel\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Industriel\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Industriel\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Industriel]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Industriel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Secteur industriel]"
+                      length="255"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]"
+                      name="Secteur industriel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      name="Consommation_eau_potable_m3_par_an_par_abonné"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      length="255"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[F4]"
+                      name="F4"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Année]"
+                      dataType="r8"
+                      name="Année" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Secteur industriel]"
+                      dataType="wstr"
+                      length="255"
+                      name="Secteur industriel" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      dataType="r8"
+                      name="Consommation_eau_potable_m3_par_an_par_abonné" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      name="F4" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Année]"
+                      name="Année" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Secteur industriel]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Secteur industriel]"
+                      name="Secteur industriel" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      dataType="r8"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
+                      name="Consommation_eau_potable_m3_par_an_par_abonné" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      name="F4" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Industriel.Paths[Lignes_Valides]"
+              endId="Package\DFT - Load Industriel\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Lignes_Valides"
+              startId="Package\DFT - Load Industriel\Fractionnement conditionnel.Outputs[Lignes_Valides]" />
+            <path
+              refId="Package\DFT - Load Industriel.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT - Load Industriel\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Load Industriel\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Load Industriel.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Load Industriel\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Load Industriel.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Load Industriel\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{E51DC327-61C0-44C9-B0C6-FE7FF9C7FFA0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?, @Rejected = 0, @Err = NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="SQL - Log Start"
+      DTS:DTSID="{CBB83AF8-B28F-4034-A81C-86C7E31C1809}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Truncate Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="SQL - Truncate Staging"
+      DTS:DTSID="{98280D5A-1BCB-4DEE-8668-E16AD77518C3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Truncate Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Wael_Conso_Industriel;&#xA;TRUNCATE TABLE dbo.Stg_Wael_Conso_Collectif;&#xA;TRUNCATE TABLE dbo.Stg_Wael_Conso_Domestique;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{9DB70AEF-86D4-467F-8B34-AD628AB69F98}"
+      DTS:From="Package\SQL - Log Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL - Truncate Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{F26BB3DF-47D2-4BA4-83EA-3BA44E24FE49}"
+      DTS:From="Package\SQL - Truncate Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT - Load Industriel" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{C27959F6-1193-4C8C-98BC-B54CB4B4A4D7}"
+      DTS:From="Package\DFT - Load Domestique"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL - Log End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{97E36FAA-5B20-4DD2-8FF1-46219D39EE98}"
+      DTS:From="Package\DFT - Load Industriel"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\DFT - Load Collectif" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{7C4CCC89-9766-4B61-AB8C-D279A83E3472}"
+      DTS:From="Package\DFT - Load Collectif"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\DFT - Load Domestique" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\DFT - Load Industriel"
+          TopLeft="36.2142855880819,152.852941126199" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\SQL - Log End"
+          TopLeft="130.000000276736,307.411764436424" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\SQL - Log Start"
+          TopLeft="35.5000000638622,5.5" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\SQL - Truncate Staging"
+          TopLeft="2.64285707291295,73.7352940841324" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="110.700000063862,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-14.0571429909492,26.6352940841324"
+              Start="0,0"
+              End="-14.0571429909492,19.1352940841324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.31764704206618" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.31764704206618"
+                    Point2="0,13.3176470420662"
+                    Point3="-4,13.3176470420662" />
+                  <mssgle:LineSegment
+                    End="-10.0571429909492,13.3176470420662" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-10.0571429909492,13.3176470420662"
+                    Point2="-14.0571429909492,13.3176470420662"
+                    Point3="-14.0571429909492,17.3176470420662" />
+                  <mssgle:LineSegment
+                    End="-14.0571429909492,19.1352940841324" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="96.6428570729129,115.335294084132">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.7714285151689,37.5176470420666"
+              Start="0,0"
+              End="28.7714285151689,30.0176470420666">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.7588235210333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.7588235210333"
+                    Point2="0,18.7588235210333"
+                    Point3="4,18.7588235210333" />
+                  <mssgle:LineSegment
+                    End="24.7714285151689,18.7588235210333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.7714285151689,18.7588235210333"
+                    Point2="28.7714285151689,18.7588235210333"
+                    Point3="28.7714285151689,22.7588235210333" />
+                  <mssgle:LineSegment
+                    End="28.7714285151689,30.0176470420666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load Collectif"
+          TopLeft="395.000000840851,171.294117496913" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="214.614285588082,173.652941126199">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="180.385715252769,18.4411763707139"
+              Start="0,0"
+              End="172.885715252769,18.4411763707139">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="86.1928576263847,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="86.1928576263847,0"
+                    Point2="90.1928576263847,0"
+                    Point3="90.1928576263847,4" />
+                  <mssgle:LineSegment
+                    End="90.1928576263847,14.4411763707139" />
+                  <mssgle:CubicBezierSegment
+                    Point1="90.1928576263847,14.4411763707139"
+                    Point2="90.1928576263847,18.4411763707139"
+                    Point3="94.1928576263847,18.4411763707139" />
+                  <mssgle:LineSegment
+                    End="172.885715252769,18.4411763707139" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\DFT - Load Domestique"
+          TopLeft="407.142858009557,299.564705630993" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="504.871429425204,212.894117496913">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,86.6705881340797"
+              Start="0,0"
+              End="0,79.1705881340797">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,79.1705881340797" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="407.142858009557,324.288235033708">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-131.542857732822,0"
+              Start="0,0"
+              End="-124.042857732822,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-124.042857732822,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Industriel">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT - Load Industriel\Source Excel"
+          TopLeft="237.142857647672,24.4705882138447" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\DFT - Load Industriel\Fractionnement conditionnel"
+          TopLeft="342.857143586996,180.470588077105" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Industriel\Nombre de lignes 1"
+          TopLeft="412.857143736007,258.470588008735" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DFT - Load Industriel\Nombre de lignes"
+          TopLeft="317.857143533777,116.235294015762" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Industriel\Destination OLE DB"
+          TopLeft="432.857143778582,313.105882115657" />
+        <EdgeLayout
+          Id="Package\DFT - Load Industriel.Paths[Nombre de lignes sortie 11]"
+          TopLeft="412.857143736007,279.270588008735">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.0000000425748,54.6352941069223"
+              Start="0,0"
+              End="12.5000000425748,54.6352941069223">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,50.6352941069223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,50.6352941069223"
+                    Point2="-22.5,54.6352941069223"
+                    Point3="-18.5,54.6352941069223" />
+                  <mssgle:LineSegment
+                    End="12.5000000425748,54.6352941069223" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Industriel.Paths[Nombre de lignes sortie 1]"
+          TopLeft="398.257143533777,157.835294015762">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50.6000000532185,22.6352940613423"
+              Start="0,0"
+              End="50.6000000532185,15.1352940613423">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.31764703067117" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.31764703067117"
+                    Point2="0,11.3176470306712"
+                    Point3="4,11.3176470306712" />
+                  <mssgle:LineSegment
+                    End="46.6000000532185,11.3176470306712" />
+                  <mssgle:CubicBezierSegment
+                    Point1="46.6000000532185,11.3176470306712"
+                    Point2="50.6000000532185,11.3176470306712"
+                    Point3="50.6000000532185,15.3176470306712" />
+                  <mssgle:LineSegment
+                    End="50.6000000532185,15.1352940613423" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Industriel.Paths[Lignes_Valides]"
+          TopLeft="448.857143586996,222.070588077105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="49.2000001490116,36.39999993163"
+              Start="0,0"
+              End="49.2000001490116,28.89999993163">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.199999965815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.199999965815"
+                    Point2="0,18.199999965815"
+                    Point3="4,18.199999965815" />
+                  <mssgle:LineSegment
+                    End="45.2000001490116,18.199999965815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45.2000001490116,18.199999965815"
+                    Point2="49.2000001490116,18.199999965815"
+                    Point3="49.2000001490116,22.199999965815" />
+                  <mssgle:LineSegment
+                    End="49.2000001490116,28.89999993163" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8.2425780504942,23.199999965815,65.68515625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Industriel.Paths[Sortie de source Excel]"
+          TopLeft="306.342857647672,66.0705882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="91.9142858861052,50.1647058019176"
+              Start="0,0"
+              End="91.9142858861052,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.0823529009588"
+                    Point2="0,25.0823529009588"
+                    Point3="4,25.0823529009588" />
+                  <mssgle:LineSegment
+                    End="87.9142858861052,25.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="87.9142858861052,25.0823529009588"
+                    Point2="91.9142858861052,25.0823529009588"
+                    Point3="91.9142858861052,29.0823529009588" />
+                  <mssgle:LineSegment
+                    End="91.9142858861052,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Industriel\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Industriel\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Collectif">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DFT - Load Collectif\Nombre de lignes"
+          TopLeft="317.857143533777,116.235294015762" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Collectif\Nombre de lignes 1"
+          TopLeft="412.857143736007,258.470588008735" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Collectif\Destination OLE DB"
+          TopLeft="432.857143778582,313.105882115657" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\DFT - Load Collectif\Fractionnement conditionnel"
+          TopLeft="342.857143586996,180.470588077105" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT - Load Collectif\Source Excel"
+          TopLeft="237.142857647672,24.4705882138447" />
+        <EdgeLayout
+          Id="Package\DFT - Load Collectif.Paths[Nombre de lignes sortie 11]"
+          TopLeft="412.857143736007,279.270588008735">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.0000000425748,54.6352941069223"
+              Start="0,0"
+              End="12.5000000425748,54.6352941069223">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,50.6352941069223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,50.6352941069223"
+                    Point2="-22.5,54.6352941069223"
+                    Point3="-18.5,54.6352941069223" />
+                  <mssgle:LineSegment
+                    End="12.5000000425748,54.6352941069223" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Collectif.Paths[Nombre de lignes sortie 1]"
+          TopLeft="398.257143533777,157.835294015762">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50.6000000532185,22.6352940613423"
+              Start="0,0"
+              End="50.6000000532185,15.1352940613423">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.31764703067117" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.31764703067117"
+                    Point2="0,11.3176470306712"
+                    Point3="4,11.3176470306712" />
+                  <mssgle:LineSegment
+                    End="46.6000000532185,11.3176470306712" />
+                  <mssgle:CubicBezierSegment
+                    Point1="46.6000000532185,11.3176470306712"
+                    Point2="50.6000000532185,11.3176470306712"
+                    Point3="50.6000000532185,15.3176470306712" />
+                  <mssgle:LineSegment
+                    End="50.6000000532185,15.1352940613423" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Collectif.Paths[Lignes_Valides]"
+          TopLeft="448.857143586996,222.070588077105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="49.2000001490116,36.39999993163"
+              Start="0,0"
+              End="49.2000001490116,28.89999993163">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.199999965815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.199999965815"
+                    Point2="0,18.199999965815"
+                    Point3="4,18.199999965815" />
+                  <mssgle:LineSegment
+                    End="45.2000001490116,18.199999965815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45.2000001490116,18.199999965815"
+                    Point2="49.2000001490116,18.199999965815"
+                    Point3="49.2000001490116,22.199999965815" />
+                  <mssgle:LineSegment
+                    End="49.2000001490116,28.89999993163" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8.2425780504942,23.199999965815,65.68515625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Collectif.Paths[Sortie de source Excel]"
+          TopLeft="306.342857647672,66.0705882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="91.9142858861052,50.1647058019176"
+              Start="0,0"
+              End="91.9142858861052,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.0823529009588"
+                    Point2="0,25.0823529009588"
+                    Point3="4,25.0823529009588" />
+                  <mssgle:LineSegment
+                    End="87.9142858861052,25.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="87.9142858861052,25.0823529009588"
+                    Point2="91.9142858861052,25.0823529009588"
+                    Point3="91.9142858861052,29.0823529009588" />
+                  <mssgle:LineSegment
+                    End="91.9142858861052,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Collectif\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Collectif\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Domestique">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT - Load Domestique\Source Excel"
+          TopLeft="317.999995261431,32.9999995082617" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\DFT - Load Domestique\Fractionnement conditionnel"
+          TopLeft="327.999995112419,135.999997973442" />
+        <EdgeLayout
+          Id="Package\DFT - Load Domestique.Paths[Sortie de source Excel]"
+          TopLeft="387.199995261431,74.5999995082617">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.7999998509885,61.3999984651804"
+              Start="0,0"
+              End="46.7999998509885,53.8999984651804">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.6999992325902" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.6999992325902"
+                    Point2="0,30.6999992325902"
+                    Point3="4,30.6999992325902" />
+                  <mssgle:LineSegment
+                    End="42.7999998509885,30.6999992325902" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.7999998509885,30.6999992325902"
+                    Point2="46.7999998509885,30.6999992325902"
+                    Point3="46.7999998509885,34.6999992325902" />
+                  <mssgle:LineSegment
+                    End="46.7999998509885,53.8999984651804" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="261.6,41.6"
+          Id="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique"
+          TopLeft="471.999992966652,260.999996110797" />
+        <EdgeLayout
+          Id="Package\DFT - Load Domestique.Paths[Lignes_Valides]"
+          TopLeft="433.999995112419,177.599997973442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="168.799997854233,83.3999981373549"
+              Start="0,0"
+              End="168.799997854233,75.8999981373549">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.6999990686774" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.6999990686774"
+                    Point2="0,41.6999990686774"
+                    Point3="4,41.6999990686774" />
+                  <mssgle:LineSegment
+                    End="164.799997854233,41.6999990686774" />
+                  <mssgle:CubicBezierSegment
+                    Point1="164.799997854233,41.6999990686774"
+                    Point2="168.799997854233,41.6999990686774"
+                    Point3="168.799997854233,45.6999990686774" />
+                  <mssgle:LineSegment
+                    End="168.799997854233,75.8999981373549" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="51.5574208021164,46.6999990686774,65.68515625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - Load Domestique\Destination OLE DB"
+          TopLeft="526.999992147088,396.999994084239" />
+        <EdgeLayout
+          Id="Package\DFT - Load Domestique.Paths[Sortie Unpivot]"
+          TopLeft="602.799992966652,302.599996110797">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.39999918043623,94.3999979734421"
+              Start="0,0"
+              End="9.39999918043623,86.8999979734421">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.199998986721" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.199998986721"
+                    Point2="0,47.199998986721"
+                    Point3="4,47.199998986721" />
+                  <mssgle:LineSegment
+                    End="5.39999918043623,47.199998986721" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.39999918043623,47.199998986721"
+                    Point2="9.39999918043623,47.199998986721"
+                    Point3="9.39999918043623,51.199998986721" />
+                  <mssgle:LineSegment
+                    End="9.39999918043623,86.8999979734421" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Domestique\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Domestique\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
