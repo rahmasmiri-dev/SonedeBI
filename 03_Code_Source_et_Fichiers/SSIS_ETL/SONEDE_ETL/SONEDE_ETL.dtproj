@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <DeploymentModel>Project</DeploymentModel>
   <ProductVersion>17.0.1016.0</ProductVersion>
@@ -26,13 +26,14 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAXqe89EuW/0yN5Cd8pGZZ5gAAAAACAAAAAAAQZgAAAAEAACAAAADJMwE3sq/um57VStYUIat6mBd3IPwiD4jk4LJoNyEDSAAAAAAOgAAAAAIAACAAAAAbQoY8utxMeJO2UUZbDKe9OMXdFxdLpX0U8GNeqLxs6pAAAADxbvciOL7bxwSUw2YE7q0ry73yzeUJIg69pfxLTuZBXGxhJm3oYvGhznY1EFR/mDEJFKalbJ7F46AfYXGes2ytRujWUHKMJw0yqP3Q1sGkLDSRhMp3lrsQi91GQDWdb068QDCCcNPxA7af7Uu0jPbEOpV61r1MQPe0b6vYva41XteE8ded/HHMpPqmWjts+d5AAAAAvDmhzgRHSfOUvLPGtZOWhj58g82QrWJudD9jH8fs2CfVekQgCkuFkIReyoucNE68Hj5WFI79FjBEEQbJlYRQdA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAXqe89EuW/0yN5Cd8pGZZ5gAAAAACAAAAAAAQZgAAAAEAACAAAABzwgIAZWotDhgRIMj0LDmj93qXgZhpLRxzn4fB2u1O3gAAAAAOgAAAAAIAACAAAAAI4JBsoKXp6AZhDZHZnWGKp0YElhCcyPsXnnVrHrnmrJAAAABAgM2u0gFlg+pN3CpKZf7mqkPkiwt+LWG+p7s8V3NL0hdDa6grxRWpV4ibpZKGobavqghG7+7uvfDqXkjUQObnSPWwqkpiM65VfVbi2z5Nd1IdPfIqgUvezY2Ns6vrEgihcBWP7Lay/VLMgFRtR2xhvsBE9uAE6UiDElca3qA5F4McAGMCEGYeobrmKQDAQflAAAAAFIut+xUfkdhEJdBTe9okQlIoYlGf1SbL5iGJ2XMWa2kHdFYynE38WvjvuNvILMe40DYQ998bkf22aqB1flzFVA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="STG_Melak_Abonnes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Melak_Branchements.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Ahlem_Abonnes.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="DIM_Territoire.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -344,10 +345,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Melak_Abonnes</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">31</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">39</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{B9E59673-7578-48B2-B656-E93674D55C20}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{67C74E86-E0D8-4EEE-B1A9-8BEE684E7BEB}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -380,7 +381,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\nombre-d-abonnes-par-usage-en-2007.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\nombre-d-abonnes-par-usage-en-2007.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -479,10 +480,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Melak_Branchements</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">52</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">55</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{8FB0112C-16AA-4817-B55A-8A4AF39BEC06}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{187ED85B-F009-462B-B9B4-A7998F62022B}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -757,6 +758,23 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="DIM_Territoire.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{B45D1808-46E0-462E-BEB9-7CD07E768548}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Territoire</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">68</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{4C89B312-5973-4463-B9A5-AC93133A55B2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
