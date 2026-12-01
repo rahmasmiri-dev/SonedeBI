@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Nour_Barrages"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{DD6C7CD8-E176-40B5-A23F-934BA5A3AB5D}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{C9597624-2CD3-4E22-BB27-F277EDE23CED}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,6 +21,8 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{282D256C-1066-439A-A719-E99D63E7AB73}"
       DTS:ObjectName="CM_Nour_Barrages_CSV">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::P_DossierSources] + "STG_Nour_Barrages.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -30,7 +32,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\HP\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\STG_Nour_Barrages.csv">
+          DTS:ConnectionString="C:\SONEDE_Sources\STG_Nour_Barrages.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -1086,15 +1088,19 @@
     design-time-name="Package\Tâche de flux de données">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="178.4,41.6"
-          Id="Package\Tâche de flux de données\Source du fichier plat"
-          TopLeft="94.2857144864238,65.7647058247076" />
+          Size="170.4,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB"
+          TopLeft="97.642857339005,257.852940955273" />
         <NodeLayout
           Size="188,41.6"
           Id="Package\Tâche de flux de données\Conversion de données"
           TopLeft="97.857143065455,169.764705733548" />
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Tâche de flux de données\Source du fichier plat"
+          TopLeft="94.2857144864238,65.7647058247076" />
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat]"
           TopLeft="183.485714486424,107.364705824708">
@@ -1126,13 +1132,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Tâche de flux de données\Destination OLE DB"
-          TopLeft="97.642857339005,257.852940955273" />
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de conversion de données]"
           TopLeft="191.857143065455,211.364705733548">
@@ -1164,7 +1168,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

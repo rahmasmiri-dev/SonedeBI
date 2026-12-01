@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Master_Nour_ETL"
   DTS:PackageType="5"
-  DTS:VersionBuild="17"
-  DTS:VersionGUID="{03018EAA-F9FA-4F13-A3D1-AA95BAD6A274}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{2159D6C7-28F2-4202-A4FA-689B663C8519}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
