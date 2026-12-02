@@ -1,55 +1,9 @@
-/* ============================================================================
-   MISE À JOUR ÉTAPE 1 — FADI (Alignement sur les 7 fichiers Excel réels)
-   À exécuter dans SSMS sur localhost (relançable 100%).
-   ============================================================================ */
-USE SA_SONEDE;
+﻿USE SA_SONEDE;
 GO
-
--- 1. Ajout de Mois et Territoire sur Stg_Distribution (pour fichiers mensuel national + mensuel par gouvernorat/district)
-IF COL_LENGTH(N'dbo.Stg_Distribution', N'Mois') IS NULL
-    ALTER TABLE dbo.Stg_Distribution ADD Mois NVARCHAR(30) NULL;
-IF COL_LENGTH(N'dbo.Stg_Distribution', N'Territoire') IS NULL
-    ALTER TABLE dbo.Stg_Distribution ADD Territoire NVARCHAR(100) NULL;
+IF OBJECT_ID(N'dbo.Stg_Fadi_Distribution_Mensuelle',N'U') IS NULL CREATE TABLE dbo.Stg_Fadi_Distribution_Mensuelle (Id INT IDENTITY(1,1) PRIMARY KEY, Annee INT NULL, Mois NVARCHAR(30) NULL, Territoire NVARCHAR(100) NULL, Volume_1000m3 NVARCHAR(50) NULL, Source_File NVARCHAR(255) NULL, Date_Chargement DATETIME DEFAULT GETDATE());
 GO
-
--- 2. Ajout de Operateur et Effectif_Population_1000 sur Stg_Desserte
-IF COL_LENGTH(N'dbo.Stg_Desserte', N'Operateur') IS NULL
-    ALTER TABLE dbo.Stg_Desserte ADD Operateur NVARCHAR(50) NULL;
-IF COL_LENGTH(N'dbo.Stg_Desserte', N'Effectif_Population_1000') IS NULL
-    ALTER TABLE dbo.Stg_Desserte ADD Effectif_Population_1000 NVARCHAR(50) NULL;
+IF OBJECT_ID(N'dbo.Stg_Fadi_Taux_Branchement_Gouv',N'U') IS NULL CREATE TABLE dbo.Stg_Fadi_Taux_Branchement_Gouv (Id INT IDENTITY(1,1) PRIMARY KEY, Annee INT NULL, Gouvernorat NVARCHAR(100) NULL, Milieu NVARCHAR(50) NULL, Effectif_Menages_1000 NVARCHAR(50) NULL, Menages_Branches_1000 NVARCHAR(50) NULL, Taux_Branchement NVARCHAR(50) NULL, Source_File NVARCHAR(255) NULL, Date_Chargement DATETIME DEFAULT GETDATE());
 GO
-
--- 3. Ajout de Gouvernorat sur Stg_Taux_Branchement_Menages
-IF COL_LENGTH(N'dbo.Stg_Taux_Branchement_Menages', N'Gouvernorat') IS NULL
-    ALTER TABLE dbo.Stg_Taux_Branchement_Menages ADD Gouvernorat NVARCHAR(100) NULL;
+IF OBJECT_ID(N'dbo.Stg_Fadi_Desserte',N'U') IS NULL CREATE TABLE dbo.Stg_Fadi_Desserte (Id INT IDENTITY(1,1) PRIMARY KEY, Annee INT NULL, Milieu NVARCHAR(50) NULL, Operateur NVARCHAR(50) NULL, Effectif_Population_1000 NVARCHAR(50) NULL, Population_Desservie_1000 NVARCHAR(50) NULL, Source_File NVARCHAR(255) NULL, Date_Chargement DATETIME DEFAULT GETDATE());
 GO
-
-/* ============================================================================
-   MISE À JOUR ÉTAPE 1 — FADI (Partie Staging uniquement - Règle R9)
-   À exécuter dans SSMS sur localhost (relançable 100%).
-   ============================================================================ */
-USE SA_SONEDE;
-GO
-
--- 1. Ajout de Mois et Territoire sur Stg_Distribution
-IF COL_LENGTH(N'dbo.Stg_Distribution', N'Mois') IS NULL
-    ALTER TABLE dbo.Stg_Distribution ADD Mois NVARCHAR(30) NULL;
-IF COL_LENGTH(N'dbo.Stg_Distribution', N'Territoire') IS NULL
-    ALTER TABLE dbo.Stg_Distribution ADD Territoire NVARCHAR(100) NULL;
-GO
-
--- 2. Ajout de Operateur et Effectif_Population_1000 sur Stg_Desserte
-IF COL_LENGTH(N'dbo.Stg_Desserte', N'Operateur') IS NULL
-    ALTER TABLE dbo.Stg_Desserte ADD Operateur NVARCHAR(50) NULL;
-IF COL_LENGTH(N'dbo.Stg_Desserte', N'Effectif_Population_1000') IS NULL
-    ALTER TABLE dbo.Stg_Desserte ADD Effectif_Population_1000 NVARCHAR(50) NULL;
-GO
-
--- 3. Ajout de Gouvernorat sur Stg_Taux_Branchement_Menages
-IF COL_LENGTH(N'dbo.Stg_Taux_Branchement_Menages', N'Gouvernorat') IS NULL
-    ALTER TABLE dbo.Stg_Taux_Branchement_Menages ADD Gouvernorat NVARCHAR(100) NULL;
-GO
-
-
-SELECT 'Mise à jour Fadi OK' AS Statut;
-GO
+SELECT N'Etape 1 Fadi Staging OK' AS Statut;
