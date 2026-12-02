@@ -1792,7 +1792,6 @@
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Contrainte]" DTS:CreationName="" DTS:DTSID="{306D2DF0-ED11-425D-BCC2-449A5E4D8140}" DTS:From="Package\SQL - Truncate Staging Fadi" DTS:LogicalAnd="True" DTS:ObjectName="Contrainte" DTS:To="Package\Production par Pôle" />
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Contrainte 1]" DTS:CreationName="" DTS:DTSID="{312DF568-D0BC-45EB-BD91-974271106186}" DTS:From="Package\Production par Pôle" DTS:LogicalAnd="True" DTS:ObjectName="Contrainte 1" DTS:To="Package\Distribution Mensuelle Nationale" />
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Contrainte 2]" DTS:CreationName="" DTS:DTSID="{3BAF3E1E-83A9-40BD-9919-E78C7A62AED1}" DTS:From="Package\Distribution Mensuelle Nationale" DTS:LogicalAnd="True" DTS:ObjectName="Contrainte 2" DTS:To="Package\Qualité Bactériologique" />
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Contrainte 3]" DTS:CreationName="" DTS:DTSID="{F6A4A8A6-5668-447B-8651-9D53A945182E}" DTS:From="Package\Qualité Bactériologique" DTS:LogicalAnd="True" DTS:ObjectName="Contrainte 3" DTS:To="Package\Distribution Mensuelle par District" />
