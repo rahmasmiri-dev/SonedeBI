@@ -1,4 +1,4 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="11/25/2026 9:19:36 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="LAPTOP-N3VLRQNQ" DTS:CreatorName="LAPTOP-N3VLRQNQ\fadib" DTS:DTSID="{83638CC0-4B1B-4B71-85CB-924E13991879}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="1036" DTS:ObjectName="STG_Fadi_ProdDistribDesserteQualite" DTS:PackageType="5" DTS:VersionBuild="33" DTS:VersionGUID="{39A6907B-912A-403E-BAD8-AC3D4BB77733}">
   <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
