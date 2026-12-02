@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIJ6BQhSL40Ga54aSTQmTEQAAAAACAAAAAAAQZgAAAAEAACAAAAC4Sw6neiv96ys9stSMhFxeYxxgB7oUXEMMela68v91BwAAAAAOgAAAAAIAACAAAACYCz/vhQePCjLRVptcSxSDVpXMCbgdPujAlz3NI045y5AAAACFNHn1kPc0VI1ZdzHlYjKg7DAgjO0Pc4EjBSK8CF5xEBhosbybVLYbzQfSVq11eLCDjFCNu3gBsOdd95ZiZs6IPfFfKKeLWrgNHZVgrr11BS9/PWRboU91AS1KpXRdaAL0oVqaE+TLVdDDlSASIn69wLDnTzp37U/RLeKPlR4qaooCO9zZIVcOSIP3jbMX9+hAAAAA7qG88l4CbypcQgIodGywyGA/U1CLfTouDFYPQ3b8EOJX4gEAsWsJB6zKrLOAusY48aTF8agrqgP/muV+8CWHcw==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIJ6BQhSL40Ga54aSTQmTEQAAAAACAAAAAAAQZgAAAAEAACAAAAANy+/MX6y5tOWuV6rQ7Wpno6esZLcTqEz9/np033+ouQAAAAAOgAAAAAIAACAAAABOhIy+7SFtZeXfqRGRj32xMzO6CWbPkRGokKsuF40dAJAAAAB0JFyAaSIN2djvp2chLZUjNkZTjkKHpnLpbpb30G6gM8Yq6W76Ek/ubOHJWZFN6qTVlp+6b1b5oihC1HwGBtBZoI9+4pKBUqiMELZJSrodhCjoTlDVIOllhX511uzB2gRYSsQ55WmtXoz4IPe0waaKsfV3vgMV7Oo0zMU5sxF1iu2dcNf1h/4pTVs+w/w3EnBAAAAAISrAc7EHhzlYchVdgR9tOiIUatkX5LGLY7KRaY+aDhOSEfhE4F2On9hxJPnB+TNYWbpAgJE0uN/akLOTPSLm4w==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -37,6 +37,10 @@
           <SSIS:Package SSIS:Name="STG_Rahma_Nappe_Profonde.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Rahma_Nappe_Superficielle.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Rahma_Production.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Master_STG_Rahma.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="DIM_Rahma_Source_Eau.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="IM_Rahma_Territoire.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="FACT_Rahma_Production.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -218,7 +222,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-SONEDE_ETL-{C62CCA62-93F2-4463-8C92-25797BC2A0CA}localhost.SONEDE_DW;Auto Translate=False;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-SONEDE_ETL-{C62CCA62-93F2-4463-8C92-25797BC2A0CA}localhost.SONEDE_DW;Trust Server Certificate=True;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -322,7 +326,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">localhost</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">localhost\SQLEXPRESS</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -483,10 +487,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Rahma_Exploitation_Souterraine</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">18</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">24</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{4D608AE2-EFE9-462B-BD01-3301FE7B4A2D}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{3DE56234-2DF5-421C-B598-4BD9F0C1EF6B}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -633,10 +637,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Rahma_GDA</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">10</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{8EA11D44-887F-4F3B-B89A-CF6559C67FF7}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{ED99236C-4E50-44BE-B698-33A770671059}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -783,10 +787,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Rahma_Branchements</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A37A2A69-2903-4A48-A506-49B75103F8C2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{6E38C601-2075-44F6-B986-22D6EAD2166C}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -1062,13 +1066,13 @@
             <SSIS:PackageMetaData SSIS:Name="STG_Rahma_Nappe_Profonde.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{BFE536AE-1B92-477E-97BB-CFA4CBAD4A2E}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">STG_Rahma_Nappe_Profonde</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">9</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{EEF5129D-281B-469D-9A94-BA5E37E9F9B4}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{9DB2E0F5-3687-4C83-BFF2-92E49DFC1608}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -1101,7 +1105,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-profonde.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-profonde.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1212,13 +1216,13 @@
             <SSIS:PackageMetaData SSIS:Name="STG_Rahma_Nappe_Superficielle.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{6449C224-36C8-4CBF-A433-2192A4996867}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">STG_Rahma_Nappe_Superficielle</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{80D9BE44-7126-47FF-9F00-E9B16696C777}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{4247414B-0A9B-4A8F-ADCA-6BB185142E7E}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -1251,7 +1255,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-superficielle.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-superficielle.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1362,13 +1366,13 @@
             <SSIS:PackageMetaData SSIS:Name="STG_Rahma_Production.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{03C62BFF-317D-44DD-B7E1-57843FA7659E}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">STG_Rahma_Production</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{8753F382-55C7-46B5-884A-DD4FDF43A507}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{425A2486-3EFB-4B65-B204-B551C3D3E8D3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -1508,6 +1512,74 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Master_STG_Rahma.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{7FDF81EA-44CF-47EA-920D-077CB530A5BF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Master_STG_Rahma</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{BE66ADE6-17A7-4B82-90BE-9440338CFBB4}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="DIM_Rahma_Source_Eau.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{9A49BA9D-DA9B-4816-84AB-112EC9DA7696}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Rahma_Source_Eau</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">11</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{CDCC0B8D-0E0A-4698-A014-DFD8EA3E3BCC}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="IM_Rahma_Territoire.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{60333A8A-24C4-4602-A6AE-FC7245EDBEA9}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">IM_Rahma_Territoire</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{A83B033F-D24D-49E6-ADEF-EB0B92A2AD87}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="FACT_Rahma_Production.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{2CCE7EE3-3F6E-43AD-AB5C-97961EA95E09}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">FACT_Rahma_Production</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{0709128B-04DC-4375-B00A-E4905BE34852}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
