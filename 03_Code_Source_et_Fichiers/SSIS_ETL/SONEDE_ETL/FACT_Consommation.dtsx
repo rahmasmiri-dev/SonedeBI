@@ -1,0 +1,1228 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/2/2026 9:10:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-EN1MAQE"
+  DTS:CreatorName="DESKTOP-EN1MAQE\Dell"
+  DTS:DTSID="{768AFA3B-1804-4BD9-A228-3F56FEDD440E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{A64689AA-4CBA-4835-B1DC-10BDA94AB496}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Fact_Consommation"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{3AF4D936-B372-4FE3-A411-859BBE8E5095}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Fact_Consommation"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST - Fact_Consommation"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Fact_Consommation]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Nb_Abonnes]"
+                      cachedDataType="i8"
+                      cachedName="Nb_Abonnes"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Abonnes]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Nb_Abonnes]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Volume_Facture_1000m3]"
+                      cachedDataType="numeric"
+                      cachedName="Volume_Facture_1000m3"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Facture_1000m3]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Volume_Facture_1000m3]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Conso_Par_Abonne_m3]"
+                      cachedDataType="numeric"
+                      cachedName="Conso_Par_Abonne_m3"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_Par_Abonne_m3]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Conso_Par_Abonne_m3]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Temps_SK]"
+                      cachedDataType="i4"
+                      cachedName="Temps_SK"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Territoire_SK]"
+                      cachedDataType="i4"
+                      cachedName="Territoire_SK"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire_SK]"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].Columns[Usage_SK]"
+                      cachedDataType="i4"
+                      cachedName="Usage_SK"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Usage_SK]"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche avec correspondance].Columns[Usage_SK]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Fact_ID]"
+                      dataType="i8"
+                      name="Fact_ID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      dataType="i4"
+                      name="Temps_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire_SK]"
+                      dataType="i4"
+                      name="Territoire_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Usage_SK]"
+                      dataType="i4"
+                      name="Usage_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Facture_1000m3]"
+                      dataType="numeric"
+                      name="Volume_Facture_1000m3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Abonnes]"
+                      dataType="i8"
+                      name="Nb_Abonnes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_Par_Abonne_m3]"
+                      dataType="numeric"
+                      name="Conso_Par_Abonne_m3"
+                      precision="18"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Dim_Temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Temps_SK, Annee FROM dbo.Dim_Temps WHERE Mois = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Temps_SK, Annee FROM dbo.Dim_Temps WHERE Mois = 1;) [refTable]
+where [refTable].[Annee] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Temps_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Annee" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Annee]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche].Columns[Annee]"
+                      cachedDataType="i2"
+                      cachedName="Annee"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Annee]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Annee</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      name="Temps_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Temps_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Dim_Territoire"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Territoire]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Territoire]) [refTable]
+where [refTable].[District] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Territoire_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Code_Gouvernorat" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Gouvernorat" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Zone" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="District" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Latitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;referenceColumn name="Longitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[District_Clean]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche].Columns[District_Clean]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="District_Clean"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[District_Clean]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">District</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]"
+                      name="Territoire_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Territoire_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Dim_Usage"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Usage_SK, UPPER(LTRIM(RTRIM(Usage_Libelle))) AS Usage_Libelle FROM dbo.Dim_Usage;</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Usage_SK, UPPER(LTRIM(RTRIM(Usage_Libelle))) AS Usage_Libelle FROM dbo.Dim_Usage;) [refTable]
+where [refTable].[Usage_Libelle] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Usage_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Usage_Libelle" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Usage_Clean]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche].Columns[Usage_Clean]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Usage_Clean"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Usage_Clean]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Usage_Libelle</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche avec correspondance].Columns[Usage_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche avec correspondance].Columns[Usage_SK]"
+                      name="Usage_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Usage_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC - Stg Abonnes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) AS Annee,
+    CASE UPPER(LTRIM(RTRIM(District)))
+        WHEN N'EL OMRANE SUPÉRIEUR' THEN 'EL OMRANE SUPERIEUR'
+        WHEN N'M. TEMIME' THEN 'MENZEL TEMIME'
+        WHEN N'M. BOURGUIBA' THEN 'MENZEL BOURGUIBA'
+        WHEN N'H. SOUSSE' THEN 'HAMMAM SOUSSE'
+        ELSE CAST(LTRIM(RTRIM(District)) AS VARCHAR(100))
+    END AS District_Clean,
+    CAST(UPPER(LTRIM(RTRIM(Usage_))) AS VARCHAR(100)) AS Usage_Clean,
+    CAST(TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Abonnes)), ' ', '') AS DECIMAL(18, 2)) AS BIGINT) AS Nb_Abonnes,
+    CAST(NULL AS DECIMAL(18, 2)) AS Volume_Facture_1000m3,
+    CAST(NULL AS DECIMAL(18, 2)) AS Conso_Par_Abonne_m3
+FROM dbo.Stg_Abonnes
+WHERE Annee IS NOT NULL AND District IS NOT NULL AND Usage_ IS NOT NULL;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[District_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[District_Clean]"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[District_Clean]"
+                      name="District_Clean"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Usage_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Usage_Clean]"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Usage_Clean]"
+                      name="Usage_Clean"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Nb_Abonnes]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Abonnes]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Nb_Abonnes]"
+                      name="Nb_Abonnes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Volume_Facture_1000m3]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Volume_Facture_1000m3]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Volume_Facture_1000m3]"
+                      name="Volume_Facture_1000m3"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Conso_Par_Abonne_m3]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Conso_Par_Abonne_m3]"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].Columns[Conso_Par_Abonne_m3]"
+                      name="Conso_Par_Abonne_m3"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[District_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="District_Clean" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Usage_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Usage_Clean" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Abonnes]"
+                      dataType="i8"
+                      name="Nb_Abonnes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Volume_Facture_1000m3]"
+                      dataType="numeric"
+                      name="Volume_Facture_1000m3"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB].ExternalColumns[Conso_Par_Abonne_m3]"
+                      dataType="numeric"
+                      name="Conso_Par_Abonne_m3"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[District_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[District_Clean]"
+                      name="District_Clean" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Usage_Clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Usage_Clean]"
+                      name="Usage_Clean" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Abonnes]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Abonnes]"
+                      name="Nb_Abonnes" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Volume_Facture_1000m3]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Volume_Facture_1000m3]"
+                      name="Volume_Facture_1000m3"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Conso_Par_Abonne_m3]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[Conso_Par_Abonne_m3]"
+                      name="Conso_Par_Abonne_m3"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - Load Fact_Consommation.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="230.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation"
+          TopLeft="69.3749968986959,19.4999990701676" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Fact_Consommation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes"
+          TopLeft="81.8749963399024,21.4499989771843" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps"
+          TopLeft="112.499994970858,90.999995660782" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact_Consommation.Paths[Sortie de source OLE DB]"
+          TopLeft="165.874996339902,64.116665643851">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.6249986309558,26.883330016931"
+              Start="0,0"
+              End="28.6249986309558,19.383330016931">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.44166500846551" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.44166500846551"
+                    Point2="0,13.4416650084655"
+                    Point3="4,13.4416650084655" />
+                  <mssgle:LineSegment
+                    End="24.6249986309558,13.4416650084655" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.6249986309558,13.4416650084655"
+                    Point2="28.6249986309558,13.4416650084655"
+                    Point3="28.6249986309558,17.4416650084655" />
+                  <mssgle:LineSegment
+                    End="28.6249986309558,19.383330016931" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire"
+          TopLeft="176.249992121011,168.999991941452" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="194.499994970858,133.666662327449">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="69.749997150153,35.3333296140036"
+              Start="0,0"
+              End="69.749997150153,27.8333296140036">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.6666648070018" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.6666648070018"
+                    Point2="0,17.6666648070018"
+                    Point3="4,17.6666648070018" />
+                  <mssgle:LineSegment
+                    End="65.749997150153,17.6666648070018" />
+                  <mssgle:CubicBezierSegment
+                    Point1="65.749997150153,17.6666648070018"
+                    Point2="69.749997150153,17.6666648070018"
+                    Point3="69.749997150153,21.6666648070018" />
+                  <mssgle:LineSegment
+                    End="69.749997150153,27.8333296140036" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-56.8020131436735,22.6666648070018,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage"
+          TopLeft="222.499990053475,252.933322671255" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="264.249992121011,211.666658608119">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="38.9166645991309,41.2666640631359"
+              Start="0,0"
+              End="38.9166645991309,33.7666640631359">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.633332031568" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.633332031568"
+                    Point2="0,20.633332031568"
+                    Point3="4,20.633332031568" />
+                  <mssgle:LineSegment
+                    End="34.9166645991309,20.633332031568" />
+                  <mssgle:CubicBezierSegment
+                    Point1="34.9166645991309,20.633332031568"
+                    Point2="38.9166645991309,20.633332031568"
+                    Point3="38.9166645991309,24.633332031568" />
+                  <mssgle:LineSegment
+                    End="38.9166645991309,33.7666640631359" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-72.2186794191846,25.633332031568,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="205.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation"
+          TopLeft="270.83332122614,335.833317319553" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact_Consommation.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="303.166656720142,295.599989337922">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="70.3333311726649,40.2333279816311"
+              Start="0,0"
+              End="70.3333311726649,32.7333279816311">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.1166639908155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.1166639908155"
+                    Point2="0,20.1166639908155"
+                    Point3="4,20.1166639908155" />
+                  <mssgle:LineSegment
+                    End="66.3333311726649,20.1166639908155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66.3333311726649,20.1166639908155"
+                    Point2="70.3333311726649,20.1166639908155"
+                    Point3="70.3333311726649,24.1166639908155" />
+                  <mssgle:LineSegment
+                    End="70.3333311726649,32.7333279816311" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-56.5103461324176,25.1166639908155,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Consommation\SRC - Stg Abonnes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Consommation\LKP - Dim_Temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Consommation\LKP - Dim_Territoire">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Territoire]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Consommation\LKP - Dim_Usage">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Consommation\DST - Fact_Consommation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
