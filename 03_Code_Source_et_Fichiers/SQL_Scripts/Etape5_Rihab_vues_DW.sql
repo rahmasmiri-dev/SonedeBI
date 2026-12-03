@@ -60,5 +60,6 @@ SELECT
     'TN' AS Code_Territoire
 FROM dbo.Stg_Taux_Branchement_Menages
 WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS INT) IS NOT NULL
-  AND TRY_CAST(REPLACE(REPLACE(LTRIM(RTRIM(Taux_Branchement)), ' ', ''), ',', '.') AS DECIMAL(10, 6)) IS NOT NULL;
+  AND TRY_CAST(REPLACE(REPLACE(LTRIM(RTRIM(Taux_Branchement)), ' ', ''), ',', '.') AS DECIMAL(10, 6)) IS NOT NULL
+  AND Source_File = N'evolution-du-taux-de-branchement-global-des-menages.xlsx';
 GO
