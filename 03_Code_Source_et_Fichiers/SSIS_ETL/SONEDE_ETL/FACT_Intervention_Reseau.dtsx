@@ -11,11 +11,39 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="FACT_Intervention_Reseau"
   DTS:PackageType="5"
-  DTS:VersionBuild="6"
-  DTS:VersionGUID="{9C963D75-4422-42D2-A0B0-2FFE35080AA9}">
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{984D795C-E567-4C23-A8AC-98D93A9ABB6E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AE2DF555-3EDF-46AF-A70D-EF59A6523340}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6A53F83D-37C0-439B-89E6-DF805720CA23}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3B6E532B-98B7-4E00-B9BE-FBAADD8E60D8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\DFT_Charger_Fact_Intervention"
@@ -691,6 +719,64 @@ where [refTable].[Type_Reseau] = ?</property>
               </outputs>
             </component>
             <component
+              refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbChargees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
@@ -941,6 +1027,16 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
           </components>
           <paths>
             <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
               refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
               endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]"
               name="Sortie de recherche avec correspondance"
@@ -952,12 +1048,12 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
               startId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance]" />
             <path
               refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
-              endId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB]"
+              endId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
               name="Sortie de recherche avec correspondance"
               startId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance]" />
             <path
               refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
-              endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]"
+              endId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
               name="Sortie de source OLE DB"
               startId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB]" />
           </paths>
@@ -981,6 +1077,72 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
           SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Fact_Intervention_Reseau;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{850D62E1-E2F1-482F-ACB5-938117B2C5DF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{66803610-1125-4B26-B4E2-8493CDCCF627}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'SUCCESS', ?, ?, 0, NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbChargees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
@@ -991,7 +1153,76 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
       DTS:To="Package\DFT_Charger_Fact_Intervention" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{46F6B414-A3BB-4DB3-B32E-D03B664B8464}"
+      DTS:From="Package\SQL - Journal debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\EST_Nettoyer_Fact_Intervention" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{586603DD-EA48-482F-8076-A65753120ADD}"
+      DTS:From="Package\DFT_Charger_Fact_Intervention"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL - Journal fin" />
   </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{B882F26C-B3CF-458A-BC75-2E053EFDC39F}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{DB88906A-23CE-41A2-A4A6-07B564A5E76F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{E93020C5-FA75-43B4-A347-B065C90F413E}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
 <!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
@@ -1003,41 +1234,117 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="232,41.6"
-          Id="Package\EST_Nettoyer_Fact_Intervention"
-          TopLeft="32.1428572112809,25.99999997721" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="229.6,41.6"
           Id="Package\DFT_Charger_Fact_Intervention"
-          TopLeft="49.2857143906306,113.176470489032" />
+          TopLeft="48.5714286748244,181.235293958788" />
+        <NodeLayout
+          Size="232,41.6"
+          Id="Package\EST_Nettoyer_Fact_Intervention"
+          TopLeft="36.4285715061183,100.941176382109" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="148.142857211281,67.59999997721">
+          TopLeft="152.428571506118,142.541176382109">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="15.9428571793498,45.5764705118218"
+              EndConnector="10.942857168706,38.6941175766782"
               Start="0,0"
-              End="15.9428571793498,38.0764705118218">
+              End="10.942857168706,31.1941175766782">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.7882352559109" />
+                    End="0,15.3470587883391" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,18.7882352559109"
-                    Point2="0,22.7882352559109"
-                    Point3="4,22.7882352559109" />
+                    Point1="0,15.3470587883391"
+                    Point2="0,19.3470587883391"
+                    Point3="4,19.3470587883391" />
                   <mssgle:LineSegment
-                    End="11.9428571793498,22.7882352559109" />
+                    End="6.94285716870604,19.3470587883391" />
                   <mssgle:CubicBezierSegment
-                    Point1="11.9428571793498,22.7882352559109"
-                    Point2="15.9428571793498,22.7882352559109"
-                    Point3="15.9428571793498,26.7882352559109" />
+                    Point1="6.94285716870604,19.3470587883391"
+                    Point2="10.942857168706,19.3470587883391"
+                    Point3="10.942857168706,23.3470587883391" />
                   <mssgle:LineSegment
-                    End="15.9428571793498,38.0764705118218" />
+                    End="10.942857168706,31.1941175766782" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="25.0000000532184,18.3529411603835" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="111.000000053218,59.9529411603835">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.4285714528999,40.9882352217259"
+              Start="0,0"
+              End="41.4285714528999,33.4882352217259">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.4941176108629" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.4941176108629"
+                    Point2="0,20.4941176108629"
+                    Point3="4,20.4941176108629" />
+                  <mssgle:LineSegment
+                    End="37.4285714528999,20.4941176108629" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37.4285714528999,20.4941176108629"
+                    Point2="41.4285714528999,20.4941176108629"
+                    Point3="41.4285714528999,24.4941176108629" />
+                  <mssgle:LineSegment
+                    End="41.4285714528999,33.4882352217259" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="54.2857144012743,264.588235062196" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="163.371428674824,222.835293958788">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.68571427355,41.7529411034083"
+              Start="0,0"
+              End="-30.68571427355,34.2529411034083">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8764705517041" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8764705517041"
+                    Point2="0,20.8764705517041"
+                    Point3="-4,20.8764705517041" />
+                  <mssgle:LineSegment
+                    End="-26.68571427355,20.8764705517041" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.68571427355,20.8764705517041"
+                    Point2="-30.68571427355,20.8764705517041"
+                    Point3="-30.68571427355,24.8764705517041" />
+                  <mssgle:LineSegment
+                    End="-30.68571427355,34.2529411034083" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1055,27 +1362,143 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="184,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
-          TopLeft="87.8571430441676,48.9411764276894" />
-        <NodeLayout
           Size="188.8,41.6"
           Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau"
-          TopLeft="92.1428573390051,134.588235176146" />
+          TopLeft="91.4285716231988,135.152941069224" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
+          TopLeft="122.057142990949,263.964705744942" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
+          TopLeft="87.8571430441676,1.99999997720999" />
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention"
+          TopLeft="89.2857144757801,201.682352775613" />
+        <NodeLayout
+          Size="249.6,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau"
+          TopLeft="101.428571644486,415.799999646755" />
         <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
-          TopLeft="183.200000191586,90.5411764276894">
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="195.68571447578,243.282352775613">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.0470587484564"
+              EndConnector="-73.6285714848313,41.4823529693292"
               Start="0,0"
-              End="0,36.5470587484564">
+              End="-66.1285714848313,41.4823529693292">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.5470587484564" />
+                    End="0,37.4823529693292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.4823529693292"
+                    Point2="0,41.4823529693292"
+                    Point3="-4,41.4823529693292" />
+                  <mssgle:LineSegment
+                    End="-66.1285714848313,41.4823529693292" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-126.741297461166,46.4823529693292,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="185.828571623199,176.752941069224">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.85714285258126,24.9294117063897"
+              Start="0,0"
+              End="9.85714285258126,17.4294117063897">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.46470585319483" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.46470585319483"
+                    Point2="0,12.4647058531948"
+                    Point3="4,12.4647058531948" />
+                  <mssgle:LineSegment
+                    End="5.85714285258126,12.4647058531948" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.85714285258126,12.4647058531948"
+                    Point2="9.85714285258126,12.4647058531948"
+                    Point3="9.85714285258126,16.4647058531948" />
+                  <mssgle:LineSegment
+                    End="9.85714285258126,17.4294117063897" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-86.7484402924594,17.4647058531948,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
+          TopLeft="97.1428573496488,71.505882297977" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
+          TopLeft="178.700000196908,43.59999997721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.905882320767"
+              Start="0,0"
+              End="0,20.405882320767">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.405882320767" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 1]"
+          TopLeft="97.1428573496488,92.305882297977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-5.71428572644999,63.6470587712466"
+              Start="0,0"
+              End="-13.21428572645,63.6470587712466">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-24.21428572645,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.21428572645,0"
+                    Point2="-28.21428572645,0"
+                    Point3="-28.21428572645,4" />
+                  <mssgle:LineSegment
+                    End="-28.21428572645,59.6470587712466" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.21428572645,59.6470587712466"
+                    Point2="-28.21428572645,63.6470587712466"
+                    Point3="-24.21428572645,63.6470587712466" />
+                  <mssgle:LineSegment
+                    End="-13.21428572645,63.6470587712466" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1085,154 +1508,77 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="212.8,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention"
-          TopLeft="94.2857144864238,213.352940989458" />
-        <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
-          TopLeft="186.542857339005,176.188235176146">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="14.1428571474187,37.1647058133126"
-              Start="0,0"
-              End="14.1428571474187,29.6647058133126">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.5823529066563" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.5823529066563"
-                    Point2="0,18.5823529066563"
-                    Point3="4,18.5823529066563" />
-                  <mssgle:LineSegment
-                    End="10.1428571474187,18.5823529066563" />
-                  <mssgle:CubicBezierSegment
-                    Point1="10.1428571474187,18.5823529066563"
-                    Point2="14.1428571474187,18.5823529066563"
-                    Point3="14.1428571474187,22.5823529066563" />
-                  <mssgle:LineSegment
-                    End="14.1428571474187,29.6647058133126" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-84.6055831450407,23.5823529066563,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="249.6,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau"
-          TopLeft="103.571428791905,370.882352616084" />
-        <NodeLayout
-          Size="157.6,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
-          TopLeft="149.200000191586,295.517646882536" />
-        <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
-          TopLeft="200.685714486424,254.952940989458">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="27.3142857051625,40.5647058930776"
-              Start="0,0"
-              End="27.3142857051625,33.0647058930776">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.2823529465388" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.2823529465388"
-                    Point2="0,20.2823529465388"
-                    Point3="4,20.2823529465388" />
-                  <mssgle:LineSegment
-                    End="23.3142857051625,20.2823529465388" />
-                  <mssgle:CubicBezierSegment
-                    Point1="23.3142857051625,20.2823529465388"
-                    Point2="27.3142857051625,20.2823529465388"
-                    Point3="27.3142857051625,24.2823529465388" />
-                  <mssgle:LineSegment
-                    End="27.3142857051625,33.0647058930776" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-78.0198688661688,25.2823529465388,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="170.4,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
+          TopLeft="121.428571687061,343.905882138447" />
         <EdgeLayout
           Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
-          TopLeft="228.185714491746,337.117646882536">
+          TopLeft="203.742857339005,305.564705744943">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,33.7647057335475"
+              EndConnector="0,38.3411763935044"
               Start="0,0"
-              End="0,26.2647057335475">
+              End="0,30.8411763935044">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.2647057335475" />
+                    End="0,30.8411763935044" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-91.67701171875,7.32766536677377,183.3540234375,11.609375"
+              BoundingBox="-91.67701171875,9.61590069675222,183.3540234375,11.609375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
+          TopLeft="206.628571687061,385.505882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.5999999574254,30.2941175083083"
+              Start="0,0"
+              End="19.5999999574254,22.7941175083083">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1470587541541"
+                    Point2="0,15.1470587541541"
+                    Point3="4,15.1470587541541" />
+                  <mssgle:LineSegment
+                    End="15.5999999574254,15.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5999999574254,15.1470587541541"
+                    Point2="19.5999999574254,15.1470587541541"
+                    Point3="19.5999999574254,19.1470587541541" />
+                  <mssgle:LineSegment
+                    End="19.5999999574254,22.7941175083083" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Dim_Type_Reseau]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1242,8 +1588,16 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions">
+    <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -1263,12 +1617,35 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Type_Reseau]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1278,12 +1655,24 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="196.999997064471,132.999998018146" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

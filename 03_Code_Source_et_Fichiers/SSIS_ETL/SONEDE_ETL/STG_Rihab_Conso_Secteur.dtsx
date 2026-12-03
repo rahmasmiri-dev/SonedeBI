@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rihab_Conso_Secteur"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{5706BACB-BF76-46EE-9027-818814F3B87F}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{387DCECF-3873-42D2-9D92-5E7C24EBCF26}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,6 +21,8 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{5CD4F808-A5EA-4B03-9C8B-22710142BBDA}"
       DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "evolution-de-la-consommation-facturee-globale-par-secteur-en-1000-m3.xlsx"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
@@ -681,6 +683,14 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="144,41.6"
+          Id="Package\SQL_Log_End"
+          TopLeft="182.257143044167,304.352940909693" />
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\SQL_Log_Start"
+          TopLeft="127.571428664181,10.7058823435571" />
+        <NodeLayout
           Size="200,41.6"
           Id="Package\Tâche de flux de données"
           TopLeft="128.571428845124,234.764705676573" />
@@ -722,14 +732,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="148,41.6"
-          Id="Package\SQL_Log_Start"
-          TopLeft="127.571428664181,10.7058823435571" />
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\SQL_Log_End"
-          TopLeft="182.257143044167,304.352940909693" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="201.571428664181,52.3058823435571">
@@ -801,6 +803,18 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package.EventHandlers[OnError]\SQL_Log_Error"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\Tâche de flux de données">
     <LayoutInfo>
@@ -916,19 +930,6 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Tâche de flux de données\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Tâche de flux de données\Source Excel">
     <Properties>
       <Property>
@@ -941,17 +942,18 @@
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="148.8,41.6"
-          Id="Package.EventHandlers[OnError]\SQL_Log_Error"
-          TopLeft="60,60" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

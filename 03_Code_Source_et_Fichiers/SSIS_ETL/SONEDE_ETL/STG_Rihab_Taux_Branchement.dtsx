@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rihab_Taux_Branchement"
   DTS:PackageType="5"
-  DTS:VersionBuild="30"
-  DTS:VersionGUID="{9B52C19F-EDB1-48AB-AF10-2E33A4D0DC67}">
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{8D57C9A7-573B-4F75-B70D-82C952995333}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,6 +21,8 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{F7B9E9E5-1B02-46E1-BAC9-0202759242A1}"
       DTS:ObjectName="Gestionnaire de connexions Excel 5">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "evolution-du-taux-de-branchement-global-des-menages.xlsx"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"

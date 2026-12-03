@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rihab_Abonnes"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{1547E5DE-F337-46F3-AF14-47A5C5BB8481}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{CA189239-4C90-40A4-9526-7F43EFA82810}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,6 +21,8 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{3B46374C-32ED-4A43-AADA-E6516F7F3E7A}"
       DTS:ObjectName="Gestionnaire de connexions Excel 4">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "evolution-du-nombre-global-d-abonnes-par-usage.xlsx"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
