@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rahma_Nappe_Profonde"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{9DB2E0F5-3687-4C83-BFF2-92E49DFC1608}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{06C2C319-B279-40B6-9E9E-FFC355F0A9E8}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,11 +21,37 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{CB3DCE42-5BF7-42CF-B238-0C7260941C53}"
       DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "nappe-profonde.xlsx"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-profonde.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\nappe-profonde.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2D98D03E-BDE4-44ED-B84E-214C3B7FF1A9}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Rahma_Nappe_Profonde-{2D98D03E-BDE4-44ED-B84E-214C3B7FF1A9}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F99480AB-6F18-43D0-89FF-1C49732264CB}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SONEDE_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Rahma_Nappe_Profonde-{F99480AB-6F18-43D0-89FF-1C49732264CB}localhost\SQLEXPRESS.SONEDE_DW;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -250,8 +276,8 @@
               <connections>
                 <connection
                   refId="Package\DFT - Nappe Profonde\Destination OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -661,7 +687,7 @@
       </DTS:EventHandlers>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:Connection="{2D98D03E-BDE4-44ED-B84E-214C3B7FF1A9}"
           SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -697,7 +723,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:Connection="{2D98D03E-BDE4-44ED-B84E-214C3B7FF1A9}"
           SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -714,16 +740,33 @@
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D6ABFAA2-7F61-43A9-A190-7B6B8FC61FDE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2D98D03E-BDE4-44ED-B84E-214C3B7FF1A9}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Nappe_Profonde;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte]"
       DTS:CreationName=""
-      DTS:DTSID="{CB269FA9-E943-4444-A906-DC916FDCD17B}"
+      DTS:DTSID="{7DE2A425-DA49-429C-BA3A-413D6FA8A172}"
       DTS:From="Package\SQL - Log Start"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
-      DTS:To="Package\DFT - Nappe Profonde" />
+      DTS:To="Package\Tâche d'exécution de requêtes SQL" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
       DTS:CreationName=""
@@ -732,6 +775,14 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 1"
       DTS:To="Package\SQL - Log End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{A7AD1D85-8EAF-4F99-A072-93030B0AED74}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT - Nappe Profonde" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
@@ -811,40 +862,6 @@
           Id="Package\SQL - Log Start"
           TopLeft="127.142857413511,31.2470588851965" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="202.342857413511,72.8470588851965">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="107.828571623199,67.0941174627279"
-              Start="0,0"
-              End="107.828571623199,59.5941174627279">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.5470587313639" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.5470587313639"
-                    Point2="0,33.5470587313639"
-                    Point3="4,33.5470587313639" />
-                  <mssgle:LineSegment
-                    End="103.828571623199,33.5470587313639" />
-                  <mssgle:CubicBezierSegment
-                    Point1="103.828571623199,33.5470587313639"
-                    Point2="107.828571623199,33.5470587313639"
-                    Point3="107.828571623199,37.5470587313639" />
-                  <mssgle:LineSegment
-                    End="107.828571623199,59.5941174627279" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="310.17142903671,181.541176347924">
           <EdgeLayout.Curve>
@@ -870,6 +887,78 @@
                     Point3="28.3428572432121,25.9705882423322" />
                   <mssgle:LineSegment
                     End="28.3428572432121,36.4411764846644" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="367.857143640214,53.5294117177853" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="490.257143640214,95.1294117177853">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-150.885714603504,44.8117646301387"
+              Start="0,0"
+              End="-150.885714603504,37.3117646301387">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6542703903942" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.6542703903942"
+                    Point2="0,26.6542703903942"
+                    Point3="-4,26.6542703903942" />
+                  <mssgle:LineSegment
+                    End="-146.885714603504,26.6542703903942" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-146.885714603504,26.6542703903942"
+                    Point2="-150.885714603504,26.6542703903942"
+                    Point3="-150.885714603504,30.6542703903942" />
+                  <mssgle:LineSegment
+                    End="-150.885714603504,37.3117646301387" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="277.542857413511,52.0470588851965">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="90.3142862267033,22.2823528325888"
+              Start="0,0"
+              End="82.8142862267033,22.2823528325888">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="41.1571431133516,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="41.1571431133516,0"
+                    Point2="45.1571431133516,0"
+                    Point3="45.1571431133516,4" />
+                  <mssgle:LineSegment
+                    End="45.1571431133516,18.2823528325888" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45.1571431133516,18.2823528325888"
+                    Point2="45.1571431133516,22.2823528325888"
+                    Point3="49.1571431133516,22.2823528325888" />
+                  <mssgle:LineSegment
+                    End="82.8142862267033,22.2823528325888" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

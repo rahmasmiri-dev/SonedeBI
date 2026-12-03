@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Rahma_Nappe_Superficielle"
   DTS:PackageType="5"
-  DTS:VersionBuild="8"
-  DTS:VersionGUID="{4247414B-0A9B-4A8F-ADCA-6BB185142E7E}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{ACC1D401-BE8E-4378-BB06-88878A8CF3E0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,11 +21,37 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{EDA8400A-8AA7-4929-AB5D-BE949298BC75}"
       DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "nappe-superficielle.xlsx"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\pc-Rahma\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\nappe-superficielle.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\nappe-superficielle.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A5E70633-C24D-4BD1-BE67-104076CCCEEF}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Rahma_Nappe_Superficielle-{A5E70633-C24D-4BD1-BE67-104076CCCEEF}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{85328C82-9A50-4E28-AF3F-C9DF0FE1F94C}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SONEDE_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Rahma_Nappe_Superficielle-{85328C82-9A50-4E28-AF3F-C9DF0FE1F94C}localhost\SQLEXPRESS.SONEDE_DW;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -206,8 +232,8 @@
               <connections>
                 <connection
                   refId="Package\DFT - Nappe Superficielle\Destination OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -746,7 +772,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:Connection="{A5E70633-C24D-4BD1-BE67-104076CCCEEF}"
           SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -782,7 +808,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:Connection="{A5E70633-C24D-4BD1-BE67-104076CCCEEF}"
           SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -799,6 +825,23 @@
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{06BC0F4D-937B-447E-B3E0-5085E08E9BB9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A5E70633-C24D-4BD1-BE67-104076CCCEEF}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Nappe_Superficielle;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
@@ -812,10 +855,18 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
       DTS:CreationName=""
-      DTS:DTSID="{EEE9BDB9-9914-4A28-8FA3-9C33FEF1C63C}"
+      DTS:DTSID="{61E28CB3-4B96-4C2E-B614-4671C75D32CA}"
       DTS:From="Package\SQL - Log Start"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Tâche d'exécution de requêtes SQL" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{FB3957A9-F58D-4617-8E9A-90C3BEB35473}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
       DTS:To="Package\DFT - Nappe Superficielle" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
@@ -895,6 +946,10 @@
           Size="150.4,41.6"
           Id="Package\SQL - Log Start"
           TopLeft="260.714286269278,12.0235295793383" />
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="298.571429207009,101.705882263792" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="159.514285843531,99.7176470078812">
@@ -931,24 +986,64 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="260.714286269278,32.8235295793383">
+          TopLeft="335.914286269278,53.6235295793383">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-101.200000425747,25.2941174285429"
+              EndConnector="85.0571429377307,48.0823526844537"
               Start="0,0"
-              End="-101.200000425747,17.7941174285429">
+              End="85.0571429377307,40.5823526844537">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-97.2000004257475,0" />
+                    End="0,20.0411763422269" />
                   <mssgle:CubicBezierSegment
-                    Point1="-97.2000004257475,0"
-                    Point2="-101.200000425747,0"
-                    Point3="-101.200000425747,4" />
+                    Point1="0,20.0411763422269"
+                    Point2="0,24.0411763422269"
+                    Point3="4,24.0411763422269" />
                   <mssgle:LineSegment
-                    End="-101.200000425747,17.7941174285429" />
+                    End="81.0571429377307,24.0411763422269" />
+                  <mssgle:CubicBezierSegment
+                    Point1="81.0571429377307,24.0411763422269"
+                    Point2="85.0571429377307,24.0411763422269"
+                    Point3="85.0571429377307,28.0411763422269" />
+                  <mssgle:LineSegment
+                    End="85.0571429377307,40.5823526844537" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="298.571429207009,122.505882263792">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-40.2571433634782,-43.5882352559108"
+              Start="0,0"
+              End="-32.7571433634782,-43.5882352559108">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-16.1285716817391,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.1285716817391,0"
+                    Point2="-20.1285716817391,0"
+                    Point3="-20.1285716817391,-4" />
+                  <mssgle:LineSegment
+                    End="-20.1285716817391,-39.5882352559108" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.1285716817391,-39.5882352559108"
+                    Point2="-20.1285716817391,-43.5882352559108"
+                    Point3="-24.1285716817391,-43.5882352559108" />
+                  <mssgle:LineSegment
+                    End="-32.7571433634782,-43.5882352559108" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -976,7 +1071,7 @@
     design-time-name="Package\DFT - Nappe Superficielle">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="160.8,41.6"
           Id="Package\DFT - Nappe Superficielle\Nombre de lignes"
@@ -1024,9 +1119,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1060,9 +1153,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1090,9 +1181,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
