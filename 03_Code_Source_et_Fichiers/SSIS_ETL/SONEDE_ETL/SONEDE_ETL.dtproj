@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZ3fe0FAzZEysTUjXal9BxAAAAAACAAAAAAAQZgAAAAEAACAAAAD0RqLD93NoG6/bdryxZ/F9K7TOdoMH2fWAzvvKO67+UQAAAAAOgAAAAAIAACAAAACF8dVUKHtuZx9GFIBhqKEh/It2Wm0plcq9uo0hdixtaZAAAAB1doF1+u5LTeBMPU3CVrfYU9UEFOODUdwlOTDzfWVuBg9BM3zilzObSrblua8prycwerGs4WnlA6lTP06EYqrdhmPsdV1PR8wnf+7msNm4qHHsqhW07qy5/711cqiQsOuPL28NC4dBMRN55Q4bnet818hAIgIClgKIC11PBfulGLTVCD8QR9fdmqOTIWUxKIlAAAAAPNKakLvqiKebv1dHrEtc/1ApTQ1QKqZGNEc1dkeijNu7iKNKJ3FBnfJvbyPudZarzXR4Z1Yz7Tp7afcHPyTGrg==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZ3fe0FAzZEysTUjXal9BxAAAAAACAAAAAAAQZgAAAAEAACAAAAAb+GfMKWAraHhVhG8xjcOXh6Zx+B9ePN0JW5YkImIgAwAAAAAOgAAAAAIAACAAAAAubJOLVeqHiTeHr4nGkHJdUF5b7p2Kugw5s6nRD0l5v5AAAADaihE1cm1PMZ6nulBUVeoASc35ETwnWnV7afDJzqh654qfihXsKi4VHi47dqjpv4TzY+oHCoqFU3Z/hMLC/svlPJRd6qMhZWe56T6cPSpFu2B43c0zzwSDIgnlZNwgQPjc+jRc/kHFrhdG+Xk+S/uLi96gVOqER+fJ1dsbjAOuA3U09PdTaGVfOfsEiDeWbrpAAAAAIpt5RwAmRv/tmGvA7qdTDsmm+fMRiIC8LwgcqZUwXSSOC9/wffcOiEsvAn0aPW3ZQvCuz5V8W2jeGLFNvtHFBQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -38,6 +38,8 @@
           <SSIS:Package SSIS:Name="STG_Wael_Branchement_2019.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Wael_Conso_Par_Secteur.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Wael_Conso_Par_Usage.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="DIM_Usage.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="DIM_Milieu.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -1435,6 +1437,40 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="DIM_Usage.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{0F15FABB-DE19-4C2A-A465-752262316B94}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Usage</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{DE065FD4-BA87-43F8-B5EB-BEE0B7925C73}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="DIM_Milieu.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{5A709B23-58A5-433D-A021-7580E4FAC188}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Milieu</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{7DD80C36-9083-4EB0-8A5F-6DB6CBE396EF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
