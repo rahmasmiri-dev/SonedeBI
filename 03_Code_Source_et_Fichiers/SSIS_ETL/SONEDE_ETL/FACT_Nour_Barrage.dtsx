@@ -1,0 +1,1025 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/3/2026 12:52:25 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-M19EEUK"
+  DTS:CreatorName="DESKTOP-M19EEUK\HP"
+  DTS:DTSID="{08F93F2E-222C-4644-B543-69568200859A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{07C74F63-8B22-48EA-A607-6D0752E49092}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Charger_Fact_Barrage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{854A5289-278F-44B5-A8E8-42C42BBB7FF9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Charger_Fact_Barrage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Fact_Barrage]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Reserve_Mm3]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Reserve_Mm3"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve_Mm3]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Reserve_Mm3]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Capacite_Mm3]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Capacite_Mm3"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mm3]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Capacite_Mm3]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Apports_Mm3]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Apports_Mm3"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Mm3]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Apports_Mm3]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Barrage_SK]"
+                      cachedDataType="i4"
+                      cachedName="Barrage_SK"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage_SK]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche avec correspondance].Columns[Barrage_SK]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Taux_Remplissage]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Taux_Remplissage"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Remplissage_Pct]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Taux_Remplissage]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Temps_SK]"
+                      cachedDataType="i4"
+                      cachedName="Temps_SK"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Fact_ID]"
+                      dataType="i8"
+                      name="Fact_ID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      dataType="i4"
+                      name="Temps_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage_SK]"
+                      dataType="i4"
+                      name="Barrage_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve_Mm3]"
+                      dataType="numeric"
+                      name="Reserve_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mm3]"
+                      dataType="numeric"
+                      name="Capacite_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Remplissage_Pct]"
+                      dataType="numeric"
+                      name="Taux_Remplissage_Pct"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Mm3]"
+                      dataType="numeric"
+                      name="Apports_Mm3"
+                      precision="18"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Dim_Barrage"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Barrage_SK,
+    CAST(Nom_Barrage AS NVARCHAR(100)) AS Nom_Barrage
+FROM dbo.Dim_Barrage;</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    Barrage_SK,
+    CAST(Nom_Barrage AS NVARCHAR(100)) AS Nom_Barrage
+FROM dbo.Dim_Barrage;) [refTable]
+where [refTable].[Nom_Barrage] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Barrage_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nom_Barrage" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche].Columns[Nom_Barrage]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Barrage"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Nom_Barrage</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche avec correspondance].Columns[Barrage_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche avec correspondance].Columns[Barrage_SK]"
+                      name="Barrage_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Barrage_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Dim_Temp"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Temps_SK,
+    CAST(Annee AS INT) AS Annee,
+    CAST(Mois AS INT) AS Mois
+FROM dbo.Dim_Temps;</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    Temps_SK,
+    CAST(Annee AS INT) AS Annee,
+    CAST(Mois AS INT) AS Mois
+FROM dbo.Dim_Temps;) [refTable]
+where [refTable].[Annee] = ? and [refTable].[Mois] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Temps_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Annee" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Mois" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Annee]};#{Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Mois]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche].Columns[Annee]"
+                      cachedDataType="i4"
+                      cachedName="Annee"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Annee]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Annee</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche].Columns[Mois]"
+                      cachedDataType="i4"
+                      cachedName="Mois"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Mois]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Mois</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      name="Temps_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Temps_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Stg_Barrages"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(UPPER(LTRIM(RTRIM(Barrage))) AS NVARCHAR(100))
+        AS Nom_Barrage,
+    YEAR(Date_Releve) AS Annee,
+    MONTH(Date_Releve) AS Mois,
+    CAST(REPLACE(NULLIF(TRIM(Reserve_Mm3), ''), ',', '.')
+        AS DECIMAL(18,3)) AS Reserve_Mm3,
+    CAST(REPLACE(NULLIF(TRIM(Capacite_Mm3), ''), ',', '.')
+        AS DECIMAL(18,3)) AS Capacite_Mm3,
+    CAST(REPLACE(NULLIF(TRIM(Taux_Remplissage), ''), ',', '.')
+        AS DECIMAL(18,3)) AS Taux_Remplissage,
+    CAST(REPLACE(NULLIF(TRIM(Apports_Mm3), ''), ',', '.')
+        AS DECIMAL(18,3)) AS Apports_Mm3
+FROM SA_SONEDE.dbo.Stg_Barrages;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Reserve_Mm3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Reserve_Mm3]"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Reserve_Mm3]"
+                      name="Reserve_Mm3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Capacite_Mm3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_Mm3]"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Capacite_Mm3]"
+                      name="Capacite_Mm3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Taux_Remplissage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Taux_Remplissage]"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Taux_Remplissage]"
+                      name="Taux_Remplissage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Apports_Mm3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Apports_Mm3]"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Apports_Mm3]"
+                      name="Apports_Mm3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Barrage]"
+                      length="100"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]"
+                      name="Nom_Barrage"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Barrage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      dataType="i4"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Reserve_Mm3]"
+                      dataType="numeric"
+                      name="Reserve_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_Mm3]"
+                      dataType="numeric"
+                      name="Capacite_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Taux_Remplissage]"
+                      dataType="numeric"
+                      name="Taux_Remplissage"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB].ExternalColumns[Apports_Mm3]"
+                      dataType="numeric"
+                      name="Apports_Mm3"
+                      precision="18"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      name="Mois" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Reserve_Mm3]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Reserve_Mm3]"
+                      name="Reserve_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_Mm3]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_Mm3]"
+                      name="Capacite_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Taux_Remplissage]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Taux_Remplissage]"
+                      name="Taux_Remplissage"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Apports_Mm3]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Apports_Mm3]"
+                      name="Apports_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Barrage]"
+                      name="Nom_Barrage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\DFT_Charger_Fact_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DFT_Charger_Fact_Barrage"
+          TopLeft="56.428571548693,81.8235293400432" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Charger_Fact_Barrage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages"
+          TopLeft="130.714285992542,52.7647058361026" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage"
+          TopLeft="133.571428855767,140.705882229607" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de source OLE DB]"
+          TopLeft="214.342857424155,94.3647058361026">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.3411763935044"
+              Start="0,0"
+              End="0,38.8411763935044">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.8411763935044" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp"
+          TopLeft="144.285714592861,220.235293924602" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="217.928571724314,182.305882229607">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.9294116949953"
+              Start="0,0"
+              End="0,30.4294116949953">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4294116949953" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,9.41001834749764,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Charger_Fact_Barrage\Destination OLE DB"
+          TopLeft="124.285714550286,299.894117417148" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Barrage.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="220.685714592861,261.835293924602">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11.2000000425747,38.0588234925456"
+              Start="0,0"
+              End="-11.2000000425747,30.5588234925456">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.0294117462728" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.0294117462728"
+                    Point2="0,19.0294117462728"
+                    Point3="-4,19.0294117462728" />
+                  <mssgle:LineSegment
+                    End="-7.20000004257469,19.0294117462728" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.20000004257469,19.0294117462728"
+                    Point2="-11.2000000425747,19.0294117462728"
+                    Point3="-11.2000000425747,23.0294117462728" />
+                  <mssgle:LineSegment
+                    End="-11.2000000425747,30.5588234925456" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-97.2770117400374,24.0294117462728,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Barrage\SRC_Stg_Barrages">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Barrage">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Barrage\LKP_Dim_Temp">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Barrage\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
