@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Melak_Abonnes"
   DTS:PackageType="5"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{67C74E86-E0D8-4EEE-B1A9-8BEE684E7BEB}">
+  DTS:VersionBuild="43"
+  DTS:VersionGUID="{65F20B92-C2A6-4D90-B8EB-CC079FEF4AFA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -28,7 +28,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\nombre-d-abonnes-par-usage-en-2007.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\nombre-d-abonnes-par-usage-en-2007.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -1423,15 +1423,19 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="220,41.6"
+          Size="220,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes"
           TopLeft="79.2285716977047,114.105882058682" />
         <NodeLayout
-          Size="182.4,41.6"
+          Size="180.666666666667,41.3333333333334"
+          Id="Package\FEL - Fichiers abonnes\EXP - Annee courante"
+          TopLeft="149.285714603504,29.4470587598514" />
+        <NodeLayout
+          Size="182.666666666667,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\EXP - Cumul chargees"
           TopLeft="101.62857165513,268.117646757191" />
         <NodeLayout
-          Size="158.4,41.6"
+          Size="158.666666666667,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\EXP - Cumul lues"
           TopLeft="115.200000255448,197.764705551227" />
         <EdgeLayout
@@ -1478,10 +1482,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="180.8,41.6"
-          Id="Package\FEL - Fichiers abonnes\EXP - Annee courante"
-          TopLeft="149.285714603504,29.4470587598514" />
         <EdgeLayout
           Id="Package\FEL - Fichiers abonnes.PrecedenceConstraints[Contrainte 2]"
           TopLeft="239.685714603504,71.0470587598514">
@@ -1521,20 +1521,20 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="335.2,364.8"
-          Size="335.2,408"
+          PanelSize="335.333333333334,365.333333333334"
+          Size="335.333333333334,408"
           Id="Package\FEL - Fichiers abonnes"
           TopLeft="4.40000002128718,206.470588054315" />
         <NodeLayout
-          Size="172,41.6"
+          Size="172,41.3333333333334"
           Id="Package\SQL - Journal debut"
           TopLeft="80.7142858861052,35.9411764390844" />
         <NodeLayout
-          Size="156.8,41.6"
+          Size="156.666666666667,41.3333333333334"
           Id="Package\SQL - Journal fin"
           TopLeft="113.571428813192,660.305882024497" />
         <NodeLayout
-          Size="196.8,41.6"
+          Size="196.666666666667,41.3333333333334"
           Id="Package\SQL - Vider Stg_Abonnes 2007-2011"
           TopLeft="170.714286077692,134.588235176146" />
         <EdgeLayout
@@ -1658,33 +1658,33 @@
     design-time-name="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="142.4,41.6"
+          Size="142.666666666667,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\UNP - Usages"
           TopLeft="250.514286109623,292.117646802771" />
         <NodeLayout
-          Size="182.4,41.6"
+          Size="182.666666666667,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\DER - Annee et fichier"
           TopLeft="224.371428962204,209.529411581045" />
         <NodeLayout
-          Size="169.6,41.6"
+          Size="169.333333333334,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\OLE - Stg_Abonnes"
           TopLeft="236.428571761567,598.047058406606" />
         <NodeLayout
-          Size="154.4,41.6"
+          Size="154.666666666667,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\RC - Lignes lues"
           TopLeft="178.57142895156,120.058823424176" />
         <NodeLayout
-          Size="180,41.6"
+          Size="180,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\XLS - Fichier abonnes"
           TopLeft="127.857143129317,25.99999997721" />
         <NodeLayout
-          Size="177.6,41.6"
+          Size="177.333333333334,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\RC - Lignes chargees"
           TopLeft="222.857143161248,488.752940795743" />
         <NodeLayout
-          Size="135.2,41.6"
+          Size="135.333333333334,41.3333333333334"
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes\CNV - Texte"
           TopLeft="263.114286141554,409.117646700216" />
         <EdgeLayout
@@ -1718,7 +1718,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1752,7 +1754,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1786,7 +1790,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1808,7 +1814,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1842,7 +1850,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1876,7 +1886,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
