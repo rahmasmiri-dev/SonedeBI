@@ -26,8 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-	<SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIJ6BQhSL40Ga54aSTQmTEQAAAAACAAAAAAADZgAAAAEAACAAAAD2V0vaLjxA217DTR18wKh9czAibJTjzTJh0rBQsi6cxwAAAAAOgAAAAAIAACAAAADl74t7J2s7kuYmfNEAR37rMp/7vNtdlgkULcYY8zeEqPAAAAD4egJ4Pi88ZcHKWsfP8H9lzQmfNAj+zxrWkjWg0tPuwGG3wkCFDyd1gGAWY6S7NejQd1ivqzlfSP5bCZPc960B154aXdQFrf/btrOTXGKUJ7xRB029pONZ2UJ/llta3cTSIjlb5q0ytnigcc1IfKJ8nVLoq8pmYtg4WXYJekk1SHVk8+YRVJPZdwjWESbtLpdAAAAAoixBtVFQTO5XxyIEGMatTVeOPZDJ5YhrwAsfsoQ5dM5dTV4aOyCSVIbebob/L5G6KtwZvuIvbmLylQL54J0Gog==</SSIS:Property>
-
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAATAyrHRtJo0CUwV9d56AeLAAAAAACAAAAAAAQZgAAAAEAACAAAADLGTmN4wlPpTcyLcYkyCYnp4DU52bQNKOr3WEU8MKOeQAAAAAOgAAAAAIAACAAAAARBtcfmFw1UN1RXbZuR7Uv6KAfTCNlJyCA/0OEX2LWPZAAAAD64/oC0SpTiUgeWB9QVuGfsLrb9mr42fsJLDKTGBKuXzWceoUpkK8fkbTsPpJHnx/9e0yA3xavYXdlUgh/K/iU980OV5FNor1qPrW0IIrf/rbwvdhnQd6d1PeZ62pXhFOQ5C6NajMQCAbhwXTPB1Pr1SBA5plGfWirx5+5ScPXY40Cv0q1pJq5tnP7lUB588VAAAAAMx095aDG20ZNyo04lkU7MhJwhL+aeEayNp+HGIG16yOEIk++Cf1zZy93QAEyn0Hhv3H3xF0plvYGp8UMH4ECuA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -46,7 +45,6 @@
           <SSIS:Package SSIS:Name="STG_Melak_Climat.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Melak_Population.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="FAIT_Melak_Climat_Demo.dtsx" SSIS:EntryPoint="1" />
-
           <SSIS:Package SSIS:Name="STG_Rihab_Conso_Secteur.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Rihab_Branchements_Global.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Rihab_Casses.dtsx" SSIS:EntryPoint="1" />
@@ -73,8 +71,6 @@
           <SSIS:Package SSIS:Name="DIM_Milieu.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="DIM_Usage.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="FACT_Abonnes.dtsx" SSIS:EntryPoint="1" />
-
-
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -108,7 +104,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-SONEDE_ETL-{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}localhost.SA_SONEDE;Auto Translate=False;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-SONEDE_ETL-{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}localhost.SA_SONEDE;Trust Server Certificate=True;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -212,7 +208,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">localhost</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">localhost\SQLEXPRESS</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -256,7 +252,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-SONEDE_ETL-{C62CCA62-93F2-4463-8C92-25797BC2A0CA}localhost.SONEDE_DW;Trust Server Certificate=True;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-SONEDE_ETL-{C62CCA62-93F2-4463-8C92-25797BC2A0CA}localhost.SONEDE_DW;Auto Translate=False;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -360,7 +356,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">localhost\SQLEXPRESS</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">localhost</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -3301,40 +3297,24 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
-            </SSIS:PackageMetaData><SSIS:PackageMetaData SSIS:Name="DIM_Territoire.dtsx">
-        <SSIS:Properties>
-          <SSIS:Property SSIS:Name="ID">{B45D1808-46E0-462E-BEB9-7CD07E768548}</SSIS:Property>
-          <SSIS:Property SSIS:Name="Name">DIM_Territoire</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionBuild">68</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionComments">
-          </SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionGUID">{4C89B312-5973-4463-B9A5-AC93133A55B2}</SSIS:Property>
-          <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-          <SSIS:Property SSIS:Name="Description">
-          </SSIS:Property>
-          <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-        </SSIS:Properties>
-        <SSIS:Parameters />
-      </SSIS:PackageMetaData>
-      <SSIS:PackageMetaData SSIS:Name="DIM_Usage.dtsx">
-        <SSIS:Properties>
-          <SSIS:Property SSIS:Name="ID">{2A1E86AD-EA96-48AA-B0B3-1D3F2CFF995E}</SSIS:Property>
-          <SSIS:Property SSIS:Name="Name">DIM_Usage</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionBuild">17</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionComments">
-          </SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionGUID">{B97B5911-BC89-42BC-BB1D-EEE6B4BB6F1F}</SSIS:Property>
-          <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-          <SSIS:Property SSIS:Name="Description">
-          </SSIS:Property>
-          <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-        </SSIS:Properties>
-        <SSIS:Parameters />
-      </SSIS:PackageMetaData>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="DIM_Territoire.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{B45D1808-46E0-462E-BEB9-7CD07E768548}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Territoire</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">68</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{4C89B312-5973-4463-B9A5-AC93133A55B2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="FAIT_Melak_Branchement.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{61EBCE26-5237-450C-9171-844C32B73451}</SSIS:Property>
@@ -3521,7 +3501,6 @@
               </SSIS:Properties>
               <SSIS:Parameters />
             </SSIS:PackageMetaData>
-
             <SSIS:PackageMetaData SSIS:Name="STG_Rihab_Conso_Secteur.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{0C060EEF-37DD-40DE-ACF5-1CEE66E27685}</SSIS:Property>
@@ -4546,8 +4525,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -5142,8 +5119,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -5342,8 +5317,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -5542,8 +5515,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -5742,8 +5713,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -5976,8 +5945,6 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">
-                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -6823,10 +6790,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Fadi_ProdDistribDesserteQualite</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">49</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">61</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{8FFA6B55-8D9C-4791-BFA5-69C3C11CA5A8}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{E1B43709-3D39-4771-AB48-CDB91EC98C7D}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -7820,25 +7787,40 @@
               </SSIS:Properties>
               <SSIS:Parameters />
             </SSIS:PackageMetaData>
-<SSIS:PackageMetaData SSIS:Name="FACT_Abonnes.dtsx">
-          <SSIS:Properties>
-            <SSIS:Property SSIS:Name="ID">{9D1E4B2A-7C3F-4E8B-9A1D-2F6E8C4B5A71}</SSIS:Property>
-            <SSIS:Property SSIS:Name="Name">FACT_Abonnes</SSIS:Property>
-            <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-            <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-            <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
-            <SSIS:Property SSIS:Name="VersionComments">
-            </SSIS:Property>
-            <SSIS:Property SSIS:Name="VersionGUID">{3B8F2C1E-5D4A-49B7-8E2C-1A9D7F6E3B42}</SSIS:Property>
-            <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-            <SSIS:Property SSIS:Name="Description">
-            </SSIS:Property>
-            <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-          </SSIS:Properties>
-          <SSIS:Parameters />
-        </SSIS:PackageMetaData>
-
-
+            <SSIS:PackageMetaData SSIS:Name="DIM_Usage.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{2A1E86AD-EA96-48AA-B0B3-1D3F2CFF995E}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">DIM_Usage</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">17</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{B97B5911-BC89-42BC-BB1D-EEE6B4BB6F1F}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="FACT_Abonnes.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{9D1E4B2A-7C3F-4E8B-9A1D-2F6E8C4B5A71}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">FACT_Abonnes</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{3B8F2C1E-5D4A-49B7-8E2C-1A9D7F6E3B42}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
       </SSIS:Project>

@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Fadi_ProdDistribDesserteQualite"
   DTS:PackageType="5"
-  DTS:VersionBuild="59"
-  DTS:VersionGUID="{285CFD3D-B388-44D0-8F22-9BD991792678}">
+  DTS:VersionBuild="64"
+  DTS:VersionGUID="{E86CB7BA-7526-4F6D-8FBC-12AFCEABD334}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -348,7 +348,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Desserte]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Desserte]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -437,8 +437,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -446,25 +445,15 @@
                       length="50"
                       name="Milieu" />
                     <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
-                      dataType="wstr"
-                      length="100"
-                      name="Region" />
-                    <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Population_Desservie_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Population_Desservie_1000" />
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Operateur]"
                       dataType="wstr"
@@ -475,6 +464,14 @@
                       dataType="wstr"
                       length="50"
                       name="Effectif_Population_1000" />
+                    <externalMetadataColumn
+                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1177,7 +1174,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Distribution]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Distribution_Mensuelle]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -1255,42 +1252,31 @@
                       externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
                       lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Territoire_Str]" />
                     <inputColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="Volume_Str"
-                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
-                      lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
-                    <inputColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Mois_Clean]"
                       cachedDataType="wstr"
                       cachedLength="30"
                       cachedName="Mois_Clean"
                       externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
                       lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Mois_Clean]" />
+                    <inputColumn
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Volume_Str"
+                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
-                      dataType="wstr"
-                      length="30"
-                      name="Volume_Distribue_1000m3" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
                       dataType="wstr"
@@ -1301,6 +1287,19 @@
                       dataType="wstr"
                       length="100"
                       name="Territoire" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Volume_1000m3" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -2043,7 +2042,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Distribution]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Distribution_Mensuelle]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -2121,42 +2120,31 @@
                       externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
                       lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Territoire_Clean]" />
                     <inputColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="Volume_Str"
-                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
-                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
-                    <inputColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File_New]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Source_File_New"
                       externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File_New]" />
+                    <inputColumn
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Volume_Str"
+                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
-                      dataType="wstr"
-                      length="30"
-                      name="Volume_Distribue_1000m3" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
                       dataType="wstr"
@@ -2167,6 +2155,19 @@
                       dataType="wstr"
                       length="100"
                       name="Territoire" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Volume_1000m3" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -4355,7 +4356,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="DELETE FROM dbo.Stg_Production WHERE Source_File = N'ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx';&#xA;DELETE FROM dbo.Stg_Taux_Branchement_Menages WHERE Source_File IN (N'taux-de-branchement-des-menages-par-gouvernorat.xlsx', N'taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx');&#xA;DELETE FROM dbo.Stg_Distribution WHERE Source_File IN (N'volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx', N'volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx');&#xA;DELETE FROM dbo.Stg_Desserte WHERE Source_File = N'desserte-globale-annuelle-en-1000-habitants.xlsx';&#xA;DELETE FROM dbo.Stg_Qualite WHERE Source_File = N'variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Fadi_Distribution_Mensuelle; TRUNCATE TABLE dbo.Stg_Fadi_Desserte; TRUNCATE TABLE dbo.Stg_Fadi_Taux_Branchement_Gouv; DELETE FROM dbo.Stg_Production WHERE Source_File = N'ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx'; DELETE FROM dbo.Stg_Qualite WHERE Source_File = N'variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -4704,7 +4705,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -4800,8 +4801,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -4811,33 +4811,36 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
                       dataType="wstr"
                       length="100"
                       name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -4882,7 +4885,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -4978,8 +4981,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -4989,33 +4991,36 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
                       dataType="wstr"
                       length="100"
                       name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -5708,7 +5713,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
+                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -5804,8 +5809,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="10"
+                      dataType="i4"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -5815,33 +5819,36 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="30"
+                      length="50"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
                       dataType="wstr"
                       length="100"
                       name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -6552,9 +6559,13 @@
           Id="Package\Distribution Mensuelle par District"
           TopLeft="192.49999139458,876.966642429035" />
         <NodeLayout
+          Size="129.333333333334,42.6666666666667"
+          Id="Package\Journal fin"
+          TopLeft="164.999992623925,1209.08331303199" />
+        <NodeLayout
           Size="172,42.6666666666667"
           Id="Package\Production par Pôle"
-          TopLeft="54.3749975692482,544.699974026681" />
+          TopLeft="127.499994300306,672.749967920782" />
         <NodeLayout
           Size="188,42.6666666666667"
           Id="Package\Qualité Bactériologique"
@@ -6563,6 +6574,10 @@
           Size="200.666666666667,42.6666666666667"
           Id="Package\SQL - Delete Staging Fadi"
           TopLeft="49.3749977927655,302.899985556604" />
+        <NodeLayout
+          Size="173.333333333334,42.6666666666667"
+          Id="Package\SQL - Journal debut"
+          TopLeft="92.4999958649279,169.599994297028" />
         <NodeLayout
           Size="204,42.6666666666667"
           Id="Package\Taux Branchement Milliers"
@@ -6573,30 +6588,30 @@
           TopLeft="394.083323107411,1130.71664444367" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="149.708331126099,345.56665222327">
+          TopLeft="149.708331126099,345.566652223271">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-9.33333355685065,199.133321803411"
+              EndConnector="63.7916631742073,327.183315697511"
               Start="0,0"
-              End="-9.33333355685065,191.633321803411">
+              End="63.7916631742073,319.683315697511">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,95.5666609017053" />
+                    End="0,159.591657848755" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,95.5666609017053"
-                    Point2="0,99.5666609017053"
-                    Point3="-4,99.5666609017053" />
+                    Point1="0,159.591657848755"
+                    Point2="0,163.591657848755"
+                    Point3="4,163.591657848755" />
                   <mssgle:LineSegment
-                    End="-5.33333355685065,99.5666609017053" />
+                    End="59.7916631742073,163.591657848755" />
                   <mssgle:CubicBezierSegment
-                    Point1="-5.33333355685065,99.5666609017053"
-                    Point2="-9.33333355685065,99.5666609017053"
-                    Point3="-9.33333355685065,103.566660901705" />
+                    Point1="59.7916631742073,163.591657848755"
+                    Point2="63.7916631742073,163.591657848755"
+                    Point3="63.7916631742073,167.591657848755" />
                   <mssgle:LineSegment
-                    End="-9.33333355685065,191.633321803411" />
+                    End="63.7916631742073,319.683315697511" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6607,30 +6622,24 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="140.374997569248,587.366640693347">
+          TopLeft="299.499994300306,694.083301254115">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="96.0833305952451,148.066675159136"
+              EndConnector="-63.0416661358128,41.3500145983692"
               Start="0,0"
-              End="96.0833305952451,140.566675159136">
+              End="-63.0416661358128,33.8500145983692">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,70.0333375795681" />
+                    End="-59.0416661358128,0" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,70.0333375795681"
-                    Point2="0,74.0333375795681"
-                    Point3="4,74.0333375795681" />
+                    Point1="-59.0416661358128,0"
+                    Point2="-63.0416661358128,0"
+                    Point3="-63.0416661358128,4" />
                   <mssgle:LineSegment
-                    End="92.0833305952451,74.0333375795681" />
-                  <mssgle:CubicBezierSegment
-                    Point1="92.0833305952451,74.0333375795681"
-                    Point2="96.0833305952451,74.0333375795681"
-                    Point3="96.0833305952451,78.0333375795681" />
-                  <mssgle:LineSegment
-                    End="96.0833305952451,140.566675159136" />
+                    End="-63.0416661358128,33.8500145983692" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6809,10 +6818,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="173.333333333334,42.6666666666667"
-          Id="Package\SQL - Journal debut"
-          TopLeft="92.4999958649279,169.599994297028" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 7]"
           TopLeft="179.166662531595,212.266660963694">
@@ -6847,10 +6852,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.333333333334,42.6666666666667"
-          Id="Package\Journal fin"
-          TopLeft="164.999992623925,1209.08331303199" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 8]"
           TopLeft="498.083323107411,1173.38331111034">
@@ -6888,6 +6889,18 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="313.999990642071,338.999989897013" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\Desserte Globale Annuelle">
     <LayoutInfo>
@@ -6906,9 +6919,17 @@
           Id="Package\Desserte Globale Annuelle\Destination OLE DB"
           TopLeft="281.499992668629,498.499986201525" />
         <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Desserte Globale Annuelle\Nombre de lignes 1"
+          TopLeft="319.791656245167,394.066653153102" />
+        <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Desserte Globale Annuelle\Colonne dérivée"
           TopLeft="298.499990992248,288.799992415905" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Desserte Globale Annuelle\Nombre de lignes"
+          TopLeft="311.333329757055,131.299993739128" />
         <EdgeLayout
           Id="Package\Desserte Globale Annuelle.Paths[Sortie Unpivot]"
           TopLeft="362.833326598008,246.166660765807">
@@ -6943,10 +6964,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Desserte Globale Annuelle\Nombre de lignes"
-          TopLeft="311.333329757055,131.299993739128" />
         <EdgeLayout
           Id="Package\Desserte Globale Annuelle.Paths[Sortie de source Excel]"
           TopLeft="407.541655526186,69.5166664592425">
@@ -6981,44 +6998,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Desserte Globale Annuelle.Paths[Nombre de lignes sortie 1]"
-          TopLeft="392.666663090388,173.966660405795">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-29.8333364923798,29.533333693345"
-              Start="0,0"
-              End="-29.8333364923798,22.033333693345">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.7666668466725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.7666668466725"
-                    Point2="0,14.7666668466725"
-                    Point3="-4,14.7666668466725" />
-                  <mssgle:LineSegment
-                    End="-25.8333364923798,14.7666668466725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-25.8333364923798,14.7666668466725"
-                    Point2="-29.8333364923798,14.7666668466725"
-                    Point3="-29.8333364923798,18.7666668466725" />
-                  <mssgle:LineSegment
-                    End="-29.8333364923798,22.033333693345" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Desserte Globale Annuelle\Nombre de lignes 1"
-          TopLeft="319.791656245167,394.066653153102" />
         <EdgeLayout
           Id="Package\Desserte Globale Annuelle.Paths[Sortie de colonne dérivée]"
           TopLeft="375.833324325581,331.466659082572">
@@ -7087,6 +7066,40 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Desserte Globale Annuelle.Paths[Nombre de lignes sortie 1]"
+          TopLeft="392.666663090388,173.966660405795">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-29.8333364923798,29.533333693345"
+              Start="0,0"
+              End="-29.8333364923798,22.033333693345">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.7666668466725" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.7666668466725"
+                    Point2="0,14.7666668466725"
+                    Point3="-4,14.7666668466725" />
+                  <mssgle:LineSegment
+                    End="-25.8333364923798,14.7666668466725" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-25.8333364923798,14.7666668466725"
+                    Point2="-29.8333364923798,14.7666668466725"
+                    Point3="-29.8333364923798,18.7666668466725" />
+                  <mssgle:LineSegment
+                    End="-29.8333364923798,22.033333693345" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -7130,85 +7143,17 @@
           Id="Package\Distribution Mensuelle Nationale\Destination OLE DB"
           TopLeft="253.99999243021,656.999980419875" />
         <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\Distribution Mensuelle Nationale\Colonne dérivée"
-          TopLeft="192.999994248152,362.999989181757" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Distribution Mensuelle Nationale\Nombre de lignes 1"
+          TopLeft="383.999988555909,519.999984502793" />
         <NodeLayout
           Size="162.666666666667,42.6666666666667"
           Id="Package\Distribution Mensuelle Nationale\Nombre de lignes"
           TopLeft="449.999986588955,294.999991208315" />
-        <EdgeLayout
-          Id="Package\Distribution Mensuelle Nationale.Paths[Sortie de source Excel]"
-          TopLeft="295.666659931342,246.666660586993">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="235.666659990947,48.3333306213225"
-              Start="0,0"
-              End="235.666659990947,40.8333306213225">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,20.1666653106612" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,20.1666653106612"
-                    Point2="0,24.1666653106612"
-                    Point3="4,24.1666653106612" />
-                  <mssgle:LineSegment
-                    End="231.666659990947,24.1666653106612" />
-                  <mssgle:CubicBezierSegment
-                    Point1="231.666659990947,24.1666653106612"
-                    Point2="235.666659990947,24.1666653106612"
-                    Point3="235.666659990947,28.1666653106612" />
-                  <mssgle:LineSegment
-                    End="235.666659990947,40.8333306213225" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Distribution Mensuelle Nationale.Paths[Nombre de lignes sortie 1]"
-          TopLeft="531.333319922289,337.666657874982">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-260.999992340803,25.3333313067752"
-              Start="0,0"
-              End="-260.999992340803,17.8333313067752">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,8.66666565338758" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,8.66666565338758"
-                    Point2="0,12.6666656533876"
-                    Point3="-4,12.6666656533876" />
-                  <mssgle:LineSegment
-                    End="-256.999992340803,12.6666656533876" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-256.999992340803,12.6666656533876"
-                    Point2="-260.999992340803,12.6666656533876"
-                    Point3="-260.999992340803,16.6666656533876" />
-                  <mssgle:LineSegment
-                    End="-260.999992340803,17.8333313067752" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Distribution Mensuelle Nationale\Nombre de lignes 1"
-          TopLeft="383.999988555909,519.999984502793" />
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Distribution Mensuelle Nationale\Colonne dérivée"
+          TopLeft="192.999994248152,362.999989181757" />
         <EdgeLayout
           Id="Package\Distribution Mensuelle Nationale.Paths[Sortie de colonne dérivée]"
           TopLeft="270.333327581485,405.666655848424">
@@ -7277,11 +7222,79 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Distribution Mensuelle Nationale.Paths[Nombre de lignes sortie 1]"
+          TopLeft="531.333319922289,337.666657874982">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-260.999992340803,25.3333313067752"
+              Start="0,0"
+              End="-260.999992340803,17.8333313067752">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.66666565338758" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.66666565338758"
+                    Point2="0,12.6666656533876"
+                    Point3="-4,12.6666656533876" />
+                  <mssgle:LineSegment
+                    End="-256.999992340803,12.6666656533876" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-256.999992340803,12.6666656533876"
+                    Point2="-260.999992340803,12.6666656533876"
+                    Point3="-260.999992340803,16.6666656533876" />
+                  <mssgle:LineSegment
+                    End="-260.999992340803,17.8333313067752" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Distribution Mensuelle Nationale.Paths[Sortie de source Excel]"
+          TopLeft="295.666659931342,246.666660586993">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="235.666659990947,48.3333306213225"
+              Start="0,0"
+              End="235.666659990947,40.8333306213225">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1666653106612" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.1666653106612"
+                    Point2="0,24.1666653106612"
+                    Point3="4,24.1666653106612" />
+                  <mssgle:LineSegment
+                    End="231.666659990947,24.1666653106612" />
+                  <mssgle:CubicBezierSegment
+                    Point1="231.666659990947,24.1666653106612"
+                    Point2="235.666659990947,24.1666653106612"
+                    Point3="235.666659990947,28.1666653106612" />
+                  <mssgle:LineSegment
+                    End="235.666659990947,40.8333306213225" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle Nationale\Source Excel">
+    design-time-name="Package\Distribution Mensuelle Nationale\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7294,7 +7307,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle Nationale\Destination OLE DB">
+    design-time-name="Package\Distribution Mensuelle Nationale\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7312,6 +7325,14 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="139.333333333334,42.6666666666667"
+          Id="Package\Distribution Mensuelle par District\Source Excel"
+          TopLeft="381.999988615513,175.999994754791" />
+        <NodeLayout
+          Size="116,42.6666666666667"
+          Id="Package\Distribution Mensuelle par District\Unpivot"
+          TopLeft="321.999990403652,517.999984562397" />
+        <NodeLayout
           Size="172,42.6666666666667"
           Id="Package\Distribution Mensuelle par District\Destination OLE DB"
           TopLeft="373.999988853932,753.99997752905" />
@@ -7320,17 +7341,119 @@
           Id="Package\Distribution Mensuelle par District\Fractionnement conditionnel"
           TopLeft="328.999990195036,358.999989300967" />
         <NodeLayout
-          Size="116,42.6666666666667"
-          Id="Package\Distribution Mensuelle par District\Unpivot"
-          TopLeft="321.999990403652,517.999984562397" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Distribution Mensuelle par District\Nombre de lignes 1"
+          TopLeft="280.999991625548,670.333315660557" />
         <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Distribution Mensuelle par District\Colonne dérivée"
           TopLeft="424.999987334014,593.999982297421" />
         <NodeLayout
-          Size="139.333333333334,42.6666666666667"
-          Id="Package\Distribution Mensuelle par District\Source Excel"
-          TopLeft="381.999988615513,175.999994754791" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Distribution Mensuelle par District\Nombre de lignes"
+          TopLeft="438.999986916781,262.666661898296" />
+        <EdgeLayout
+          Id="Package\Distribution Mensuelle par District.Paths[Sortie de colonne dérivée]"
+          TopLeft="502.333320667347,636.666648964088">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-139.999995708466,33.6666666964687"
+              Start="0,0"
+              End="-139.999995708466,26.1666666964687">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.8333333482344" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.8333333482344"
+                    Point2="0,16.8333333482344"
+                    Point3="-4,16.8333333482344" />
+                  <mssgle:LineSegment
+                    End="-135.999995708466,16.8333333482344" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-135.999995708466,16.8333333482344"
+                    Point2="-139.999995708466,16.8333333482344"
+                    Point3="-139.999995708466,20.8333333482344" />
+                  <mssgle:LineSegment
+                    End="-139.999995708466,26.1666666964687" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Distribution Mensuelle par District.Paths[Nombre de lignes sortie 11]"
+          TopLeft="362.333324958881,712.999982327223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="97.666663895051,40.9999952018267"
+              Start="0,0"
+              End="97.666663895051,33.4999952018267">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.4999976009133" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.4999976009133"
+                    Point2="0,20.4999976009133"
+                    Point3="4,20.4999976009133" />
+                  <mssgle:LineSegment
+                    End="93.666663895051,20.4999976009133" />
+                  <mssgle:CubicBezierSegment
+                    Point1="93.666663895051,20.4999976009133"
+                    Point2="97.666663895051,20.4999976009133"
+                    Point3="97.666663895051,24.4999976009133" />
+                  <mssgle:LineSegment
+                    End="97.666663895051,33.4999952018267" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Distribution Mensuelle par District.Paths[Nombre de lignes sortie 1]"
+          TopLeft="520.333320250114,305.333328564962">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-84.6666633884113,53.6666607360046"
+              Start="0,0"
+              End="-84.6666633884113,46.1666607360046">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8333303680023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.8333303680023"
+                    Point2="0,26.8333303680023"
+                    Point3="-4,26.8333303680023" />
+                  <mssgle:LineSegment
+                    End="-80.6666633884113,26.8333303680023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-80.6666633884113,26.8333303680023"
+                    Point2="-84.6666633884113,26.8333303680023"
+                    Point3="-84.6666633884113,30.8333303680023" />
+                  <mssgle:LineSegment
+                    End="-84.6666633884113,46.1666607360046" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Distribution Mensuelle par District.Paths[Valide]"
           TopLeft="435.666656861703,401.666655967633">
@@ -7401,10 +7524,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Distribution Mensuelle par District\Nombre de lignes"
-          TopLeft="438.999986916781,262.666661898296" />
         <EdgeLayout
           Id="Package\Distribution Mensuelle par District.Paths[Sortie de source Excel]"
           TopLeft="451.66665528218,218.666661421458">
@@ -7439,117 +7558,11 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Distribution Mensuelle par District.Paths[Nombre de lignes sortie 1]"
-          TopLeft="520.333320250114,305.333328564962">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-84.6666633884113,53.6666607360046"
-              Start="0,0"
-              End="-84.6666633884113,46.1666607360046">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,22.8333303680023" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,22.8333303680023"
-                    Point2="0,26.8333303680023"
-                    Point3="-4,26.8333303680023" />
-                  <mssgle:LineSegment
-                    End="-80.6666633884113,26.8333303680023" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-80.6666633884113,26.8333303680023"
-                    Point2="-84.6666633884113,26.8333303680023"
-                    Point3="-84.6666633884113,30.8333303680023" />
-                  <mssgle:LineSegment
-                    End="-84.6666633884113,46.1666607360046" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Distribution Mensuelle par District\Nombre de lignes 1"
-          TopLeft="280.999991625548,670.333315660557" />
-        <EdgeLayout
-          Id="Package\Distribution Mensuelle par District.Paths[Sortie de colonne dérivée]"
-          TopLeft="502.333320667347,636.666648964088">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-139.999995708466,33.6666666964687"
-              Start="0,0"
-              End="-139.999995708466,26.1666666964687">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.8333333482344" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.8333333482344"
-                    Point2="0,16.8333333482344"
-                    Point3="-4,16.8333333482344" />
-                  <mssgle:LineSegment
-                    End="-135.999995708466,16.8333333482344" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-135.999995708466,16.8333333482344"
-                    Point2="-139.999995708466,16.8333333482344"
-                    Point3="-139.999995708466,20.8333333482344" />
-                  <mssgle:LineSegment
-                    End="-139.999995708466,26.1666666964687" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Distribution Mensuelle par District.Paths[Nombre de lignes sortie 11]"
-          TopLeft="362.333324958881,712.999982327223">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="97.666663895051,40.9999952018267"
-              Start="0,0"
-              End="97.666663895051,33.4999952018267">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.4999976009133" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.4999976009133"
-                    Point2="0,20.4999976009133"
-                    Point3="4,20.4999976009133" />
-                  <mssgle:LineSegment
-                    End="93.666663895051,20.4999976009133" />
-                  <mssgle:CubicBezierSegment
-                    Point1="93.666663895051,20.4999976009133"
-                    Point2="97.666663895051,20.4999976009133"
-                    Point3="97.666663895051,24.4999976009133" />
-                  <mssgle:LineSegment
-                    End="97.666663895051,33.4999952018267" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle par District\Destination OLE DB">
+    design-time-name="Package\Distribution Mensuelle par District\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7562,7 +7575,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle par District\Source Excel">
+    design-time-name="Package\Distribution Mensuelle par District\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7580,9 +7593,9 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="213.333333333334,42.6666666666667"
-          Id="Package\Production par Pôle\Fractionnement conditionnel"
-          TopLeft="96.1249973643572,224.299991676808" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Production par Pôle\Nombre de lignes"
+          TopLeft="153.999995410443,139.999995827675" />
         <NodeLayout
           Size="172,42.6666666666667"
           Id="Package\Production par Pôle\Destination OLE DB"
@@ -7592,9 +7605,17 @@
           Id="Package\Production par Pôle\Source Excel"
           TopLeft="61.1249975878746,71.5499969041348" />
         <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Production par Pôle\Nombre de lignes 1"
+          TopLeft="158.999995261431,392.999988287688" />
+        <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Production par Pôle\Colonne dérivée"
           TopLeft="136.124996842817,316.399988036156" />
+        <NodeLayout
+          Size="213.333333333334,42.6666666666667"
+          Id="Package\Production par Pôle\Fractionnement conditionnel"
+          TopLeft="96.1249973643572,224.299991676808" />
         <EdgeLayout
           Id="Package\Production par Pôle.Paths[Valide]"
           TopLeft="202.791664031024,266.966658343474">
@@ -7631,10 +7652,6 @@
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Production par Pôle\Nombre de lignes"
-          TopLeft="153.999995410443,139.999995827675" />
         <EdgeLayout
           Id="Package\Production par Pôle.Paths[Sortie de source Excel]"
           TopLeft="130.791664254541,114.216663570802">
@@ -7669,44 +7686,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Production par Pôle.Paths[Nombre de lignes sortie 1]"
-          TopLeft="235.333328743776,182.666662494342">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-32.541664712752,41.6333291824661"
-              Start="0,0"
-              End="-32.541664712752,34.1333291824661">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.8166645912331" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.8166645912331"
-                    Point2="0,20.8166645912331"
-                    Point3="-4,20.8166645912331" />
-                  <mssgle:LineSegment
-                    End="-28.541664712752,20.8166645912331" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-28.541664712752,20.8166645912331"
-                    Point2="-32.541664712752,20.8166645912331"
-                    Point3="-32.541664712752,24.8166645912331" />
-                  <mssgle:LineSegment
-                    End="-32.541664712752,34.1333291824661" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Production par Pôle\Nombre de lignes 1"
-          TopLeft="158.999995261431,392.999988287688" />
         <EdgeLayout
           Id="Package\Production par Pôle.Paths[Sortie de colonne dérivée]"
           TopLeft="213.45833017615,359.066654702823">
@@ -7767,6 +7746,40 @@
                     Point3="21.9166635262468,30.5666608689234" />
                   <mssgle:LineSegment
                     End="21.9166635262468,45.6333217378468" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Production par Pôle.Paths[Nombre de lignes sortie 1]"
+          TopLeft="235.333328743776,182.666662494342">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-32.541664712752,41.6333291824661"
+              Start="0,0"
+              End="-32.541664712752,34.1333291824661">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8166645912331" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8166645912331"
+                    Point2="0,20.8166645912331"
+                    Point3="-4,20.8166645912331" />
+                  <mssgle:LineSegment
+                    End="-28.541664712752,20.8166645912331" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.541664712752,20.8166645912331"
+                    Point2="-32.541664712752,20.8166645912331"
+                    Point3="-32.541664712752,24.8166645912331" />
+                  <mssgle:LineSegment
+                    End="-32.541664712752,34.1333291824661" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7969,7 +7982,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Qualité Bactériologique\Destination OLE DB">
+    design-time-name="Package\Qualité Bactériologique\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7982,7 +7995,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Qualité Bactériologique\Source Excel">
+    design-time-name="Package\Qualité Bactériologique\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8000,29 +8013,125 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="142.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Multidiffusion"
-          TopLeft="384.999988526106,446.761891546704" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Nombre de lignes 1"
+          TopLeft="197.870123973141,634.402581654973" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Nombre de lignes"
+          TopLeft="463.999986171723,148.999995559454" />
+        <NodeLayout
+          Size="213.333333333334,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Fractionnement conditionnel"
+          TopLeft="422.428558839219,234.896096895655" />
         <NodeLayout
           Size="164,42.6666666666667"
           Id="Package\Taux Branchement Milliers\Colonne dérivée 1"
           TopLeft="207.142850969519,554.619031189454" />
         <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Destination OLE DB 1"
-          TopLeft="182.415578979177,766.281362543762" />
+          Size="139.333333333334,42"
+          Id="Package\Taux Branchement Milliers\Source Excel"
+          TopLeft="474.142843012299,18.2380947144258" />
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Multidiffusion"
+          TopLeft="384.999988526106,446.761891546704" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Nombre de lignes 1 1"
+          TopLeft="598.181800354611,566.66665198225" />
         <NodeLayout
           Size="172,42.6666666666667"
           Id="Package\Taux Branchement Milliers\Destination OLE DB"
           TopLeft="622.272708727555,660.883097187266" />
         <NodeLayout
-          Size="139.333333333334,42"
-          Id="Package\Taux Branchement Milliers\Source Excel"
-          TopLeft="474.142843012299,18.2380947144258" />
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Colonne dérivée"
+          TopLeft="453.636350116947,353.636353097179" />
         <NodeLayout
-          Size="213.333333333334,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Fractionnement conditionnel"
-          TopLeft="422.428558839219,234.896096895655" />
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Taux Branchement Milliers\Destination OLE DB 1"
+          TopLeft="182.415578979177,766.281362543762" />
+        <EdgeLayout
+          Id="Package\Taux Branchement Milliers.Paths[Valide]"
+          TopLeft="530.032454478083,277.562763562321">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76.0735895348578"
+              Start="0,0"
+              End="0,68.5735895348578">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.5735895348578" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-14.18453125,29.4122830486789,28.3690625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Taux Branchement Milliers.Paths[Sortie de source Excel]"
+          TopLeft="544.571414592011,60.2380947144258">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,88.7619008450282"
+              Start="0,0"
+              End="0,81.2619008450282">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.2619008450282" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Taux Branchement Milliers.Paths[Sortie de multidiffusion 2]"
+          TopLeft="478.777766303884,489.428558213371">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="209.404034050727,77.2380937688794"
+              Start="0,0"
+              End="209.404034050727,69.7380937688794">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.4092063385462" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.4092063385462"
+                    Point2="0,31.4092063385462"
+                    Point3="4,31.4092063385462" />
+                  <mssgle:LineSegment
+                    End="205.404034050727,31.4092063385462" />
+                  <mssgle:CubicBezierSegment
+                    Point1="205.404034050727,31.4092063385462"
+                    Point2="209.404034050727,31.4092063385462"
+                    Point3="209.404034050727,35.4092063385462" />
+                  <mssgle:LineSegment
+                    End="209.404034050727,69.7380937688794" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Taux Branchement Milliers.Paths[Sortie de multidiffusion 1]"
           TopLeft="433.888877414995,489.428558213371">
@@ -8057,24 +8166,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Nombre de lignes"
-          TopLeft="463.999986171723,148.999995559454" />
         <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Sortie de source Excel]"
-          TopLeft="544.571414592011,60.2380947144258">
+          Id="Package\Taux Branchement Milliers.Paths[Sortie de colonne dérivée1]"
+          TopLeft="530.96968345028,396.303019763846">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,88.7619008450282"
+              EndConnector="-74.6363615908405,50.4588717828584"
               Start="0,0"
-              End="0,81.2619008450282">
+              End="-74.6363615908405,42.9588717828584">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,81.2619008450282" />
+                    End="0,21.2294358914292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.2294358914292"
+                    Point2="0,25.2294358914292"
+                    Point3="-4,25.2294358914292" />
+                  <mssgle:LineSegment
+                    End="-70.6363615908405,25.2294358914292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-70.6363615908405,25.2294358914292"
+                    Point2="-74.6363615908405,25.2294358914292"
+                    Point3="-74.6363615908405,29.2294358914292" />
+                  <mssgle:LineSegment
+                    End="-74.6363615908405,42.9588717828584" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8083,44 +8200,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Nombre de lignes sortie 1]"
-          TopLeft="545.333319505056,191.666662226121">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-16.2380939991706,43.2294346695338"
-              Start="0,0"
-              End="-16.2380939991706,35.7294346695338">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.6147173347669" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.6147173347669"
-                    Point2="0,21.6147173347669"
-                    Point3="-4,21.6147173347669" />
-                  <mssgle:LineSegment
-                    End="-12.2380939991706,21.6147173347669" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-12.2380939991706,21.6147173347669"
-                    Point2="-16.2380939991706,21.6147173347669"
-                    Point3="-16.2380939991706,25.6147173347669" />
-                  <mssgle:LineSegment
-                    End="-16.2380939991706,35.7294346695338" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Nombre de lignes 1"
-          TopLeft="197.870123973141,634.402581654973" />
         <EdgeLayout
           Id="Package\Taux Branchement Milliers.Paths[Sortie de colonne dérivée]"
           TopLeft="289.142850969519,597.285697856121">
@@ -8155,36 +8234,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="180,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Nombre de lignes 1 1"
-          TopLeft="598.181800354611,566.66665198225" />
         <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Sortie de multidiffusion 2]"
-          TopLeft="478.777766303884,489.428558213371">
+          Id="Package\Taux Branchement Milliers.Paths[Nombre de lignes sortie 12]"
+          TopLeft="276.142851476159,677.06924832164">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="209.404034050727,77.2380937688794"
+              EndConnector="0,89.2121142221223"
               Start="0,0"
-              End="209.404034050727,69.7380937688794">
+              End="0,81.7121142221223">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.4092063385462" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.4092063385462"
-                    Point2="0,31.4092063385462"
-                    Point3="4,31.4092063385462" />
-                  <mssgle:LineSegment
-                    End="205.404034050727,31.4092063385462" />
-                  <mssgle:CubicBezierSegment
-                    Point1="205.404034050727,31.4092063385462"
-                    Point2="209.404034050727,31.4092063385462"
-                    Point3="209.404034050727,35.4092063385462" />
-                  <mssgle:LineSegment
-                    End="209.404034050727,69.7380937688794" />
+                    End="0,81.7121142221223" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8227,82 +8290,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Milliers\Colonne dérivée"
-          TopLeft="453.636350116947,353.636353097179" />
         <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Valide]"
-          TopLeft="530.032454478083,277.562763562321">
+          Id="Package\Taux Branchement Milliers.Paths[Nombre de lignes sortie 1]"
+          TopLeft="545.333319505056,191.666662226121">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,76.0735895348578"
+              EndConnector="-16.2380939991706,43.2294346695338"
               Start="0,0"
-              End="0,68.5735895348578">
+              End="-16.2380939991706,35.7294346695338">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,68.5735895348578" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-14.18453125,29.4122830486789,28.3690625,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Sortie de colonne dérivée1]"
-          TopLeft="530.96968345028,396.303019763846">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-74.6363615908405,50.4588717828584"
-              Start="0,0"
-              End="-74.6363615908405,42.9588717828584">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,21.2294358914292" />
+                    End="0,17.6147173347669" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,21.2294358914292"
-                    Point2="0,25.2294358914292"
-                    Point3="-4,25.2294358914292" />
+                    Point1="0,17.6147173347669"
+                    Point2="0,21.6147173347669"
+                    Point3="-4,21.6147173347669" />
                   <mssgle:LineSegment
-                    End="-70.6363615908405,25.2294358914292" />
+                    End="-12.2380939991706,21.6147173347669" />
                   <mssgle:CubicBezierSegment
-                    Point1="-70.6363615908405,25.2294358914292"
-                    Point2="-74.6363615908405,25.2294358914292"
-                    Point3="-74.6363615908405,29.2294358914292" />
+                    Point1="-12.2380939991706,21.6147173347669"
+                    Point2="-16.2380939991706,21.6147173347669"
+                    Point3="-16.2380939991706,25.6147173347669" />
                   <mssgle:LineSegment
-                    End="-74.6363615908405,42.9588717828584" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Taux Branchement Milliers.Paths[Nombre de lignes sortie 12]"
-          TopLeft="276.142851476159,677.06924832164">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,89.2121142221223"
-              Start="0,0"
-              End="0,81.7121142221223">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,81.7121142221223" />
+                    End="-16.2380939991706,35.7294346695338" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8315,7 +8328,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Taux Branchement Milliers\Destination OLE DB 1">
+    design-time-name="Package\Taux Branchement Milliers\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8341,7 +8354,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Taux Branchement Milliers\Source Excel">
+    design-time-name="Package\Taux Branchement Milliers\Destination OLE DB 1">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8367,17 +8380,161 @@
           Id="Package\Taux Branchement Unitaire\Destination OLE DB"
           TopLeft="682.666646758716,675.999979853631" />
         <NodeLayout
-          Size="262.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Unitaire\Supprimer le tableau croisé dynamique"
-          TopLeft="435.999987006188,406.999987870455" />
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Unitaire\Nombre de lignes 1"
+          TopLeft="619.999981522561,596.999982208014" />
         <NodeLayout
           Size="213.333333333334,42.6666666666667"
           Id="Package\Taux Branchement Unitaire\Fractionnement conditionnel"
           TopLeft="355.999989390374,236.99999293685" />
         <NodeLayout
+          Size="262.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Unitaire\Supprimer le tableau croisé dynamique"
+          TopLeft="435.999987006188,406.999987870455" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Taux Branchement Unitaire\Nombre de lignes"
+          TopLeft="372.999988883734,158.999995261431" />
+        <NodeLayout
           Size="139.333333333334,42.6666666666667"
           Id="Package\Taux Branchement Unitaire\Source Excel"
           TopLeft="371.999988913536,84.9999974668027" />
+        <EdgeLayout
+          Id="Package\Taux Branchement Unitaire.Paths[Sortie de source Excel]"
+          TopLeft="441.666655580203,127.666664133469">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.6666666368646,31.3333311279615"
+              Start="0,0"
+              End="12.6666666368646,23.8333311279615">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.6666655639808" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.6666655639808"
+                    Point2="0,15.6666655639808"
+                    Point3="4,15.6666655639808" />
+                  <mssgle:LineSegment
+                    End="8.66666663686465,15.6666655639808" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.66666663686465,15.6666655639808"
+                    Point2="12.6666666368646,15.6666655639808"
+                    Point3="12.6666666368646,19.6666655639808" />
+                  <mssgle:LineSegment
+                    End="12.6666666368646,23.8333311279615" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Taux Branchement Unitaire.Paths[Sortie de colonne dérivée]"
+          TopLeft="664.33331583937,568.666650990646">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.9999990165237,28.3333312173686"
+              Start="0,0"
+              End="40.9999990165237,20.8333312173686">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.1666656086843" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.1666656086843"
+                    Point2="0,14.1666656086843"
+                    Point3="4,14.1666656086843" />
+                  <mssgle:LineSegment
+                    End="36.9999990165237,14.1666656086843" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36.9999990165237,14.1666656086843"
+                    Point2="40.9999990165237,14.1666656086843"
+                    Point3="40.9999990165237,18.1666656086843" />
+                  <mssgle:LineSegment
+                    End="40.9999990165237,20.8333312173686" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Taux Branchement Unitaire.Paths[Nombre de lignes sortie 11]"
+          TopLeft="705.333314855894,639.666648874681">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="63.3333319028219,36.3333309789501"
+              Start="0,0"
+              End="63.3333319028219,28.8333309789501">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1666654894751" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1666654894751"
+                    Point2="0,18.1666654894751"
+                    Point3="4,18.1666654894751" />
+                  <mssgle:LineSegment
+                    End="59.3333319028219,18.1666654894751" />
+                  <mssgle:CubicBezierSegment
+                    Point1="59.3333319028219,18.1666654894751"
+                    Point2="63.3333319028219,18.1666654894751"
+                    Point3="63.3333319028219,22.1666654894751" />
+                  <mssgle:LineSegment
+                    End="63.3333319028219,28.8333309789501" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Taux Branchement Unitaire.Paths[Nombre de lignes sortie 1]"
+          TopLeft="454.333322217067,201.666661928098">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.33333383997336,35.3333310087524"
+              Start="0,0"
+              End="8.33333383997336,27.8333310087524">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.6666655043762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.6666655043762"
+                    Point2="0,17.6666655043762"
+                    Point3="4,17.6666655043762" />
+                  <mssgle:LineSegment
+                    End="4.33333383997336,17.6666655043762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.33333383997336,17.6666655043762"
+                    Point2="8.33333383997336,17.6666655043762"
+                    Point3="8.33333383997336,21.6666655043762" />
+                  <mssgle:LineSegment
+                    End="8.33333383997336,27.8333310087524" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Taux Branchement Unitaire.Paths[Valide]"
           TopLeft="462.66665605704,279.666659603516">
@@ -8448,150 +8605,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Unitaire\Nombre de lignes"
-          TopLeft="372.999988883734,158.999995261431" />
-        <EdgeLayout
-          Id="Package\Taux Branchement Unitaire.Paths[Sortie de source Excel]"
-          TopLeft="441.666655580203,127.666664133469">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="12.6666666368646,31.3333311279615"
-              Start="0,0"
-              End="12.6666666368646,23.8333311279615">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,11.6666655639808" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.6666655639808"
-                    Point2="0,15.6666655639808"
-                    Point3="4,15.6666655639808" />
-                  <mssgle:LineSegment
-                    End="8.66666663686465,15.6666655639808" />
-                  <mssgle:CubicBezierSegment
-                    Point1="8.66666663686465,15.6666655639808"
-                    Point2="12.6666666368646,15.6666655639808"
-                    Point3="12.6666666368646,19.6666655639808" />
-                  <mssgle:LineSegment
-                    End="12.6666666368646,23.8333311279615" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Taux Branchement Unitaire.Paths[Nombre de lignes sortie 1]"
-          TopLeft="454.333322217067,201.666661928098">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="8.33333383997336,35.3333310087524"
-              Start="0,0"
-              End="8.33333383997336,27.8333310087524">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.6666655043762" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.6666655043762"
-                    Point2="0,17.6666655043762"
-                    Point3="4,17.6666655043762" />
-                  <mssgle:LineSegment
-                    End="4.33333383997336,17.6666655043762" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.33333383997336,17.6666655043762"
-                    Point2="8.33333383997336,17.6666655043762"
-                    Point3="8.33333383997336,21.6666655043762" />
-                  <mssgle:LineSegment
-                    End="8.33333383997336,27.8333310087524" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\Taux Branchement Unitaire\Nombre de lignes 1"
-          TopLeft="619.999981522561,596.999982208014" />
-        <EdgeLayout
-          Id="Package\Taux Branchement Unitaire.Paths[Sortie de colonne dérivée]"
-          TopLeft="664.33331583937,568.666650990646">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="40.9999990165237,28.3333312173686"
-              Start="0,0"
-              End="40.9999990165237,20.8333312173686">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.1666656086843" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.1666656086843"
-                    Point2="0,14.1666656086843"
-                    Point3="4,14.1666656086843" />
-                  <mssgle:LineSegment
-                    End="36.9999990165237,14.1666656086843" />
-                  <mssgle:CubicBezierSegment
-                    Point1="36.9999990165237,14.1666656086843"
-                    Point2="40.9999990165237,14.1666656086843"
-                    Point3="40.9999990165237,18.1666656086843" />
-                  <mssgle:LineSegment
-                    End="40.9999990165237,20.8333312173686" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Taux Branchement Unitaire.Paths[Nombre de lignes sortie 11]"
-          TopLeft="705.333314855894,639.666648874681">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="63.3333319028219,36.3333309789501"
-              Start="0,0"
-              End="63.3333319028219,28.8333309789501">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.1666654894751" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.1666654894751"
-                    Point2="0,18.1666654894751"
-                    Point3="4,18.1666654894751" />
-                  <mssgle:LineSegment
-                    End="59.3333319028219,18.1666654894751" />
-                  <mssgle:CubicBezierSegment
-                    Point1="59.3333319028219,18.1666654894751"
-                    Point2="63.3333319028219,18.1666654894751"
-                    Point3="63.3333319028219,22.1666654894751" />
-                  <mssgle:LineSegment
-                    End="63.3333319028219,28.8333309789501" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -8621,17 +8634,5 @@
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
-          TopLeft="313.999990642071,338.999989897013" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
