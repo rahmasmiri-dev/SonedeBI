@@ -1,0 +1,1771 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 1:17:08 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MELAK_GAZZAH"
+  DTS:CreatorName="MELAK_GAZZAH\melak"
+  DTS:DTSID="{4A6BEE0D-9DEA-4549-B34C-1687DBEA57C1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="STG_Melak_Climat"
+  DTS:PackageType="5"
+  DTS:VersionBuild="92"
+  DTS:VersionGUID="{C0C11D34-25E0-450D-9BEE-4CE6C8BEDF80}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_CSV_Climat]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{E9E49672-DB09-40F5-AB35-E40DD8FFD156}"
+      DTS:ObjectName="CM_CSV_Climat">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::P_DossierSources] + "climat-openmeteo-gouvernorats-2007-2024.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowsToSkip="26"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\SONEDE_Sources\climat-openmeteo-gouvernorats-2007-2024.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="location_id"
+              DTS:DTSID="{332F8EDF-ADB4-4290-B17C-4DB38A6193DE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="7"
+              DTS:TextQualified="True"
+              DTS:ObjectName="jour"
+              DTS:DTSID="{FFBEC7C5-CC69-4AFF-A080-57F1DD9ABDEF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="temperature_moy"
+              DTS:DTSID="{96DB6382-D5B0-47C7-B519-095F4FFBF274}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="precipitation"
+              DTS:DTSID="{A1C6B027-0426-4C9B-B5C0-9EB760227F74}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5A1DEF2E-6DFC-49C3-8087-442BBFD17E6E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AEF7C686-C6F2-42D0-9BD0-5FC0894CE8B2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E3056EBF-3696-493A-8AB6-B0CB76ECBB1D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - CSV vers Stg_Climat"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{DE8FF044-B5F9-4962-8855-603AD286825C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="1033"
+      DTS:ObjectName="DFT - CSV vers Stg_Climat"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Agrégation;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;3"
+              description="Agrège des données avec des fonctions telles que Moyenne, Somme, Nombre, Max.et Min. Par exemple, regroupez des données pour calculer la somme des ventes par produit ou la moyenne des visites par jour."
+              name="AGG - Mensuel"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre approximatif de clés GROUP BY produites par l'agrégation. Basse indique 500 000 valeurs de clés, Moyenne indique 5 millions de valeurs de clés et Haute indique plus de 25 millions de valeurs de clés. Non spécifié indique qu'aucune valeur KeyScale n'est utilisée."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Spécifie le nombre exact de clés GROUP BY produites par l'agrégation. Si une valeur KeyScale est spécifiée, la valeur dans Keys est prioritaire."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre approximatif de valeurs distinctes totalisé distinctement par l'agrégation dans une colonne. Basse indique 500 000 valeurs de clés, Moyenne indique 5 millions de valeurs de clés et Haute indique plus de 25 millions de valeurs de clés. Non spécifié indique qu'aucune valeur CountDistinctScale n'est utilisée."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Spécifie le nombre exact de valeurs distinctes totalisées distinctement par l'agrégation dans une colonne. Si une valeur CountDistinctScale est spécifiée, la valeur dans CountDistinctKeys est prioritaire."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage possible d'extension de la mémoire pendant l'agrégation. Les valeurs valides vont de 1 à 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1]"
+                  name="Entrée d'agrégation 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1].Columns[Gouvernorat_Std]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Gouvernorat_Std"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance].Columns[Gouvernorat_Std]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1].Columns[Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="Annee"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1].Columns[Mois]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="Mois"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Mois]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1].Columns[precipitation]"
+                      cachedDataType="r8"
+                      cachedName="precipitation"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[precipitation]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1].Columns[temperature_moy]"
+                      cachedDataType="r8"
+                      cachedName="temperature_moy"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[temperature_moy]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1]"
+                  name="Sortie d'agrégation 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie le nombre approximatif de clés GROUP BY produites par l'agrégation. Basse indique 500 000 valeurs de clés, Moyenne indique 5 millions de valeurs de clés et Haute indique plus de 25 millions de valeurs de clés. Non spécifié indique qu'aucune valeur KeyScale n'est utilisée."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Spécifie le nombre exact de clés GROUP BY produites par l'agrégation. Si une valeur KeyScale est spécifiée, la valeur dans Keys est prioritaire."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Gouvernorat_Std]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Gouvernorat_Std]"
+                      name="Gouvernorat_Std">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'ID de la colonne d'entrée utilisé dans l'agrégation."
+                          name="AggregationColumnId">#{Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance].Columns[Gouvernorat_Std]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie le type d'agrégation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indique si la colonne nécessite un traitement spécial, au cas où elle contiendrait des données dépassant la taille limite ou nécessiterait une précision au-delà du type de données float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison de chaînes."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Annee]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Annee]"
+                      name="Annee">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'ID de la colonne d'entrée utilisé dans l'agrégation."
+                          name="AggregationColumnId">#{Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Annee]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie le type d'agrégation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indique si la colonne nécessite un traitement spécial, au cas où elle contiendrait des données dépassant la taille limite ou nécessiterait une précision au-delà du type de données float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison de chaînes."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Mois]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Mois]"
+                      name="Mois">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'ID de la colonne d'entrée utilisé dans l'agrégation."
+                          name="AggregationColumnId">#{Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Mois]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie le type d'agrégation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indique si la colonne nécessite un traitement spécial, au cas où elle contiendrait des données dépassant la taille limite ou nécessiterait une précision au-delà du type de données float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison de chaînes."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[precipitation]"
+                      dataType="r8"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[precipitation]"
+                      name="precipitation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'ID de la colonne d'entrée utilisé dans l'agrégation."
+                          name="AggregationColumnId">#{Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[precipitation]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie le type d'agrégation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indique si la colonne nécessite un traitement spécial, au cas où elle contiendrait des données dépassant la taille limite ou nécessiterait une précision au-delà du type de données float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison de chaînes."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[temperature_moy]"
+                      dataType="r8"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[temperature_moy]"
+                      name="temperature_moy">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'ID de la colonne d'entrée utilisé dans l'agrégation."
+                          name="AggregationColumnId">#{Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[temperature_moy]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie le type d'agrégation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">5</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indique si la colonne nécessite un traitement spécial, au cas où elle contiendrait des données dépassant la taille limite ou nécessiterait une précision au-delà du type de données float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison de chaînes."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DER - Annee Mois"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Inputs[Entrée de colonne dérivée].Columns[jour]"
+                      cachedDataType="date"
+                      cachedName="jour"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[jour]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Annee]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,4)[YEAR](#{Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[jour]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,4)YEAR(jour)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Mois]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="2"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[RIGHT]("0" + (DT_WSTR,2)[MONTH](#{Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[jour]}),2)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">RIGHT("0" + (DT_WSTR,2)MONTH(jour),2)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DER - Texte et fichier"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée].Columns[precipitation]"
+                      cachedDataType="r8"
+                      cachedName="precipitation"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[precipitation]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée].Columns[temperature_moy]"
+                      cachedDataType="r8"
+                      cachedName="temperature_moy"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[temperature_moy]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Pluviometrie_Txt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Pluviometrie_Txt]"
+                      name="Pluviometrie_Txt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,30)(DT_NUMERIC,10,1)[ROUND](#{Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[precipitation]},1)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,30)(DT_NUMERIC,10,1)ROUND(precipitation,1)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Temp_Txt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Temp_Txt]"
+                      name="Temp_Txt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,30)(DT_NUMERIC,10,2)[ROUND](#{Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[temperature_moy]},2)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,30)(DT_NUMERIC,10,2)ROUND(temperature_moy,2)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="43"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"climat-openmeteo-gouvernorats-2007-2024.csv"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"climat-openmeteo-gouvernorats-2007-2024.csv"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="FF - CSV climat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_CSV_Climat]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_CSV_Climat]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      name="location_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[jour]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[jour]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[jour]"
+                      name="jour"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[temperature_moy]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[temperature_moy]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[temperature_moy]"
+                      name="temperature_moy"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[precipitation]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[precipitation]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[precipitation]"
+                      name="precipitation"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      dataType="i4"
+                      name="location_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[jour]"
+                      dataType="date"
+                      name="jour" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[temperature_moy]"
+                      dataType="r8"
+                      name="temperature_moy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].ExternalColumns[precipitation]"
+                      dataType="r8"
+                      name="precipitation" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Point climat"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Location_Id, Gouvernorat_Std FROM dbo.Stg_Ref_Point_Climat</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Location_Id, Gouvernorat_Std FROM dbo.Stg_Ref_Point_Climat) [refTable]
+where [refTable].[Location_Id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Location_Id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Gouvernorat_Std" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[location_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche].Columns[location_id]"
+                      cachedDataType="i4"
+                      cachedName="location_id"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat].Columns[location_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Location_Id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance].Columns[Gouvernorat_Std]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="100"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance].Columns[Gouvernorat_Std]"
+                      name="Gouvernorat_Std"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Gouvernorat_Std</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="OLE - Stg_Climat"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Climat]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Mois]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="Mois"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Mois]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Gouvernorat_Std]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Gouvernorat_Std"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1].Columns[Gouvernorat_Std]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Pluviometrie_Txt]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Pluviometrie_Txt"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Pluviometrie_Txt]" />
+                    <inputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].Columns[Temp_Txt]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Temp_Txt"
+                      externalMetadataColumnId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée].Columns[Temp_Txt]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="100"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="10"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      dataType="wstr"
+                      length="10"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      dataType="wstr"
+                      length="30"
+                      name="Pluviometrie_mm" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
+                      dataType="wstr"
+                      length="30"
+                      name="Temp_Moy_C" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC - Lignes chargees">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbChargees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC - Lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Inputs[Entrée de recherche]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Sortie d'agrégation 1]"
+              endId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Inputs[Entrée de colonne dérivée]"
+              name="Sortie d'agrégation 1"
+              startId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Outputs[Sortie d'agrégation 1]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel.Inputs[Entrée d'agrégation 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de colonne dérivée1]"
+              endId="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - CSV vers Stg_Climat\LKP - Point climat.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de source de fichier plat]"
+              endId="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source de fichier plat"
+              startId="Package\DFT - CSV vers Stg_Climat\FF - CSV climat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{93E809BA-AE03-4D4C-B89C-F7ADFEC0D078}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{0D3D628F-F85A-4C36-923B-1DBF924FEF55}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'SUCCESS', ?, ?, 0, NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbChargees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider Stg_Climat"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{3CD7331C-88D1-4690-AFD6-FD8CEAD8343E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider Stg_Climat"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Stg_Climat WHERE Source_File = N'climat-openmeteo-gouvernorats-2007-2024.csv';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{10AB38B8-C557-4922-9EB0-AD074F4C03C1}"
+      DTS:From="Package\SQL - Journal debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL - Vider Stg_Climat" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{25E10603-537A-467C-9865-A3525E12E21B}"
+      DTS:From="Package\DFT - CSV vers Stg_Climat"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL - Journal fin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{727A207D-72D0-41F0-AF08-0DA27C41D4F7}"
+      DTS:From="Package\SQL - Vider Stg_Climat"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT - CSV vers Stg_Climat" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{3C6D6849-9D0C-4945-A0AF-B86203FC0CFD}"
+      DTS:EventID="676695296"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{88434E70-C40A-4045-A1CE-B185FF393823}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{746B04C8-62CE-4CE0-86D0-BC45769587A3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="203.2,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat"
+          TopLeft="107.857143086742,148.529411638021" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="135.00000028738,2.29411764504794" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="148.571428887697,216.835294209477" />
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\SQL - Vider Stg_Climat"
+          TopLeft="117.142857136775,76.470588168265" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="224.871428712078,43.8941176450479">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.5764705232171"
+              Start="0,0"
+              End="0,25.0764705232171">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0764705232171" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="209.457143086742,190.129411638021">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="17.5142858009549,26.7058825714564"
+              Start="0,0"
+              End="17.5142858009549,19.2058825714564">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.35294128572819" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.35294128572819"
+                    Point2="0,13.3529412857282"
+                    Point3="4,13.3529412857282" />
+                  <mssgle:LineSegment
+                    End="13.5142858009549,13.3529412857282" />
+                  <mssgle:CubicBezierSegment
+                    Point1="13.5142858009549,13.3529412857282"
+                    Point2="17.5142858009549,13.3529412857282"
+                    Point3="17.5142858009549,17.3529412857282" />
+                  <mssgle:LineSegment
+                    End="17.5142858009549,19.2058825714564" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="228.742857136775,118.070588168265">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.285714050033,30.4588234697556"
+              Start="0,0"
+              End="-19.285714050033,22.9588234697556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.2294117348778"
+                    Point2="0,15.2294117348778"
+                    Point3="-4,15.2294117348778" />
+                  <mssgle:LineSegment
+                    End="-15.285714050033,15.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.285714050033,15.2294117348778"
+                    Point2="-19.285714050033,15.2294117348778"
+                    Point3="-19.285714050033,19.2294117348778" />
+                  <mssgle:LineSegment
+                    End="-19.285714050033,22.9588234697556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="118.999998226762,75.9999988675118" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT - CSV vers Stg_Climat">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\FF - CSV climat"
+          TopLeft="50.0000001064369,20.6470588054315" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\RC - Lignes lues"
+          TopLeft="100.71428592868,77.2352940499473" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de source de fichier plat]"
+          TopLeft="200.400000106437,41.4470588054315">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-22.4857141777569,35.7882352445159"
+              Start="0,0"
+              End="-22.4857141777569,28.2882352445159">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.4857141777569,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.4857141777569,0"
+                    Point2="-22.4857141777569,0"
+                    Point3="-22.4857141777569,4" />
+                  <mssgle:LineSegment
+                    End="-22.4857141777569,28.2882352445159" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\LKP - Point climat"
+          TopLeft="163.200000340598,124.647058714271" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Nombre de lignes sortie 1]"
+          TopLeft="255.11428592868,98.0352940499473">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11.114285588082,26.6117646643241"
+              Start="0,0"
+              End="-11.114285588082,19.1117646643241">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-7.114285588082,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.114285588082,0"
+                    Point2="-11.114285588082,0"
+                    Point3="-11.114285588082,4" />
+                  <mssgle:LineSegment
+                    End="-11.114285588082,19.1117646643241" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\DER - Annee Mois"
+          TopLeft="159.571428877055,182.776470489032" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="324.800000340598,145.447058714271">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-2.02857146354347,58.1294117747602"
+              Start="0,0"
+              End="5.47142853645653,58.1294117747602">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.5,0"
+                    Point2="22.5,0"
+                    Point3="22.5,4" />
+                  <mssgle:LineSegment
+                    End="22.5,54.1294117747602" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.5,54.1294117747602"
+                    Point2="22.5,58.1294117747602"
+                    Point3="18.5,58.1294117747602" />
+                  <mssgle:LineSegment
+                    End="5.47142853645653,58.1294117747602" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-69.17701171875,-17.609375,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\AGG - Mensuel"
+          TopLeft="187.428571793498,243.258823469755" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de colonne dérivée]"
+          TopLeft="241.171428877055,224.376470489032">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-53.7428570835566,39.6823529807238"
+              Start="0,0"
+              End="-46.2428570835566,39.6823529807238">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6823529807238" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.6823529807238"
+                    Point2="0,39.6823529807238"
+                    Point3="-4,39.6823529807238" />
+                  <mssgle:LineSegment
+                    End="-46.2428570835566,39.6823529807238" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\DER - Texte et fichier"
+          TopLeft="178.142857488017,299.176470557402" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Sortie d'agrégation 1]"
+          TopLeft="187.428571793498,269.658823469755">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.28571430548115,50.3176470876463"
+              Start="0,0"
+              End="-16.7857143054812,50.3176470876463">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-27.7857143054812,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-27.7857143054812,0"
+                    Point2="-31.7857143054812,0"
+                    Point3="-31.7857143054812,4" />
+                  <mssgle:LineSegment
+                    End="-31.7857143054812,46.3176470876463" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-31.7857143054812,46.3176470876463"
+                    Point2="-31.7857143054812,50.3176470876463"
+                    Point3="-27.7857143054812,50.3176470876463" />
+                  <mssgle:LineSegment
+                    End="-16.7857143054812,50.3176470876463" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\RC - Lignes chargees"
+          TopLeft="197.600000383173,356.717647042066" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Sortie de colonne dérivée1]"
+          TopLeft="178.142857488017,325.576470557402">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.457142895156,51.9411764846645"
+              Start="0,0"
+              End="11.957142895156,51.9411764846645">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,47.9411764846645" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,47.9411764846645"
+                    Point2="-22.5,51.9411764846645"
+                    Point3="-18.5,51.9411764846645" />
+                  <mssgle:LineSegment
+                    End="11.957142895156,51.9411764846645" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat"
+          TopLeft="192.142857466729,428.294117622258" />
+        <EdgeLayout
+          Id="Package\DFT - CSV vers Stg_Climat.Paths[Nombre de lignes sortie 11]"
+          TopLeft="286.400000383173,398.317647042066">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15.0571429164433,29.9764705801916"
+              Start="0,0"
+              End="-15.0571429164433,22.4764705801916">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.9882352900958" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.9882352900958"
+                    Point2="0,14.9882352900958"
+                    Point3="-4,14.9882352900958" />
+                  <mssgle:LineSegment
+                    End="-11.0571429164433,14.9882352900958" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.0571429164433,14.9882352900958"
+                    Point2="-15.0571429164433,14.9882352900958"
+                    Point3="-15.0571429164433,18.9882352900958" />
+                  <mssgle:LineSegment
+                    End="-15.0571429164433,22.4764705801916" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - CSV vers Stg_Climat\LKP - Point climat">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - CSV vers Stg_Climat\OLE - Stg_Climat">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
