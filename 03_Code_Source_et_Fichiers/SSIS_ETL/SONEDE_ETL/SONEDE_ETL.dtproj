@@ -26,15 +26,14 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA7lhUOAACcUG7ZRzpeaKmugAAAAACAAAAAAAQZgAAAAEAACAAAACx3dUkPVG8NH6egJwP2s7UagjaHdnwFERLX7hkBXaOCQAAAAAOgAAAAAIAACAAAACk8xBno+23lRtD/64b2IdF/PXraRKeUnANxoaUONBzGpAAAAAmiQM/JX7JwhmCmx5e7KaV2y/sx3FvSMKxgWuevX6vsVWzKOtxfq1LOVspHXAJid6AidSD7JSXYTpiQkv9gBNsw0XH3kLq1CO7ZydAc+Xxc2dFs6uSZLmWBXq6hhL8SUCHIm3CY1eeeq+Z58YDwIgtjdbVbZsyH0CeWA1GQvKdhhh0R4o70c7/0oNwK97PpoFAAAAAQEXsnW1XbO2TCoIQrddaBLqtdFZGSy4P117s6/FjOFc0eGVM+5gh2R+tLU3w6RKAV5c3G+u8tETE1IBgAHSwVA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA7lhUOAACcUG7ZRzpeaKmugAAAAACAAAAAAAQZgAAAAEAACAAAACqV+vJ/NaGFpCZ5SFbBxf9RHxT6J0UwyoNNWKgbyzFzQAAAAAOgAAAAAIAACAAAACXg2lag3CGQkXxwBvo+klO9LhiIu5Yv/kv6u0RqPSNw5AAAACjXmCAA45LpxDeDYMUXPvR/HNXDpcTVTfxXxIveoUyfcxhl4Ku2SSDpcVgYSqOZpvspN0DnW/Zr7gJd/Ml4zIkebxzKJ8/A00btxJpSoqP2CjamI/DzvYT6hYhl/whJbwdjNgbGN1fp2/096Tt92XWtA1wQw63BpziLeHFbbblF8dpZbwwNqaV4Kj31wzgThdAAAAAzRpa3qNGL2U4cVQ2mpr8KZ3nHp1YfcXzVwJWCqwNMvrgljHFS2TV+hBHMen57UG6kXDV6th66/5I+AgLZjiQ0A==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="STG_Melak_Abonnes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_Ahlem_Abonnes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="DIM_Usage.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="DIM_Territoire.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="FACT_Consommation.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="FACT_Abonnes.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_SA_SONEDE.conmgr" />
@@ -481,10 +480,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">37</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">40</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{7DCBA3FF-2114-42A2-936B-83D9C40BBB8C}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{85A91CC7-DAF7-45A6-A3F1-9324BBA14E7D}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -616,10 +615,10 @@
                 <SSIS:Property SSIS:Name="Name">DIM_Usage</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">17</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{6380EFBC-2CAB-4470-AFBE-0210D9D583A4}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{B97B5911-BC89-42BC-BB1D-EEE6B4BB6F1F}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -627,33 +626,16 @@
               </SSIS:Properties>
               <SSIS:Parameters />
             </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="DIM_Territoire.dtsx">
+            <SSIS:PackageMetaData SSIS:Name="FACT_Abonnes.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{801071D3-6F2C-44F1-AD68-D6580C6BC4D0}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{B66F8ABF-470B-4136-AF2E-4407664D3D76}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">FACT_Abonnes</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">16</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{CD96DEAE-4CCB-4D3D-9630-EF6BB76E8ED4}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="FACT_Consommation.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{768AFA3B-1804-4BD9-A228-3F56FEDD440E}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{EE324A26-6655-406F-B752-7881E9E37194}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{376E2DFE-1461-42CC-9824-7E5EED11451D}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

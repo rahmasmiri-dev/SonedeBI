@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="37"
-  DTS:VersionGUID="{7DCBA3FF-2114-42A2-936B-83D9C40BBB8C}">
+  DTS:VersionBuild="43"
+  DTS:VersionGUID="{2C048976-0E92-4491-B2C3-16B7D93BF75E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -117,7 +117,7 @@
             <FEFEProperty
               Folder="C:\SONEDE_Sources\" />
             <FEFEProperty
-              FileSpec="nombre-d-abonnes-par-usage-en-*.xlsx" />
+              FileSpec="nombre-d-abonnes-par-usage-en-201*.xlsx" />
             <FEFEProperty
               FileNameRetrievalType="0" />
             <FEFEProperty
@@ -1201,8 +1201,8 @@
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
-          DTS:DTSID="{1F48ECDF-6E20-45B5-AE16-220FBBB035B4}"
-          DTS:ObjectName="{1F48ECDF-6E20-45B5-AE16-220FBBB035B4}"
+          DTS:DTSID="{086A3AA8-DEFC-4D3C-B675-AF4A6B4AE87F}"
+          DTS:ObjectName="{086A3AA8-DEFC-4D3C-B675-AF4A6B4AE87F}"
           DTS:ValueIndex="0"
           DTS:VariableName="User::FichierCourante" />
       </DTS:ForEachVariableMappings>
@@ -1287,7 +1287,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Abonnes" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Stg_Abonnes WHERE Source_File LIKE N'nombre-d-abonnes-par-usage-en-%' AND Annee BETWEEN N'2012' AND N'2017';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -1317,6 +1317,59 @@
       DTS:ObjectName="Contrainte 2"
       DTS:To="Package\SQL - Journal fin" />
   </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{72320F67-45E9-4283-B281-C6C68FC72434}"
+      DTS:EventID="880476160"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{66204E8C-4181-428A-82D3-185033DB349A}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{06CA8D02-543C-4F8E-BBE9-3644491CFC71}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
 <!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
@@ -1337,6 +1390,14 @@
           Size="182.666666666667,42.6666666666667"
           Id="Package\FEL - Loop Fichiers Abonnes\EXP - Annee courante"
           TopLeft="36.7083244205766,6.79999993801113" />
+        <NodeLayout
+          Size="184,42.6666666666667"
+          Id="Package\FEL - Loop Fichiers Abonnes\EXP - Cumul chargees"
+          TopLeft="38.5833243367575,199.299988780022" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\FEL - Loop Fichiers Abonnes\EXP - Cumul lues"
+          TopLeft="39.2083243088179,124.516657709281" />
         <EdgeLayout
           Id="Package\FEL - Loop Fichiers Abonnes.PrecedenceConstraints[Contrainte]"
           TopLeft="219.374991087243,28.1333332713445">
@@ -1373,14 +1434,6 @@
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="160,42.6666666666667"
-          Id="Package\FEL - Loop Fichiers Abonnes\EXP - Cumul lues"
-          TopLeft="39.2083243088179,124.516657709281" />
-        <NodeLayout
-          Size="184,42.6666666666667"
-          Id="Package\FEL - Loop Fichiers Abonnes\EXP - Cumul chargees"
-          TopLeft="38.5833243367575,199.299988780022" />
         <EdgeLayout
           Id="Package\FEL - Loop Fichiers Abonnes.PrecedenceConstraints[Contrainte 1]"
           TopLeft="215.833324280878,87.6944405701426">
@@ -1452,10 +1505,14 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="266.666666666667,296.666666666667"
+          PanelSize="266.666666666667,297.333333333334"
           Size="266.666666666667,340"
           Id="Package\FEL - Loop Fichiers Abonnes"
           TopLeft="162.999992959202,155.233329118093" />
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\SQL - Journal fin"
+          TopLeft="158.178564603308,554.304757733799" />
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\SQL - Log Start"
@@ -1532,10 +1589,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="158.666666666667,42.6666666666667"
-          Id="Package\SQL - Journal fin"
-          TopLeft="158.178564603308,554.304757733799" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 2]"
           TopLeft="296.333326292535,495.233329118093">
@@ -1573,6 +1626,18 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="170.999994903803,73.9999977946282" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes">
     <LayoutInfo>
@@ -1583,10 +1648,6 @@
           Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Destination OLE DB"
           TopLeft="270.861106319146,453.574064334676" />
         <NodeLayout
-          Size="213.333333333334,42.6666666666667"
-          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Fractionnement conditionnel"
-          TopLeft="280.999991625548,69.9999979138375" />
-        <NodeLayout
           Size="139.333333333334,42.6666666666667"
           Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Source Excel"
           TopLeft="131.999996066094,20.9999993741512" />
@@ -1594,6 +1655,14 @@
           Size="262.666666666667,42.6666666666667"
           Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Supprimer le tableau croisé dynamique"
           TopLeft="297.999991118908,257.999992311001" />
+        <NodeLayout
+          Size="213.333333333334,42.6666666666667"
+          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Fractionnement conditionnel"
+          TopLeft="280.999991625548,69.9999979138375" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Nombre de lignes 1"
+          TopLeft="340.185170408201,386.555549838808" />
         <NodeLayout
           Size="162.666666666667,42.6666666666667"
           Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Nombre de lignes"
@@ -1656,6 +1725,68 @@
                     Point3="116.333328892788,4" />
                   <mssgle:LineSegment
                     End="116.333328892788,20.1666652063529" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes.Paths[Sortie de colonne dérivée]"
+          TopLeft="416.999987572432,347.99999243021">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5185161691021,38.5555574085977"
+              Start="0,0"
+              End="8.5185161691021,31.0555574085977">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="4.5185161691021,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5185161691021,0"
+                    Point2="8.5185161691021,0"
+                    Point3="8.5185161691021,4" />
+                  <mssgle:LineSegment
+                    End="8.5185161691021,31.0555574085977" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes.Paths[Nombre de lignes sortie 11]"
+          TopLeft="425.518503741534,429.222216505475">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-68.6573974223882,24.351847829201"
+              Start="0,0"
+              End="-68.6573974223882,16.851847829201">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.1759239146005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.1759239146005"
+                    Point2="0,12.1759239146005"
+                    Point3="-4,12.1759239146005" />
+                  <mssgle:LineSegment
+                    End="-64.6573974223882,12.1759239146005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-64.6573974223882,12.1759239146005"
+                    Point2="-68.6573974223882,12.1759239146005"
+                    Point3="-68.6573974223882,16.1759239146005" />
+                  <mssgle:LineSegment
+                    End="-68.6573974223882,16.851847829201" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1732,72 +1863,6 @@
             <mssgm:EdgeLabel
               BoundingBox="-102.779243003527,42.1666649232308,60.22515625,11.6630859375"
               RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes\Nombre de lignes 1"
-          TopLeft="340.185170408201,386.555549838808" />
-        <EdgeLayout
-          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes.Paths[Sortie de colonne dérivée]"
-          TopLeft="416.999987572432,347.99999243021">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="8.5185161691021,38.5555574085977"
-              Start="0,0"
-              End="8.5185161691021,31.0555574085977">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="4.5185161691021,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.5185161691021,0"
-                    Point2="8.5185161691021,0"
-                    Point3="8.5185161691021,4" />
-                  <mssgle:LineSegment
-                    End="8.5185161691021,31.0555574085977" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\FEL - Loop Fichiers Abonnes\DFT - Load Abonnes.Paths[Nombre de lignes sortie 11]"
-          TopLeft="425.518503741534,429.222216505475">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-68.6573974223882,24.351847829201"
-              Start="0,0"
-              End="-68.6573974223882,16.851847829201">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,8.1759239146005" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,8.1759239146005"
-                    Point2="0,12.1759239146005"
-                    Point3="-4,12.1759239146005" />
-                  <mssgle:LineSegment
-                    End="-64.6573974223882,12.1759239146005" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-64.6573974223882,12.1759239146005"
-                    Point2="-68.6573974223882,12.1759239146005"
-                    Point3="-68.6573974223882,16.1759239146005" />
-                  <mssgle:LineSegment
-                    End="-68.6573974223882,16.851847829201" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
