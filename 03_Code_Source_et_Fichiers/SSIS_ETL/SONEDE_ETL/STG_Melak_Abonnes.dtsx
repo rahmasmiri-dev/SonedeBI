@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="STG_Melak_Abonnes"
   DTS:PackageType="5"
-  DTS:VersionBuild="42"
-  DTS:VersionGUID="{4192F94B-6076-4451-B854-B0CA0D4ECDC2}">
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{67C74E86-E0D8-4EEE-B1A9-8BEE684E7BEB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -29,18 +29,6 @@
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
           DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\nombre-d-abonnes-par-usage-en-2007.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{C7733D65-C4AF-4B97-8E0F-517C3F7E0248}"
-      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Melak_Abonnes-{C7733D65-C4AF-4B97-8E0F-517C3F7E0248}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -1439,10 +1427,6 @@
           Id="Package\FEL - Fichiers abonnes\DFT - Excel vers Stg_Abonnes"
           TopLeft="79.2285716977047,114.105882058682" />
         <NodeLayout
-          Size="180.8,41.6"
-          Id="Package\FEL - Fichiers abonnes\EXP - Annee courante"
-          TopLeft="149.285714603504,29.4470587598514" />
-        <NodeLayout
           Size="182.4,41.6"
           Id="Package\FEL - Fichiers abonnes\EXP - Cumul chargees"
           TopLeft="101.62857165513,268.117646757191" />
@@ -1494,6 +1478,10 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\FEL - Fichiers abonnes\EXP - Annee courante"
+          TopLeft="149.285714603504,29.4470587598514" />
         <EdgeLayout
           Id="Package\FEL - Fichiers abonnes.PrecedenceConstraints[Contrainte 2]"
           TopLeft="239.685714603504,71.0470587598514">
