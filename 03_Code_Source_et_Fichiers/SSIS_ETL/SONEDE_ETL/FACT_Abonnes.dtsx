@@ -5,20 +5,20 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DESKTOP-EN1MAQE"
   DTS:CreatorName="DESKTOP-EN1MAQE\Dell"
-  DTS:DTSID="{B66F8ABF-470B-4136-AF2E-4407664D3D76}"
+  DTS:DTSID="{E0BCF561-ECCD-4F66-BCE9-9420F29C52B1}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="1036"
   DTS:ObjectName="FACT_Abonnes"
   DTS:PackageType="5"
-  DTS:VersionBuild="17"
-  DTS:VersionGUID="{3FDDC6EE-8ABA-4313-B98A-4B36BF9C7EB8}">
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{576996C4-48CB-46B5-ACE0-1790319CFC52}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{21675CAE-2851-4C83-87A9-A7D329220558}"
+      DTS:DTSID="{61DCFFF4-1341-4793-9C62-88E097EE8829}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LogID">
@@ -27,7 +27,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{5971513A-AFAC-4BB8-9E25-F8A44F962D52}"
+      DTS:DTSID="{1FE1DE6F-0ED6-4CAA-B21B-6F18440D4253}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="NbChargees">
@@ -36,7 +36,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{ED011465-5CA6-4F44-BE01-5646C77EA274}"
+      DTS:DTSID="{30C6501F-86B5-454D-ADE6-886DF2D78CE8}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="NbLues">
@@ -49,7 +49,7 @@
       DTS:refId="Package\DFT - Load Fact_Abonnes"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Tâche de flux de données"
-      DTS:DTSID="{85CB999E-A438-4EAA-B4C0-2DCDEEAFF30C}"
+      DTS:DTSID="{9469CF3B-B9C1-4117-AB8D-F71DA978A731}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Load Fact_Abonnes"
@@ -1076,7 +1076,7 @@ GROUP BY
       DTS:refId="Package\SQL - Journal debut"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
-      DTS:DTSID="{A0096223-E07B-4851-9B8C-42B7F9771EC6}"
+      DTS:DTSID="{15462C45-4558-40E3-BCC2-33E7ECDA239E}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Journal debut"
@@ -1100,7 +1100,7 @@ GROUP BY
       DTS:refId="Package\SQL - Journal fin"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
-      DTS:DTSID="{41B95389-7AF6-4AB3-8F41-F3DC0D70AE1C}"
+      DTS:DTSID="{685ED9D3-2EC3-463D-9824-28B47A21C734}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Journal fin"
@@ -1136,7 +1136,7 @@ GROUP BY
       DTS:refId="Package\SQL - Truncate Fact_Abonnes"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
-      DTS:DTSID="{21647DF5-85BA-4C8B-9383-2C5B1AC106F4}"
+      DTS:DTSID="{FA9B1414-10F7-4A63-BA29-62D08A3B33AF}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Truncate Fact_Abonnes"
@@ -1154,7 +1154,7 @@ GROUP BY
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte]"
       DTS:CreationName=""
-      DTS:DTSID="{52E9EA90-83E2-4A51-8E62-22EB8FE91129}"
+      DTS:DTSID="{ED4CC165-BE1D-41D8-8A73-92C90DD4EA67}"
       DTS:From="Package\SQL - Journal debut"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
@@ -1162,7 +1162,7 @@ GROUP BY
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
       DTS:CreationName=""
-      DTS:DTSID="{1291AF21-6A92-4B13-9697-27C77D33E204}"
+      DTS:DTSID="{2A4E9544-6B6F-4B3E-84EF-7A3990C9B4B9}"
       DTS:From="Package\SQL - Truncate Fact_Abonnes"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 1"
@@ -1170,7 +1170,7 @@ GROUP BY
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
       DTS:CreationName=""
-      DTS:DTSID="{209AC2CD-9746-4403-BEFC-3DFEBC8D7E54}"
+      DTS:DTSID="{9C81F5F1-95EB-47B3-B852-9498F53C0503}"
       DTS:From="Package\DFT - Load Fact_Abonnes"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 2"
@@ -1180,7 +1180,7 @@ GROUP BY
     <DTS:EventHandler
       DTS:refId="Package.EventHandlers[OnError]"
       DTS:CreationName="OnError"
-      DTS:DTSID="{1D9F3770-E4E9-4200-B127-CA1810255B73}"
+      DTS:DTSID="{2E06C46C-7D66-4F32-9D49-8EFC86A89DD2}"
       DTS:EventID="-1521754000"
       DTS:EventName="OnError"
       DTS:LocaleID="-1">
@@ -1188,7 +1188,7 @@ GROUP BY
         <DTS:Variable
           DTS:CreationName=""
           DTS:Description="Propriété de propagation de l'événement"
-          DTS:DTSID="{A02BDEFC-933F-43A5-94AA-9C000E3491A3}"
+          DTS:DTSID="{A1920315-87C1-4F5A-8751-6BBF47716BDE}"
           DTS:IncludeInDebugDump="6789"
           DTS:Namespace="System"
           DTS:ObjectName="Propagate">
@@ -1201,7 +1201,7 @@ GROUP BY
           DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Tâche d'exécution de requêtes SQL"
-          DTS:DTSID="{23CB1C48-4663-4835-9D74-C3F146EB478C}"
+          DTS:DTSID="{D636497D-587B-4E40-B354-2128E2E92101}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Journal erreur"
@@ -1242,21 +1242,21 @@ GROUP BY
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="200.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes"
+          TopLeft="151.874993210659,192.169040140538" />
+        <NodeLayout
           Size="173.333333333334,42.6666666666667"
           Id="Package\SQL - Journal debut"
           TopLeft="72.4999967589976,42.8999979543687" />
-        <NodeLayout
-          Size="220,42.6666666666667"
-          Id="Package\SQL - Truncate Fact_Abonnes"
-          TopLeft="99.9999955296518,113.749994575978" />
         <NodeLayout
           Size="158.666666666667,42.6666666666667"
           Id="Package\SQL - Journal fin"
           TopLeft="321.339271349301,257.761892629806" />
         <NodeLayout
-          Size="200.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes"
-          TopLeft="151.874993210659,192.169040140538" />
+          Size="220,42.6666666666667"
+          Id="Package\SQL - Truncate Fact_Abonnes"
+          TopLeft="99.9999955296518,113.749994575978" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="159.166663425664,85.5666646210353">
@@ -1362,6 +1362,18 @@ GROUP BY
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="199.999994039536,68.9999979436398" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\DFT - Load Fact_Abonnes">
     <LayoutInfo>
@@ -1369,38 +1381,62 @@ GROUP BY
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Nombre de lignes 1"
+          TopLeft="221.874990081415,481.416658143203" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
           Id="Package\DFT - Load Fact_Abonnes\SRC - Stg_Abonnes"
           TopLeft="83.1249962840231,34.449998357296" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Destination OLE DB"
+          TopLeft="220.624990137294,554.133326142629" />
         <NodeLayout
           Size="162.666666666667,42.6666666666667"
           Id="Package\DFT - Load Fact_Abonnes\Nombre de lignes"
           TopLeft="153.124993154779,112.449994637966" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Lookup Usage"
+          TopLeft="302.499986477197,182.849992902279" />
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Lookup Temps"
+          TopLeft="149.999993294478,254.166659537951" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Colonne dérivée"
+          TopLeft="149.999993294478,406.116664404075" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\DFT - Load Fact_Abonnes\Lookup Territoire"
+          TopLeft="292.499986924232,334.599992437363" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de source OLE DB]"
-          TopLeft="168.458329617356,77.1166650239627">
+          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de colonne dérivée]"
+          TopLeft="227.333326627811,448.783331070741">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="65.9999968707562,35.3333296140036"
+              EndConnector="79.8749967869372,32.6333270724615"
               Start="0,0"
-              End="65.9999968707562,27.8333296140036">
+              End="79.8749967869372,25.1333270724615">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,13.6666648070018" />
+                    End="0,12.3166635362307" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,13.6666648070018"
-                    Point2="0,17.6666648070018"
-                    Point3="4,17.6666648070018" />
+                    Point1="0,12.3166635362307"
+                    Point2="0,16.3166635362307"
+                    Point3="4,16.3166635362307" />
                   <mssgle:LineSegment
-                    End="61.9999968707562,17.6666648070018" />
+                    End="75.8749967869372,16.3166635362307" />
                   <mssgle:CubicBezierSegment
-                    Point1="61.9999968707562,17.6666648070018"
-                    Point2="65.9999968707562,17.6666648070018"
-                    Point3="65.9999968707562,21.6666648070018" />
+                    Point1="75.8749967869372,16.3166635362307"
+                    Point2="79.8749967869372,16.3166635362307"
+                    Point3="79.8749967869372,20.3166635362307" />
                   <mssgle:LineSegment
-                    End="65.9999968707562,27.8333296140036" />
+                    End="79.8749967869372,25.1333270724615" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1409,10 +1445,28 @@ GROUP BY
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="145.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Lookup Usage"
-          TopLeft="302.499986477197,182.849992902279" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact_Abonnes.Paths[Nombre de lignes sortie 11]"
+          TopLeft="306.916656776021,524.083324809869">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.0500013327598"
+              Start="0,0"
+              End="0,22.5500013327598">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5500013327598" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Fact_Abonnes.Paths[Nombre de lignes sortie 1]"
           TopLeft="234.458326488113,155.116661304633">
@@ -1447,88 +1501,38 @@ GROUP BY
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="148,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Lookup Temps"
-          TopLeft="149.999993294478,254.166659537951" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de recherche avec correspondance]"
-          TopLeft="375.166653143863,225.516659568946">
+          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de source OLE DB]"
+          TopLeft="168.458329617356,77.1166650239627">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-151.166659849386,28.6499999690055"
+              EndConnector="65.9999968707562,35.3333296140036"
               Start="0,0"
-              End="-151.166659849386,21.1499999690055">
+              End="65.9999968707562,27.8333296140036">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,10.3249999845028" />
+                    End="0,13.6666648070018" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,10.3249999845028"
-                    Point2="0,14.3249999845028"
-                    Point3="-4,14.3249999845028" />
+                    Point1="0,13.6666648070018"
+                    Point2="0,17.6666648070018"
+                    Point3="4,17.6666648070018" />
                   <mssgle:LineSegment
-                    End="-147.166659849386,14.3249999845028" />
+                    End="61.9999968707562,17.6666648070018" />
                   <mssgle:CubicBezierSegment
-                    Point1="-147.166659849386,14.3249999845028"
-                    Point2="-151.166659849386,14.3249999845028"
-                    Point3="-151.166659849386,18.3249999845028" />
+                    Point1="61.9999968707562,17.6666648070018"
+                    Point2="65.9999968707562,17.6666648070018"
+                    Point3="65.9999968707562,21.6666648070018" />
                   <mssgle:LineSegment
-                    End="-151.166659849386,21.1499999690055" />
+                    End="65.9999968707562,27.8333296140036" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-167.260341643443,19.3249999845028,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="160,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Lookup Territoire"
-          TopLeft="292.499986924232,334.599992437363" />
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Colonne dérivée"
-          TopLeft="149.999993294478,406.116664404075" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de recherche avec correspondance1]"
-          TopLeft="223.999993294478,296.833326204618">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="148.499993629754,37.766666232745"
-              Start="0,0"
-              End="148.499993629754,30.266666232745">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.8833331163725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.8833331163725"
-                    Point2="0,18.8833331163725"
-                    Point3="4,18.8833331163725" />
-                  <mssgle:LineSegment
-                    End="144.499993629754,18.8833331163725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="144.499993629754,18.8833331163725"
-                    Point2="148.499993629754,18.8833331163725"
-                    Point3="148.499993629754,22.8833331163725" />
-                  <mssgle:LineSegment
-                    End="148.499993629754,30.266666232745" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-17.4270149038731,23.8833331163725,183.3540234375,11.609375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1567,157 +1571,84 @@ GROUP BY
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Nombre de lignes 1"
-          TopLeft="221.874990081415,481.416658143203" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de colonne dérivée]"
-          TopLeft="227.333326627811,448.783331070741">
+          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="223.999993294478,296.833326204618">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="79.8749967869372,32.6333270724615"
+              EndConnector="148.499993629754,37.766666232745"
               Start="0,0"
-              End="79.8749967869372,25.1333270724615">
+              End="148.499993629754,30.266666232745">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,12.3166635362307" />
+                    End="0,14.8833331163725" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,12.3166635362307"
-                    Point2="0,16.3166635362307"
-                    Point3="4,16.3166635362307" />
+                    Point1="0,14.8833331163725"
+                    Point2="0,18.8833331163725"
+                    Point3="4,18.8833331163725" />
                   <mssgle:LineSegment
-                    End="75.8749967869372,16.3166635362307" />
+                    End="144.499993629754,18.8833331163725" />
                   <mssgle:CubicBezierSegment
-                    Point1="75.8749967869372,16.3166635362307"
-                    Point2="79.8749967869372,16.3166635362307"
-                    Point3="79.8749967869372,20.3166635362307" />
+                    Point1="144.499993629754,18.8833331163725"
+                    Point2="148.499993629754,18.8833331163725"
+                    Point3="148.499993629754,22.8833331163725" />
                   <mssgle:LineSegment
-                    End="79.8749967869372,25.1333270724615" />
+                    End="148.499993629754,30.266666232745" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-17.4270149038731,23.8833331163725,183.3540234375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\DFT - Load Fact_Abonnes\Destination OLE DB"
-          TopLeft="220.624990137294,554.133326142629" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact_Abonnes.Paths[Nombre de lignes sortie 11]"
-          TopLeft="306.916656776021,524.083324809869">
+          Id="Package\DFT - Load Fact_Abonnes.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="375.166653143863,225.516659568946">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.0500013327598"
+              EndConnector="-151.166659849386,28.6499999690055"
               Start="0,0"
-              End="0,22.5500013327598">
+              End="-151.166659849386,21.1499999690055">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.5500013327598" />
+                    End="0,10.3249999845028" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.3249999845028"
+                    Point2="0,14.3249999845028"
+                    Point3="-4,14.3249999845028" />
+                  <mssgle:LineSegment
+                    End="-147.166659849386,14.3249999845028" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-147.166659849386,14.3249999845028"
+                    Point2="-151.166659849386,14.3249999845028"
+                    Point3="-151.166659849386,18.3249999845028" />
+                  <mssgle:LineSegment
+                    End="-151.166659849386,21.1499999690055" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-167.260341643443,19.3249999845028,183.3540234375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
-          TopLeft="199.999994039536,68.9999979436398" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
   <PipelineComponentMetadata
     design-time-name="Package\DFT - Load Fact_Abonnes\SRC - Stg_Abonnes">
     <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Usage">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Temps">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Territoire">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -1733,6 +1664,75 @@ GROUP BY
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Usage">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact_Abonnes\Lookup Territoire">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
