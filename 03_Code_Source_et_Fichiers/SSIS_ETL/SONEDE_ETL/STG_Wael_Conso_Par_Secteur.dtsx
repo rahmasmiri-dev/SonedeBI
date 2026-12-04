@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Wael_Conso_Par_Secteur"
   DTS:PackageType="5"
-  DTS:VersionBuild="37"
-  DTS:VersionGUID="{D8845E77-15DF-42C4-A9E9-11994E6ED1EB}">
+  DTS:VersionBuild="50"
+  DTS:VersionGUID="{BEF94D99-C881-4320-BD19-89F608F09F60}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -56,6 +56,18 @@
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
           DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\consommation-de-leau-potable-du-secteur-industriel-en-m3-par-an-par-abonne-1.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{70B2EB56-1266-4BE2-9E99-EAF2D9E49617}"
+      DTS:ObjectName="localhost.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-STG_Wael_Conso_Par_Secteur-{70B2EB56-1266-4BE2-9E99-EAF2D9E49617}localhost.SA_SONEDE;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -2180,20 +2192,73 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\SQL - Log End"
+      DTS:refId="Package\SQL - Journal debut"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
-      DTS:DTSID="{E51DC327-61C0-44C9-B0C6-FE7FF9C7FFA0}"
+      DTS:DTSID="{fe0bcbfb-082e-4f18-915e-2c5043c002d4}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="SQL - Log End"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO dbo.Log_ETL_Execution (PackageName, StartTime, Status) VALUES ('" + @[System::PackageName] + "', SYSDATETIME(), 'RUNNING'); SELECT CAST(SCOPE_IDENTITY() AS INT) AS LogID;"</DTS:PropertyExpression>
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\SQL - Journal debut.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{4B7B175E-4100-4130-BA79-CE9519FFB7DB}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="Propriété de propagation de l'événement"
+              DTS:DTSID="{ACAE2FAD-CD49-463D-9511-BC1F8FC06C42}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables />
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Log_ETL_Execution (PackageName, StartTime, Status) VALUES ('STG_Wael_Conso_Par_Secteur', SYSDATETIME(), 'RUNNING'); SELECT CAST(SCOPE_IDENTITY() AS INT) AS LogID;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::LogID" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{f04099de-d6f4-48c9-a794-484e160d127b}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?, @Rejected = 0, @Err = NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          SQLTask:SqlStatementSource="UPDATE dbo.Log_ETL_Execution SET EndTime = SYSDATETIME(), Status = 'SUCCESS', RowsRead = ?, RowsLoaded = ?, RowsRejected = 0 WHERE LogID = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
             SQLTask:DtsVariableName="User::RowsRead"
@@ -2202,7 +2267,7 @@
             SQLTask:ParameterSize="-1" />
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="1"
-            SQLTask:DtsVariableName="RowsLoaded"
+            SQLTask:DtsVariableName="User::RowsLoaded"
             SQLTask:ParameterDirection="Input"
             SQLTask:DataType="3"
             SQLTask:ParameterSize="-1" />
@@ -2210,36 +2275,6 @@
             SQLTask:ParameterName="2"
             SQLTask:DtsVariableName="User::LogID"
             SQLTask:ParameterDirection="Input"
-            SQLTask:DataType="3"
-            SQLTask:ParameterSize="-1" />
-        </SQLTask:SqlTaskData>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\SQL - Log Start"
-      DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="SQL - Log Start"
-      DTS:DTSID="{CBB83AF8-B28F-4034-A81C-86C7E31C1809}"
-      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="SQL - Log Start"
-      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <SQLTask:SqlTaskData
-          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
-          <SQLTask:ParameterBinding
-            SQLTask:ParameterName="0"
-            SQLTask:DtsVariableName="System::PackageName"
-            SQLTask:ParameterDirection="Input"
-            SQLTask:DataType="130"
-            SQLTask:ParameterSize="100" />
-          <SQLTask:ParameterBinding
-            SQLTask:ParameterName="1"
-            SQLTask:DtsVariableName="User::LogID"
-            SQLTask:ParameterDirection="Output"
             SQLTask:DataType="3"
             SQLTask:ParameterSize="-1" />
         </SQLTask:SqlTaskData>
@@ -2267,8 +2302,8 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte]"
       DTS:CreationName=""
-      DTS:DTSID="{9DB70AEF-86D4-467F-8B34-AD628AB69F98}"
-      DTS:From="Package\SQL - Log Start"
+      DTS:DTSID="{8E9E7061-409E-45D6-AB70-1CAB25685B49}"
+      DTS:From="Package\SQL - Journal debut"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
       DTS:To="Package\SQL - Truncate Staging" />
@@ -2283,11 +2318,11 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
       DTS:CreationName=""
-      DTS:DTSID="{C27959F6-1193-4C8C-98BC-B54CB4B4A4D7}"
+      DTS:DTSID="{82F34D01-E5FE-4A0A-950C-C60413244BF1}"
       DTS:From="Package\DFT - Load Domestique"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 2"
-      DTS:To="Package\SQL - Log End" />
+      DTS:To="Package\SQL - Journal fin" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
       DTS:CreationName=""
@@ -2342,7 +2377,7 @@
               SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', 0, 0, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
-                SQLTask:DtsVariableName="System::ServerExecutionID"
+                SQLTask:DtsVariableName="User::LogID"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="3"
                 SQLTask:ParameterSize="-1" />
@@ -2351,7 +2386,7 @@
                 SQLTask:DtsVariableName="System::ErrorDescription"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="130"
-                SQLTask:ParameterSize="-1" />
+                SQLTask:ParameterSize="4000" />
             </SQLTask:SqlTaskData>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -2373,64 +2408,22 @@
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\DFT - Load Collectif"
-          TopLeft="395.000000840851,171.294117496913" />
+          TopLeft="395.000000840851,178.635293970182" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\DFT - Load Domestique"
-          TopLeft="407.142858009557,299.564705630993" />
+          TopLeft="407.142858009557,306.905882104262" />
         <NodeLayout
           Size="178.4,41.6"
           Id="Package\DFT - Load Industriel"
-          TopLeft="36.2142855880819,152.852941126199" />
-        <NodeLayout
-          Size="145.6,41.6"
-          Id="Package\SQL - Log End"
-          TopLeft="130.000000276736,307.411764436424" />
-        <NodeLayout
-          Size="150.4,41.6"
-          Id="Package\SQL - Log Start"
-          TopLeft="35.5000000638622,5.5" />
+          TopLeft="36.2142855880819,160.194117599468" />
         <NodeLayout
           Size="188,41.6"
           Id="Package\SQL - Truncate Staging"
-          TopLeft="2.64285707291295,73.7352940841324" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="110.700000063862,47.1">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-14.0571429909492,26.6352940841324"
-              Start="0,0"
-              End="-14.0571429909492,19.1352940841324">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,9.31764704206618" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,9.31764704206618"
-                    Point2="0,13.3176470420662"
-                    Point3="-4,13.3176470420662" />
-                  <mssgle:LineSegment
-                    End="-10.0571429909492,13.3176470420662" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-10.0571429909492,13.3176470420662"
-                    Point2="-14.0571429909492,13.3176470420662"
-                    Point3="-14.0571429909492,17.3176470420662" />
-                  <mssgle:LineSegment
-                    End="-14.0571429909492,19.1352940841324" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="2.64285707291295,81.0764705574018" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="96.6428570729129,115.335294084132">
+          TopLeft="96.6428570729129,122.676470557401">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2463,30 +2456,8 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte 2]"
-          TopLeft="407.142858009557,324.288235033708">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-131.542857732822,0"
-              Start="0,0"
-              End="-124.042857732822,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-124.042857732822,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 3]"
-          TopLeft="214.614285588082,173.652941126199">
+          TopLeft="214.614285588082,180.994117599468">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2520,7 +2491,7 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 4]"
-          TopLeft="504.871429425204,212.894117496913">
+          TopLeft="504.871429425204,220.235293970182">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2540,9 +2511,97 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="227.642857551879,23.0235292260932" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="227.642857551879,43.8235292260932">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-37.000000478966,58.0529413313086"
+              Start="0,0"
+              End="-29.500000478966,58.0529413313086">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-14.500000239483,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-14.500000239483,0"
+                    Point2="-18.500000239483,0"
+                    Point3="-18.500000239483,4" />
+                  <mssgle:LineSegment
+                    End="-18.500000239483,54.0529413313086" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.500000239483,54.0529413313086"
+                    Point2="-18.500000239483,58.0529413313086"
+                    Point3="-22.500000239483,58.0529413313086" />
+                  <mssgle:LineSegment
+                    End="-29.500000478966,58.0529413313086" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="75.0000001596554,243.623529283068" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="407.142858009557,327.705882104262">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-175.342857849902,-63.2823528211942"
+              Start="0,0"
+              End="-167.842857849902,-63.2823528211942">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-83.6714289249508,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-83.6714289249508,0"
+                    Point2="-87.6714289249508,0"
+                    Point3="-87.6714289249508,-4" />
+                  <mssgle:LineSegment
+                    End="-87.6714289249508,-59.2823528211942" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-87.6714289249508,-59.2823528211942"
+                    Point2="-87.6714289249508,-63.2823528211942"
+                    Point3="-91.6714289249508,-63.2823528211942" />
+                  <mssgle:LineSegment
+                    End="-167.842857849902,-63.2823528211942" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package.EventHandlers[OnError]\SQL_Log_Error"
+          TopLeft="329.999994273696,65.1176468860423" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\DFT - Load Collectif">
     <LayoutInfo>
@@ -2955,9 +3014,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="25.5284320055526,30.0823529009588,40.857421875,11.6630859375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -2991,9 +3048,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-42.9287109375,-17.6630859375,40.857421875,11.6630859375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3027,9 +3082,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="4.87128908910925,16.3176470306712,40.857421875,11.6630859375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3064,7 +3117,7 @@
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-33.1967382067442,23.199999965815,115.5934765625,11.6630859375"
+              BoundingBox="-8.2425780504942,23.199999965815,65.68515625,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -3097,17 +3150,5 @@
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="148.8,41.6"
-          Id="Package.EventHandlers[OnError]\SQL_Log_Error"
-          TopLeft="429.99999448657,71.9999998211861" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

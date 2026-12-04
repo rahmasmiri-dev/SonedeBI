@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Wael_Branchement_2019"
   DTS:PackageType="5"
-  DTS:VersionBuild="26"
-  DTS:VersionGUID="{8C1993AA-87D5-449D-8375-C450C4AD47A9}">
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{AACCD348-52EF-4141-B69A-A5FA1F29CD39}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -576,7 +576,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?, @Rejected = 0, @Err = NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          SQLTask:SqlStatementSource="UPDATE dbo.Log_ETL_Execution SET EndTime = SYSDATETIME(), Status = 'SUCCESS', RowsRead = ?, RowsLoaded = ?, RowsRejected = 0 WHERE LogID = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
             SQLTask:DtsVariableName="User::RowsRead"
@@ -609,22 +609,16 @@
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO dbo.Log_ETL_Execution (PackageName, StartTime, Status) VALUES ('" + @[System::PackageName] + "', SYSDATETIME(), 'RUNNING'); SELECT CAST(SCOPE_IDENTITY() AS INT) AS LogID;"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
-          <SQLTask:ParameterBinding
-            SQLTask:ParameterName="0"
-            SQLTask:DtsVariableName="System::PackageName"
-            SQLTask:ParameterDirection="Input"
-            SQLTask:DataType="130"
-            SQLTask:ParameterSize="100" />
-          <SQLTask:ParameterBinding
-            SQLTask:ParameterName="1"
-            SQLTask:DtsVariableName="User::LogID"
-            SQLTask:ParameterDirection="Output"
-            SQLTask:DataType="3"
-            SQLTask:ParameterSize="-1" />
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Log_ETL_Execution (PackageName, StartTime, Status) VALUES ('STG_Wael_Branchement_2019', SYSDATETIME(), 'RUNNING'); SELECT CAST(SCOPE_IDENTITY() AS INT) AS LogID;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::LogID" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -709,7 +703,7 @@
               SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', 0, 0, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
-                SQLTask:DtsVariableName="System::ServerExecutionID"
+                SQLTask:DtsVariableName="User::LogID"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="3"
                 SQLTask:ParameterSize="-1" />
@@ -718,7 +712,7 @@
                 SQLTask:DtsVariableName="System::ErrorDescription"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="130"
-                SQLTask:ParameterSize="-1" />
+                SQLTask:ParameterSize="4000" />
             </SQLTask:SqlTaskData>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -744,7 +738,7 @@
         <NodeLayout
           Size="145.6,41.6"
           Id="Package\SQL - Log End"
-          TopLeft="40.7142858009557,226.352940978063" />
+          TopLeft="350.714286460864,192.705882184027" />
         <NodeLayout
           Size="150.4,41.6"
           Id="Package\SQL - Log Start"
@@ -823,30 +817,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 2]"
-          TopLeft="147.414285588082,194.452941126199">
+          TopLeft="258.614285588082,173.652941126199">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-33.8999997871262,31.8999998518645"
+              EndConnector="92.1000008727825,39.8529410578276"
               Start="0,0"
-              End="-33.8999997871262,24.3999998518645">
+              End="84.6000008727825,39.8529410578276">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.9499999259322" />
+                    End="42.0500004363913,0" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,11.9499999259322"
-                    Point2="0,15.9499999259322"
-                    Point3="-4,15.9499999259322" />
+                    Point1="42.0500004363913,0"
+                    Point2="46.0500004363913,0"
+                    Point3="46.0500004363913,4" />
                   <mssgle:LineSegment
-                    End="-29.8999997871262,15.9499999259322" />
+                    End="46.0500004363913,35.8529410578276" />
                   <mssgle:CubicBezierSegment
-                    Point1="-29.8999997871262,15.9499999259322"
-                    Point2="-33.8999997871262,15.9499999259322"
-                    Point3="-33.8999997871262,19.9499999259322" />
+                    Point1="46.0500004363913,35.8529410578276"
+                    Point2="46.0500004363913,39.8529410578276"
+                    Point3="50.0500004363913,39.8529410578276" />
                   <mssgle:LineSegment
-                    End="-33.8999997871262,24.3999998518645" />
+                    End="84.6000008727825,39.8529410578276" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -926,9 +920,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -962,9 +954,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1034,9 +1024,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
