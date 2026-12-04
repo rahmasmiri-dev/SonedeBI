@@ -1,0 +1,1678 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/3/2026 12:24:31 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SOLTANIRIHAB"
+  DTS:CreatorName="SOLTANIRihab\Soltani"
+  DTS:DTSID="{ADF85C9E-D728-48C3-83A9-51EAE75535A4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="FACT_Intervention_Reseau"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{984D795C-E567-4C23-A8AC-98D93A9ABB6E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AE2DF555-3EDF-46AF-A70D-EF59A6523340}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6A53F83D-37C0-439B-89E6-DF805720CA23}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3B6E532B-98B7-4E00-B9BE-FBAADD8E60D8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Charger_Fact_Intervention"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{89493BDD-20E5-4C64-8F54-58C27E7566CA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Charger_Fact_Intervention"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_DW_Fact_Intervention_Reseau"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Fact_Intervention_Reseau]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].Columns[Nb_Interventions]"
+                      cachedDataType="i4"
+                      cachedName="Nb_Interventions"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Interventions]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nb_Interventions]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].Columns[Reseau_SK]"
+                      cachedDataType="i4"
+                      cachedName="Reseau_SK"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Reseau_SK]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche avec correspondance].Columns[Reseau_SK]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].Columns[Intervention_SK]"
+                      cachedDataType="i4"
+                      cachedName="Intervention_SK"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Intervention_SK]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance].Columns[Intervention_SK]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].Columns[Temps_SK]"
+                      cachedDataType="i4"
+                      cachedName="Temps_SK"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Fact_ID]"
+                      dataType="i8"
+                      name="Fact_ID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      dataType="i4"
+                      name="Temps_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Reseau_SK]"
+                      dataType="i4"
+                      name="Reseau_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Intervention_SK]"
+                      dataType="i4"
+                      name="Intervention_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Interventions]"
+                      dataType="i4"
+                      name="Nb_Interventions" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Dim_Temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Temps]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Temps]) [refTable]
+where [refTable].[Annee] = ? and [refTable].[Mois] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Temps_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date_Complete" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Annee" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Semestre" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Trimestre" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Mois" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nom_Mois" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Saison" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Est_Ete" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Annee]};#{Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Mois]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche].Columns[Annee]"
+                      cachedDataType="i2"
+                      cachedName="Annee"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Annee]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Annee</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche].Columns[Mois]"
+                      cachedDataType="ui1"
+                      cachedName="Mois"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Mois]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Mois</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      name="Temps_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Temps_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Dim_Type_Intervention"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Type_Intervention]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Type_Intervention]) [refTable]
+where [refTable].[Nature] = ? and [refTable].[Origine] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Intervention_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nature" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Origine" dataType="DT_STR" length="30" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nature]};#{Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Origine]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche].Columns[Nature]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Nature"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nature]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Nature</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche].Columns[Origine]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Origine"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Origine]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Origine</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance].Columns[Intervention_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance].Columns[Intervention_SK]"
+                      name="Intervention_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Intervention_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Dim_Type_Reseau"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Type_Reseau]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Type_Reseau]) [refTable]
+where [refTable].[Type_Reseau] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Reseau_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Type_Reseau" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Type_Reseau]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche].Columns[Type_Reseau]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Type_Reseau"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Type_Reseau]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Type_Reseau</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche avec correspondance].Columns[Reseau_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche avec correspondance].Columns[Reseau_SK]"
+                      name="Reseau_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Reseau_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbChargees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_SA_Interventions"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) AS Annee,
+    CAST(1 AS TINYINT) AS Mois,
+    CAST(
+        UPPER(LEFT(LTRIM(RTRIM(Type_Reseau)), 1)) +
+        LOWER(SUBSTRING(LTRIM(RTRIM(Type_Reseau)), 2, 49))
+    AS VARCHAR(50)) AS Type_Reseau,
+    CAST('Casse' AS VARCHAR(20)) AS Nature,
+    CAST(
+        UPPER(LEFT(LTRIM(RTRIM(Origine)), 1)) +
+        LOWER(SUBSTRING(LTRIM(RTRIM(Origine)), 2, 29))
+    AS VARCHAR(30)) AS Origine,
+    TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Casses)), ' ', '') AS INT) AS Nb_Interventions
+FROM dbo.Stg_Casses
+WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
+  AND TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Casses)), ' ', '') AS INT) IS NOT NULL
+  AND Type_Reseau IS NOT NULL
+  AND Origine IS NOT NULL
+
+UNION ALL
+
+SELECT
+    TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) AS Annee,
+    CAST(1 AS TINYINT) AS Mois,
+    CAST(
+        UPPER(LEFT(LTRIM(RTRIM(Type_Reseau)), 1)) +
+        LOWER(SUBSTRING(LTRIM(RTRIM(Type_Reseau)), 2, 49))
+    AS VARCHAR(50)) AS Type_Reseau,
+    CAST('Fuite' AS VARCHAR(20)) AS Nature,
+    CAST('Non applicable' AS VARCHAR(30)) AS Origine,
+    TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Fuites)), ' ', '') AS INT) AS Nb_Interventions
+FROM dbo.Stg_Fuites
+WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
+  AND TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Fuites)), ' ', '') AS INT) IS NOT NULL
+  AND Type_Reseau IS NOT NULL;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Type_Reseau]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Reseau]"
+                      length="50"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Type_Reseau]"
+                      name="Type_Reseau"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nature]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Nature]"
+                      length="20"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nature]"
+                      name="Nature"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Origine]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Origine]"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Origine]"
+                      name="Origine"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nb_Interventions]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Interventions]"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].Columns[Nb_Interventions]"
+                      name="Nb_Interventions"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      dataType="ui1"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Reseau]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Type_Reseau" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Nature]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Nature" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Origine]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Origine" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Interventions]"
+                      dataType="i4"
+                      name="Nb_Interventions" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      dataType="ui1"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      name="Mois" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Reseau]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Reseau]"
+                      name="Type_Reseau" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Nature]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Nature]"
+                      name="Nature" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Origine]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Origine]"
+                      name="Origine" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Interventions]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Interventions]"
+                      name="Nb_Interventions" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Inputs[Entrée de recherche]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Charger_Fact_Intervention\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EST_Nettoyer_Fact_Intervention"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{BF307CE5-385C-4F7C-840B-A1D5C37C7BA2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EST_Nettoyer_Fact_Intervention"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Fact_Intervention_Reseau;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{850D62E1-E2F1-482F-ACB5-938117B2C5DF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{66803610-1125-4B26-B4E2-8493CDCCF627}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'SUCCESS', ?, ?, 0, NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbChargees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{83C98E69-D687-4D2F-AC86-89597C1F923D}"
+      DTS:From="Package\EST_Nettoyer_Fact_Intervention"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT_Charger_Fact_Intervention" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{46F6B414-A3BB-4DB3-B32E-D03B664B8464}"
+      DTS:From="Package\SQL - Journal debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\EST_Nettoyer_Fact_Intervention" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{586603DD-EA48-482F-8076-A65753120ADD}"
+      DTS:From="Package\DFT_Charger_Fact_Intervention"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL - Journal fin" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{B882F26C-B3CF-458A-BC75-2E053EFDC39F}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{DB88906A-23CE-41A2-A4A6-07B564A5E76F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{E93020C5-FA75-43B4-A347-B065C90F413E}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="229.6,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention"
+          TopLeft="48.5714286748244,181.235293958788" />
+        <NodeLayout
+          Size="232,41.6"
+          Id="Package\EST_Nettoyer_Fact_Intervention"
+          TopLeft="36.4285715061183,100.941176382109" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="152.428571506118,142.541176382109">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.942857168706,38.6941175766782"
+              Start="0,0"
+              End="10.942857168706,31.1941175766782">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.3470587883391" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.3470587883391"
+                    Point2="0,19.3470587883391"
+                    Point3="4,19.3470587883391" />
+                  <mssgle:LineSegment
+                    End="6.94285716870604,19.3470587883391" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.94285716870604,19.3470587883391"
+                    Point2="10.942857168706,19.3470587883391"
+                    Point3="10.942857168706,23.3470587883391" />
+                  <mssgle:LineSegment
+                    End="10.942857168706,31.1941175766782" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="25.0000000532184,18.3529411603835" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="111.000000053218,59.9529411603835">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.4285714528999,40.9882352217259"
+              Start="0,0"
+              End="41.4285714528999,33.4882352217259">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.4941176108629" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.4941176108629"
+                    Point2="0,20.4941176108629"
+                    Point3="4,20.4941176108629" />
+                  <mssgle:LineSegment
+                    End="37.4285714528999,20.4941176108629" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37.4285714528999,20.4941176108629"
+                    Point2="41.4285714528999,20.4941176108629"
+                    Point3="41.4285714528999,24.4941176108629" />
+                  <mssgle:LineSegment
+                    End="41.4285714528999,33.4882352217259" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="54.2857144012743,264.588235062196" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="163.371428674824,222.835293958788">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.68571427355,41.7529411034083"
+              Start="0,0"
+              End="-30.68571427355,34.2529411034083">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8764705517041" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8764705517041"
+                    Point2="0,20.8764705517041"
+                    Point3="-4,20.8764705517041" />
+                  <mssgle:LineSegment
+                    End="-26.68571427355,20.8764705517041" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.68571427355,20.8764705517041"
+                    Point2="-30.68571427355,20.8764705517041"
+                    Point3="-30.68571427355,24.8764705517041" />
+                  <mssgle:LineSegment
+                    End="-30.68571427355,34.2529411034083" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Charger_Fact_Intervention">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau"
+          TopLeft="91.4285716231988,135.152941069224" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
+          TopLeft="122.057142990949,263.964705744942" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
+          TopLeft="87.8571430441676,1.99999997720999" />
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention"
+          TopLeft="89.2857144757801,201.682352775613" />
+        <NodeLayout
+          Size="249.6,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau"
+          TopLeft="101.428571644486,415.799999646755" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="195.68571447578,243.282352775613">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-73.6285714848313,41.4823529693292"
+              Start="0,0"
+              End="-66.1285714848313,41.4823529693292">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.4823529693292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.4823529693292"
+                    Point2="0,41.4823529693292"
+                    Point3="-4,41.4823529693292" />
+                  <mssgle:LineSegment
+                    End="-66.1285714848313,41.4823529693292" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-126.741297461166,46.4823529693292,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="185.828571623199,176.752941069224">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.85714285258126,24.9294117063897"
+              Start="0,0"
+              End="9.85714285258126,17.4294117063897">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.46470585319483" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.46470585319483"
+                    Point2="0,12.4647058531948"
+                    Point3="4,12.4647058531948" />
+                  <mssgle:LineSegment
+                    End="5.85714285258126,12.4647058531948" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.85714285258126,12.4647058531948"
+                    Point2="9.85714285258126,12.4647058531948"
+                    Point3="9.85714285258126,16.4647058531948" />
+                  <mssgle:LineSegment
+                    End="9.85714285258126,17.4294117063897" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-86.7484402924594,17.4647058531948,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
+          TopLeft="97.1428573496488,71.505882297977" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
+          TopLeft="178.700000196908,43.59999997721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.905882320767"
+              Start="0,0"
+              End="0,20.405882320767">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.405882320767" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 1]"
+          TopLeft="97.1428573496488,92.305882297977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-5.71428572644999,63.6470587712466"
+              Start="0,0"
+              End="-13.21428572645,63.6470587712466">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-24.21428572645,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.21428572645,0"
+                    Point2="-28.21428572645,0"
+                    Point3="-28.21428572645,4" />
+                  <mssgle:LineSegment
+                    End="-28.21428572645,59.6470587712466" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.21428572645,59.6470587712466"
+                    Point2="-28.21428572645,63.6470587712466"
+                    Point3="-24.21428572645,63.6470587712466" />
+                  <mssgle:LineSegment
+                    End="-13.21428572645,63.6470587712466" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
+          TopLeft="121.428571687061,343.905882138447" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="203.742857339005,305.564705744943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.3411763935044"
+              Start="0,0"
+              End="0,30.8411763935044">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.8411763935044" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,9.61590069675222,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
+          TopLeft="206.628571687061,385.505882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.5999999574254,30.2941175083083"
+              Start="0,0"
+              End="19.5999999574254,22.7941175083083">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1470587541541"
+                    Point2="0,15.1470587541541"
+                    Point3="4,15.1470587541541" />
+                  <mssgle:LineSegment
+                    End="15.5999999574254,15.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5999999574254,15.1470587541541"
+                    Point2="19.5999999574254,15.1470587541541"
+                    Point3="19.5999999574254,19.1470587541541" />
+                  <mssgle:LineSegment
+                    End="19.5999999574254,22.7941175083083" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Type_Intervention]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Type_Reseau]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Temps]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="196.999997064471,132.999998018146" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

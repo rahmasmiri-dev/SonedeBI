@@ -1,0 +1,1531 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/2/2026 10:45:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MELAK_GAZZAH"
+  DTS:CreatorName="MELAK_GAZZAH\melak"
+  DTS:DTSID="{51094B80-8125-4159-9096-05FFB022B55E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="FAIT_Melak_Climat_Demo"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{F47109B8-D416-4495-8829-7DB5F8ADAE45}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E3641C49-095B-4447-93EA-BD0F6368D60E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{67F9F186-B341-49DC-A0E0-D2854195E495}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{06139FB0-A801-4386-907A-E180F4D0E365}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Charger Fact_Climat_Demo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{5DB717D3-883C-4499-B023-657E37D0A03D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Charger Fact_Climat_Demo"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DER - Territoire inconnu"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Inputs[Entrée de colonne dérivée].Columns[Territoire_SK]"
+                      cachedDataType="i4"
+                      cachedName="Territoire_SK"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[REPLACENULL](#{Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]},0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(Territoire_SK,0)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Inputs[Entrée de colonne dérivée]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Dim_Temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Temps_SK, Date_Key FROM dbo.Dim_Temps</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Temps_SK, Date_Key FROM dbo.Dim_Temps) [refTable]
+where [refTable].[Date_Key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Temps_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Date_Key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche].Columns[Date_Key]"
+                      cachedDataType="i4"
+                      cachedName="Date_Key"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Date_Key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Date_Key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]"
+                      name="Temps_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Temps_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP - Dim_Territoire"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Territoire_SK, Code_Gouvernorat, District FROM dbo.Dim_Territoire</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Territoire_SK, Code_Gouvernorat, District FROM dbo.Dim_Territoire) [refTable]
+where [refTable].[Code_Gouvernorat] = ? and [refTable].[District] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Territoire_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Code_Gouvernorat" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="District" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Code_Gouvernorat]};#{Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[District]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche].Columns[Code_Gouvernorat]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Code_Gouvernorat"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Code_Gouvernorat]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Code_Gouvernorat</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche].Columns[District]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="District"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[District]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">District</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]"
+                      name="Territoire_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Territoire_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="OLE - Fact_Climat_Demo"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Fact_Climat_Demo]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Connections[OleDbConnection]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Temps_SK]"
+                      cachedDataType="i4"
+                      cachedName="Temps_SK"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance].Columns[Temps_SK]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Territoire_SK]"
+                      cachedDataType="i4"
+                      cachedName="Territoire_SK"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire_SK]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance].Columns[Territoire_SK]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Pluviometrie_mm]"
+                      cachedDataType="numeric"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      cachedName="Pluviometrie_mm"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Temp_Moy_C]"
+                      cachedDataType="numeric"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      cachedName="Temp_Moy_C"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Population]"
+                      cachedDataType="i4"
+                      cachedName="Population"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Population]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Population]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Nb_Menages]"
+                      cachedDataType="i4"
+                      cachedName="Nb_Menages"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Menages]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Nb_Menages]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Fact_ID]"
+                      dataType="i8"
+                      name="Fact_ID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temps_SK]"
+                      dataType="i4"
+                      name="Temps_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire_SK]"
+                      dataType="i4"
+                      name="Territoire_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      name="Pluviometrie_mm" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      name="Temp_Moy_C" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Population]"
+                      dataType="i8"
+                      name="Population" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Menages]"
+                      dataType="i8"
+                      name="Nb_Menages" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="OLE - vw_Climat_Demo_Gouvernorat"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Date_Key,
+       CAST(Code_ISO AS VARCHAR(10))                    AS Code_Gouvernorat,
+       CAST('TOUT LE GOUVERNORAT' AS VARCHAR(100))      AS District,
+       Pluviometrie_mm, Temp_Moy_C, Population, Nb_Menages
+FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Date_Key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Key]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Date_Key]"
+                      name="Date_Key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Code_Gouvernorat]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Gouvernorat]"
+                      length="10"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Code_Gouvernorat]"
+                      name="Code_Gouvernorat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[District]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[District]"
+                      length="100"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[District]"
+                      name="District"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]"
+                      name="Pluviometrie_mm"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Temp_Moy_C]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]"
+                      name="Temp_Moy_C"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Population]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Population]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Population]"
+                      name="Population"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Nb_Menages]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Menages]"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Nb_Menages]"
+                      name="Nb_Menages"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Key]"
+                      dataType="i4"
+                      name="Date_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Gouvernorat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Code_Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[District]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="District" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Pluviometrie_mm]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      name="Pluviometrie_mm" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Temp_Moy_C]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      name="Temp_Moy_C" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Population]"
+                      dataType="i8"
+                      name="Population" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Menages]"
+                      dataType="i8"
+                      name="Nb_Menages" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Key]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Key]"
+                      name="Date_Key" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Gouvernorat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Gouvernorat]"
+                      name="Code_Gouvernorat" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[District]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[District]"
+                      name="District" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Pluviometrie_mm]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Pluviometrie_mm]"
+                      name="Pluviometrie_mm" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Temp_Moy_C]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="3"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Temp_Moy_C]"
+                      name="Temp_Moy_C" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Population]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Population]"
+                      name="Population" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Menages]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Menages]"
+                      name="Nb_Menages" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC - Lignes chargees">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbChargees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC - Lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Inputs[Entrée de recherche]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{12EE7254-67F1-4B3E-B841-579A961C22C7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{455A1F9E-CD53-4F4A-8748-701DD5FF500C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'SUCCESS', ?, ?, 0, NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbChargees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider Fact_Climat_Demo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{48268BCA-0FE7-4687-8F6E-41870074CBEF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider Fact_Climat_Demo"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Fact_Climat_Demo;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{D50569E3-3B03-433B-A419-BFD0067096E6}"
+      DTS:From="Package\SQL - Journal debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL - Vider Fact_Climat_Demo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{86294C93-EF00-48A5-B3DD-9A5783F3EAF4}"
+      DTS:From="Package\DFT - Charger Fact_Climat_Demo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL - Journal fin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{BE0A24A1-F7CA-4805-B357-70EEF3B67309}"
+      DTS:From="Package\SQL - Vider Fact_Climat_Demo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT - Charger Fact_Climat_Demo" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{E94C1DDB-07AA-40B6-84C9-AA4A14F4F33A}"
+      DTS:EventID="676695296"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{72872D50-15A8-4B0A-9779-15AAC24E33D0}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{28C6F64B-952C-4FBE-BA3E-DE24907A7F5B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="236,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo"
+          TopLeft="136.428571718992,282.176470340897" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="135.00000028738,2.29411764504794" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="162.857143203822,394.247058759851" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="254.428571718992,323.776470340897">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.1714285151704,70.4705884189544"
+              Start="0,0"
+              End="-13.1714285151704,62.9705884189544">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.2352942094772" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.2352942094772"
+                    Point2="0,35.2352942094772"
+                    Point3="-4,35.2352942094772" />
+                  <mssgle:LineSegment
+                    End="-9.17142851517036,35.2352942094772" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.17142851517036,35.2352942094772"
+                    Point2="-13.1714285151704,35.2352942094772"
+                    Point3="-13.1714285151704,39.2352942094772" />
+                  <mssgle:LineSegment
+                    End="-13.1714285151704,62.9705884189544" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\SQL - Vider Fact_Climat_Demo"
+          TopLeft="184.285714422562,141.47058811129" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="221.00000028738,43.8941176450479">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="74.8857141351821,97.5764704662417"
+              Start="0,0"
+              End="74.8857141351821,90.0764704662417">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.7882352331209" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44.7882352331209"
+                    Point2="0,48.7882352331209"
+                    Point3="4,48.7882352331209" />
+                  <mssgle:LineSegment
+                    End="70.8857141351821,48.7882352331209" />
+                  <mssgle:CubicBezierSegment
+                    Point1="70.8857141351821,48.7882352331209"
+                    Point2="74.8857141351821,48.7882352331209"
+                    Point3="74.8857141351821,52.7882352331209" />
+                  <mssgle:LineSegment
+                    End="74.8857141351821,90.0764704662417" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="295.885714422562,183.07058811129">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-41.4571427035692,99.1058822296073"
+              Start="0,0"
+              End="-41.4571427035692,91.6058822296073">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.5529411148036" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.5529411148036"
+                    Point2="0,49.5529411148036"
+                    Point3="-4,49.5529411148036" />
+                  <mssgle:LineSegment
+                    End="-37.4571427035692,49.5529411148036" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-37.4571427035692,49.5529411148036"
+                    Point2="-41.4571427035692,49.5529411148036"
+                    Point3="-41.4571427035692,53.5529411148036" />
+                  <mssgle:LineSegment
+                    End="-41.4571427035692,91.6058822296073" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="118.999998226762,75.9999988675118" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="232.8,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat"
+          TopLeft="118.514285939324,72.6470587598514" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues"
+          TopLeft="161.514286056404,142.235293992972" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de source OLE DB]"
+          TopLeft="236.814285997864,114.247058759851">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.9882352331208"
+              Start="0,0"
+              End="0,20.4882352331208">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.4882352331208" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps"
+          TopLeft="161.428571772211,222.52941156965" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 1]"
+          TopLeft="240.671428914307,183.835293992972">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.694117576678"
+              Start="0,0"
+              End="0,31.194117576678">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.194117576678" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire"
+          TopLeft="153.571428898342,295.411764482004" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="241.700000335276,264.12941156965">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.2823529123538"
+              Start="0,0"
+              End="0,23.7823529123538">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.7823529123538" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,6.08648895617688,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu"
+          TopLeft="147.285714582217,422.67058790618" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="242.028571740279,337.011764482004">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,85.6588234241756"
+              Start="0,0"
+              End="0,78.1588234241756">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,78.1588234241756" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,33.2747242120878,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees"
+          TopLeft="160.371428877055,519.670587940364" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de colonne dérivée]"
+          TopLeft="246.228571729636,464.27058790618">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4000000341849"
+              Start="0,0"
+              End="0,47.9000000341849">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9000000341849" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="195.2,41.6"
+          Id="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo"
+          TopLeft="154.657143150605,592.764705608203" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 11]"
+          TopLeft="250.71428601383,561.270587940365">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.4941176678381"
+              Start="0,0"
+              End="0,23.9941176678381">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.9941176678381" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
