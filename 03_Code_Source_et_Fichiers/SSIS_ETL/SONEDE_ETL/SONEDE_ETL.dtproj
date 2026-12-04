@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MELAK_GAZZAH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAATAyrHRtJo0CUwV9d56AeLAAAAAACAAAAAAAQZgAAAAEAACAAAAAVfq3orur/Hl9rleEsoXILK1xQgzd0I6Ms0AGL19eCZwAAAAAOgAAAAAIAACAAAABcIvz2qQwDodjGAB4sT/Xm2lqLN+Mt2/H/JJnOLQ7Qz5AAAAAFAPJyyqOXBD59vvIIMuNZ7EQ59z5BAZl6P9I6eQOFqum+Q0VLhM0vTd/9v8q+a95qUR1zqXjc0XgNChNpoYJ64dTSaoqSD94t96AmAqAszDjeL/fVRU7gU0ZP1ALfyE9oigc4aX21F30q9fNjpmEgjDzfrc+zYX/D7KbHrbD/MgC3izHldnc7xsjKm9zppElAAAAAkFXu0cO/s2bUGYjnq8KnHPW4sJksbeniHLqUM88CPGsfWVPA4a7ztQkYay4N9RD78h2HmNj7a/9S4Dk5XtlpWQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAATAyrHRtJo0CUwV9d56AeLAAAAAACAAAAAAAQZgAAAAEAACAAAACW3LKct/bM3UQpr3ypjRg18aY39eS8cA4WhBmBvx+CFwAAAAAOgAAAAAIAACAAAACStaTB/b/23bX7HBER0TIXaAyr0xTnvwbjGYfjFgAmq5AAAAAj2VOmLCvOlxFCUAJMrzmVTkKRovFP2et267qvtS4FEaDSE8hxVnIq4d3dMCpgXzR37XX871QB07Xc7FcpRNcq3hclYwPyHQSMxbZVcnG7X0hH91KEl/hsb8wfcsQxH3XJ0fnZ35Qh8iulMba1MvBSjb9YHt7hOUpeGiUcScYn58i/tv6adasocbTzO+BmuLBAAAAAf81b9WFzBriTVLBKRtKue6VyEBBtq6mQNgHpPYOfj2ATAl+1pQ2K7D521ORhhPuoow91dbMc9NRq+RH3QMFz/Q==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -347,10 +347,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Melak_Abonnes</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">32</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">31</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{2F258F61-0C2C-48BE-8694-E879001DC992}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{B9E59673-7578-48B2-B656-E93674D55C20}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -767,10 +767,10 @@
                 <SSIS:Property SSIS:Name="Name">STG_Fadi_ProdDistribDesserteQualite</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">34</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">49</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{BFBEA81F-F375-4211-B3D5-88A9481E72BF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{8FFA6B55-8D9C-4791-BFA5-69C3C11CA5A8}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -803,7 +803,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -818,7 +818,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -891,7 +891,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -935,22 +935,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3 (1).xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 1.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3 (1).xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1023,7 +1008,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3 (1).xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1067,22 +1052,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 2.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1155,7 +1125,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1199,22 +1169,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 3.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1287,7 +1242,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1331,22 +1286,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\desserte-globale-annuelle-en-1000-habitants.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 4.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\desserte-globale-annuelle-en-1000-habitants.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\desserte-globale-annuelle-en-1000-habitants.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1419,7 +1359,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\desserte-globale-annuelle-en-1000-habitants.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\desserte-globale-annuelle-en-1000-habitants.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1463,22 +1403,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 5.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1551,7 +1476,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1595,22 +1520,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 6.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\taux-de-branchement-des-menages-par-gouvernorat.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1683,7 +1593,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\taux-de-branchement-des-menages-par-gouvernorat.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\taux-de-branchement-des-menages-par-gouvernorat.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1727,22 +1637,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.Gestionnaire de connexions Excel 7.ExcelFilePath">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1815,7 +1710,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\fadib\source\repos\SonedeBI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\SONEDE_Sources\taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1858,10 +1753,10 @@
                 <SSIS:Property SSIS:Name="Name">DIM_Milieu</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{0ADC31FE-BEC6-4355-9BCC-9922D0673F18}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{1FC6E128-D7FD-4034-A231-52355B0DA7F3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

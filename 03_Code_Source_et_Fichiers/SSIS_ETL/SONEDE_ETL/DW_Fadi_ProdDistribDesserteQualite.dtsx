@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="DW_Fadi_ProdDistribDesserteQualite"
   DTS:PackageType="5"
-  DTS:VersionBuild="27"
-  DTS:VersionGUID="{3A0A8B20-E959-4063-9106-641D820883E9}">
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{DD3A66E4-1495-439A-A5F1-ED5FBF5F8A27}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -1345,9 +1345,9 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="236,42.6666666666667"
+          Size="236,42"
           Id="Package\DFT - Chargement Fact_Desserte"
-          TopLeft="209.916659011195,460.199978055955" />
+          TopLeft="49.9166661637522,451.749978458882" />
         <NodeLayout
           Size="249.333333333334,42.6666666666667"
           Id="Package\DFT - Chargement Fact_Distribution"
@@ -1355,37 +1355,55 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
         <NodeLayout
           Size="228,42.6666666666667"
           Id="Package\DFT - Chargement Fact_Qualite"
-          TopLeft="91.8749958928676,347.749983417988" />
+          TopLeft="55.6249975133688,337.349983913899" />
+        <NodeLayout
+          Size="172,41.3333333333334"
+          Id="Package\SQL - Journal debut"
+          TopLeft="76.2499965913595,14.2999993181229" />
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\SQL - Journal fin"
+          TopLeft="88.7499960325655,568.099972910882" />
         <NodeLayout
           Size="178.666666666667,42.6666666666667"
           Id="Package\SQL - Truncate Facts"
-          TopLeft="51.8749976810068,122.19999417305" />
+          TopLeft="78.1249965075404,120.249994266033" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="141.20833101434,164.866660839717">
+          TopLeft="168.267686122765,162.9166609327">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="27.868711390316,74.6333280022941"
+              EndConnector="0,76.5833279093111"
               Start="0,0"
-              End="27.868711390316,67.1333280022941">
+              End="0,69.0833279093111">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.3166640011471" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,33.3166640011471"
-                    Point2="0,37.3166640011471"
-                    Point3="4,37.3166640011471" />
+                    End="0,69.0833279093111" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="164.854163216117,55.6333326514562">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,64.616661614577"
+              Start="0,0"
+              End="0,57.116661614577">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="23.868711390316,37.3166640011471" />
-                  <mssgle:CubicBezierSegment
-                    Point1="23.868711390316,37.3166640011471"
-                    Point2="27.868711390316,37.3166640011471"
-                    Point3="27.868711390316,41.3166640011471" />
-                  <mssgle:LineSegment
-                    End="27.868711390316,67.1333280022941" />
+                    End="0,57.116661614577" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1396,30 +1414,18 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 2]"
-          TopLeft="169.077042404656,282.166655508677">
+          TopLeft="169.351019959012,282.166655508678">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="36.7979534882116,65.583327909311"
+              EndConnector="0,55.183328405221"
               Start="0,0"
-              End="36.7979534882116,58.083327909311">
+              End="0,47.683328405221">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.7916639546555" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,28.7916639546555"
-                    Point2="0,32.7916639546555"
-                    Point3="4,32.7916639546555" />
-                  <mssgle:LineSegment
-                    End="32.7979534882116,32.7916639546555" />
-                  <mssgle:CubicBezierSegment
-                    Point1="32.7979534882116,32.7916639546555"
-                    Point2="36.7979534882116,32.7916639546555"
-                    Point3="36.7979534882116,36.7916639546555" />
-                  <mssgle:LineSegment
-                    End="36.7979534882116,58.083327909311" />
+                    End="0,47.683328405221" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1430,30 +1436,18 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 3]"
-          TopLeft="205.874995892868,390.416650084655">
+          TopLeft="168.77083183856,380.016650580565">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="122.041663118328,69.7833279712997"
+              EndConnector="0,71.733327878317"
               Start="0,0"
-              End="122.041663118328,62.2833279712997">
+              End="0,64.233327878317">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.8916639856499" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,30.8916639856499"
-                    Point2="0,34.8916639856499"
-                    Point3="4,34.8916639856499" />
-                  <mssgle:LineSegment
-                    End="118.041663118328,34.8916639856499" />
-                  <mssgle:CubicBezierSegment
-                    Point1="118.041663118328,34.8916639856499"
-                    Point2="122.041663118328,34.8916639856499"
-                    Point3="122.041663118328,38.8916639856499" />
-                  <mssgle:LineSegment
-                    End="122.041663118328,62.2833279712997" />
+                    End="0,64.233327878317" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1462,74 +1456,20 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.3333333333334"
-          Id="Package\SQL - Journal debut"
-          TopLeft="76.2499965913595,14.2999993181229" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="162.249996591359,55.6333326514562">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-21.0416655770194,66.566661521594"
-              Start="0,0"
-              End="-21.0416655770194,59.066661521594">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.283330760797" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.283330760797"
-                    Point2="0,33.283330760797"
-                    Point3="-4,33.283330760797" />
-                  <mssgle:LineSegment
-                    End="-17.0416655770194,33.283330760797" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-17.0416655770194,33.283330760797"
-                    Point2="-21.0416655770194,33.283330760797"
-                    Point3="-21.0416655770194,37.283330760797" />
-                  <mssgle:LineSegment
-                    End="-21.0416655770194,59.066661521594" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="158.666666666667,42.6666666666667"
-          Id="Package\SQL - Journal fin"
-          TopLeft="232.49998960644,560.949973251821" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 4]"
-          TopLeft="327.916659011195,502.866644722622">
+          TopLeft="167.999997764826,493.749978458882">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-16.0833360714213,58.0833285291989"
+              EndConnector="0,74.3499944520001"
               Start="0,0"
-              End="-16.0833360714213,50.5833285291989">
+              End="0,66.8499944520001">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0416642645994" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.0416642645994"
-                    Point2="0,29.0416642645994"
-                    Point3="-4,29.0416642645994" />
-                  <mssgle:LineSegment
-                    End="-12.0833360714213,29.0416642645994" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-12.0833360714213,29.0416642645994"
-                    Point2="-16.0833360714213,29.0416642645994"
-                    Point3="-16.0833360714213,33.0416642645994" />
-                  <mssgle:LineSegment
-                    End="-16.0833360714213,50.5833285291989" />
+                    End="0,66.8499944520001" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1541,11 +1481,23 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="245.333333333334,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\Tâche d'exécution de requêtes SQL"
+          TopLeft="122.999996334314,119.999996423721" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\DFT - Chargement Fact_Desserte">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\DFT - Chargement Fact_Desserte\Source OLE DB"
@@ -1585,7 +1537,9 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1616,7 +1570,7 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
     design-time-name="Package\DFT - Chargement Fact_Distribution">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\DFT - Chargement Fact_Distribution\Source OLE DB"
@@ -1656,7 +1610,9 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1687,7 +1643,7 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
     design-time-name="Package\DFT - Chargement Fact_Qualite">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\DFT - Chargement Fact_Qualite\Source OLE DB"
@@ -1727,7 +1683,9 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1754,17 +1712,5 @@ GROUP BY CAST(LTRIM(RTRIM(s.Annee)) AS SMALLINT);</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="245.333333333334,42.6666666666667"
-          Id="Package.EventHandlers[OnError]\Tâche d'exécution de requêtes SQL"
-          TopLeft="122.999996334314,119.999996423721" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
