@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="DIM_Rahma_Source_Eau"
   DTS:PackageType="5"
-  DTS:VersionBuild="15"
-  DTS:VersionGUID="{B9038E67-2C62-495B-A41C-7CF257F21FB0}">
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{873C72F9-D0C9-4538-9CA7-5EF44D5532EB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>

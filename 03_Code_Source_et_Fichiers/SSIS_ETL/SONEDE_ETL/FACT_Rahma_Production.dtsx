@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="FACT_Rahma_Production"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{CCFF27B5-6420-48E8-A3E0-EB829BEB7024}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{A95C9858-91F5-4E06-84EB-0AAD1D9D86BA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -126,8 +126,8 @@
               <connections>
                 <connection
                   refId="Package\DFT - Chargement Fact_Production\Destination OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
+                  connectionManagerID="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SONEDE_DW]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -970,7 +970,7 @@ GROUP BY
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-91.67701171875,7.88060658413232,183.3540234375,11.609375"
+              BoundingBox="-91.67701171875,7.8806065841323,183.3540234375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
