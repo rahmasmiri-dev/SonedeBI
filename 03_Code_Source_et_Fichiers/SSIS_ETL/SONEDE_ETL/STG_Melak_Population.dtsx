@@ -1,0 +1,2197 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 1:17:08 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MELAK_GAZZAH"
+  DTS:CreatorName="MELAK_GAZZAH\melak"
+  DTS:DTSID="{54A9020A-7CC7-4EA2-8208-70AAE1040D2A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="STG_Melak_Population"
+  DTS:PackageType="5"
+  DTS:VersionBuild="61"
+  DTS:VersionGUID="{13826056-3784-4556-A00C-D7768483DBD6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Excel_Population]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{88D1B9B3-F49A-489B-9402-C27C1D419900}"
+      DTS:ObjectName="CM_Excel_Population">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "population-menages-par-gouvernorat-INS-2023.xlsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\SONEDE_Sources\population-menages-par-gouvernorat-INS-2023.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D563FB90-DB48-4C41-AF7E-E235AF879EE9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AA2E592D-0B82-43DA-A1C2-CEDD7A4586A3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6FC06AB-8C56-44B5-AEFC-2FB2DC95245B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Excel vers Stg_Population"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{DB243E0D-430B-4C19-94D2-252549DD044D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Excel vers Stg_Population"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\XLS - Menages"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="XLS - Menages"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM [Menages$A1:H33]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Population]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Population]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[Gouvernorat]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[Gouvernorat]"
+                      name="Gouvernorat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2024 (*)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2024 (*)]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2024 (*)]"
+                      name="2024 (*)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2023]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2023]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2023]"
+                      name="2023"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2022]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2022]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2022]"
+                      name="2022"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2021]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2021]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2021]"
+                      name="2021"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2014]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2014]"
+                      name="2014"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2004]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2004]"
+                      name="2004"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[1994]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[1994]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[1994]"
+                      name="1994"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2024 (*)]"
+                      dataType="wstr"
+                      length="255"
+                      name="2024 (*)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2023]"
+                      dataType="wstr"
+                      length="255"
+                      name="2023" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2022]"
+                      dataType="wstr"
+                      length="255"
+                      name="2022" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2021]"
+                      dataType="wstr"
+                      length="255"
+                      name="2021" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      dataType="wstr"
+                      length="255"
+                      name="2014" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      dataType="wstr"
+                      length="255"
+                      name="2004" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].ExternalColumns[1994]"
+                      dataType="wstr"
+                      length="255"
+                      name="1994" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[Gouvernorat]"
+                      name="Gouvernorat" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2024 (*)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2024 (*)]"
+                      name="2024 (*)" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2023]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2023]"
+                      name="2023" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2022]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2022]"
+                      name="2022" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2021]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2021]"
+                      name="2021" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      name="2014" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      name="2004" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[1994]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[1994]"
+                      name="1994" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\XLS - Population"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="XLS - Population"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM [Population$A1:H33]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Excel_Population]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Excel_Population]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[Gouvernorat]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[Gouvernorat]"
+                      name="Gouvernorat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2024 (*)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2024 (*)]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2024 (*)]"
+                      name="2024 (*)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2023]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2023]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2023]"
+                      name="2023"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2022]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2022]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2022]"
+                      name="2022"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2021]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2021]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2021]"
+                      name="2021"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2014]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2014]"
+                      name="2014"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2004]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2004]"
+                      name="2004"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[1994]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[1994]"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[1994]"
+                      name="1994"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2024 (*)]"
+                      dataType="wstr"
+                      length="255"
+                      name="2024 (*)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2023]"
+                      dataType="wstr"
+                      length="255"
+                      name="2023" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2022]"
+                      dataType="wstr"
+                      length="255"
+                      name="2022" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2021]"
+                      dataType="wstr"
+                      length="255"
+                      name="2021" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2014]"
+                      dataType="wstr"
+                      length="255"
+                      name="2014" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[2004]"
+                      dataType="wstr"
+                      length="255"
+                      name="2004" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].ExternalColumns[1994]"
+                      dataType="wstr"
+                      length="255"
+                      name="1994" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[Gouvernorat]"
+                      name="Gouvernorat" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2024 (*)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2024 (*)]"
+                      name="2024 (*)" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2023]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2023]"
+                      name="2023" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2022]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2022]"
+                      name="2022" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2021]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2021]"
+                      name="2021" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2014]"
+                      name="2014" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[2004]"
+                      name="2004" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[1994]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[1994]"
+                      name="1994" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation."
+              name="DER - Indicateur Population"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie de colonne dérivée].Columns[Indicateur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie de colonne dérivée].Columns[Indicateur]"
+                      name="Indicateur"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">&quot;Population&quot;</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">&quot;Population&quot;</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation."
+              name="DER - Indicateur Menages"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie de colonne dérivée].Columns[Indicateur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie de colonne dérivée].Columns[Indicateur]"
+                      name="Indicateur"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">&quot;Menages&quot;</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">&quot;Menages&quot;</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union totale;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Fusionne plusieurs jeux de données."
+              name="UNI - Deux tableaux"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1]"
+                  name="Entrée Union All 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[Gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gouvernorat"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[Gouvernorat]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2024 (*)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2024 (*)"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2024 (*)]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2024 (*)]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2023]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2023"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2023]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2023]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2022]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2022"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2022]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2022]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2021]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2021"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2021]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2021]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2014]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2014"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2014]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2014]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[2004]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2004"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[2004]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2004]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[1994]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="1994"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel].Columns[1994]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[1994]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1].Columns[Indicateur]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Indicateur"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie de colonne dérivée].Columns[Indicateur]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Indicateur]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2]"
+                  name="Entrée Union All 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[Gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gouvernorat"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[Gouvernorat]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2024 (*)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2024 (*)"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2024 (*)]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2024 (*)]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2023]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2023"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2023]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2023]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2022]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2022"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2022]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2022]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2021]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2021"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2021]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2021]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2014]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2014"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2014]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2014]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[2004]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2004"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[2004]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2004]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[1994]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="1994"
+                      lineageId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel].Columns[1994]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[1994]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2].Columns[Indicateur]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Indicateur"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie de colonne dérivée].Columns[Indicateur]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne de sortie associée à la colonne d'entrée."
+                          name="OutputColumnLineageID">#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Indicateur]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All]"
+                  name="Sortie Union All">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]"
+                      name="Gouvernorat" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2024 (*)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2024 (*)]"
+                      name="2024 (*)" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2023]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2023]"
+                      name="2023" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2022]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2022]"
+                      name="2022" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2021]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2021]"
+                      name="2021" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2014]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2014]"
+                      name="2014" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2004]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2004]"
+                      name="2004" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[1994]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[1994]"
+                      name="1994" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Indicateur]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Indicateur]"
+                      name="Indicateur" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données."
+              name="RC - Lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données."
+              name="CSPL - Exclure sous-totaux"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel].Columns[Gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gouvernorat"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sous_totaux]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sous_totaux"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">[FINDSTRING]([REPLACENULL](#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]},&quot;&quot;),&quot;.&quot;,1) &gt; 0 || [UPPER]([TRIM]([REPLACENULL](#{Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]},&quot;&quot;))) == &quot;TOTAL&quot;</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(REPLACENULL(Gouvernorat,&quot;&quot;),&quot;.&quot;,1) &gt; 0 || UPPER(TRIM(REPLACENULL(Gouvernorat,&quot;&quot;))) == &quot;TOTAL&quot;</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Gouvernorats]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Gouvernorats"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\UNP - Annees"
+              componentClassID="Microsoft.UnPivot"
+              contactInfo="Supprimer le tableau croisé dynamique;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Développe un flux de données non normalisé en une version plus normalisée."
+              name="UNP - Annees">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot]"
+                  hasSideEffects="true"
+                  name="Entrée Unpivot">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[Gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gouvernorat"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Gouvernorat]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Gouvernorat]}</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[Indicateur]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Indicateur"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[Indicateur]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Indicateur]}</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2024 (*)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2024 (*)"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2024 (*)]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2024</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2023]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2023"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2023]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2023</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2022]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2022"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2022]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2022</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2021]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2021"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2021]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2021</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2014]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2014"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2014]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2014</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[2004]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="2004"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[2004]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">2004</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot].Columns[1994]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="1994"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All].Columns[1994]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de la colonne de sortie qui doit recevoir la valeur de cette colonne d'entrée. Ou -1 si la valeur de la colonne n'est pas utilisée dans les lignes de sortie."
+                          name="DestinationColumn">#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]}</property>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la valeur enregistrée dans la colonne PivotKey de la ligne de sortie."
+                          expressionType="Notify"
+                          name="PivotKeyValue">1994</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot]"
+                  name="Sortie Unpivot">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Gouvernorat]"
+                      name="Gouvernorat">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Indicateur]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Indicateur]"
+                      name="Indicateur">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Annee]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Annee]"
+                      name="Annee">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">true</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]"
+                      name="Valeur">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la valeur dans la propriété PivotKeyValue est enregistrée dans la colonne de la nouvelle ligne."
+                          name="PivotKey">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation."
+              name="DER - Colonnes staging"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée].Columns[Gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gouvernorat"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Gouvernorat]" />
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée].Columns[Valeur]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Valeur"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Txt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Txt]"
+                      name="Gouvernorat_Txt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,100)[TRIM](#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Gouvernorat]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)TRIM(Gouvernorat)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Valeur_Txt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Valeur_Txt]"
+                      name="Valeur_Txt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,30)[TRIM](#{Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Valeur]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,30)TRIM(Valeur)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="48"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">&quot;population-menages-par-gouvernorat-INS-2023.xlsx&quot;</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">&quot;population-menages-par-gouvernorat-INS-2023.xlsx&quot;</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données."
+              name="RC - Lignes chargees">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbChargees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="OLE - Stg_Population"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_Population]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].Columns[Gouvernorat_Txt]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Gouvernorat_Txt"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Txt]" />
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].Columns[Indicateur]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Indicateur"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Indicateur]"
+                      lineageId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot].Columns[Indicateur]" />
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].Columns[Valeur_Txt]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Valeur_Txt"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Valeur]"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Valeur_Txt]" />
+                    <inputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="48"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="100"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="20"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Indicateur]"
+                      dataType="wstr"
+                      length="20"
+                      name="Indicateur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Valeur]"
+                      dataType="wstr"
+                      length="30"
+                      name="Valeur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Outputs[Sortie d'erreur de destination OLE DB]"
+                  description="Sortie d'erreur de destination OLE DB"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Sortie de source Excel]"
+              endId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - Excel vers Stg_Population\XLS - Population.Outputs[Sortie de source Excel]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Sortie de source Excel 1]"
+              endId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel 1"
+              startId="Package\DFT - Excel vers Stg_Population\XLS - Menages.Outputs[Sortie de source Excel]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Population]"
+              endId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 1]"
+              name="Population"
+              startId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Menages]"
+              endId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Inputs[Entrée Union All 2]"
+              name="Menages"
+              startId="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Sortie Union All]"
+              endId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie Union All"
+              startId="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux.Outputs[Sortie Union All]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Lignes lues]"
+              endId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Inputs[Entrée de fractionnement conditionnel]"
+              name="Lignes lues"
+              startId="Package\DFT - Excel vers Stg_Population\RC - Lignes lues.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Gouvernorats]"
+              endId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Inputs[Entrée Unpivot]"
+              name="Gouvernorats"
+              startId="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux.Outputs[Gouvernorats]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Sortie Unpivot]"
+              endId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Inputs[Entrée de colonne dérivée]"
+              name="Sortie Unpivot"
+              startId="Package\DFT - Excel vers Stg_Population\UNP - Annees.Outputs[Sortie Unpivot]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Colonnes staging]"
+              endId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees.Inputs[Nombre de lignes entrée 1]"
+              name="Colonnes staging"
+              startId="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Excel vers Stg_Population.Paths[Lignes chargees]"
+              endId="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population.Inputs[Entrée de destination OLE DB]"
+              name="Lignes chargees"
+              startId="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees.Outputs[Nombre de lignes sortie 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{2D936511-6140-4811-8183-8154EC20CDAA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal fin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{C2F7E7BF-8F7F-4DFC-9A3F-FA74AF79FD33}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal fin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'SUCCESS', ?, ?, 0, NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbChargees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider Stg_Population"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{5A312E79-601E-4DE2-862C-C8E0C3374ADF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider Stg_Population"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Stg_Population WHERE Source_File = N'population-menages-par-gouvernorat-INS-2023.xlsx';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{B7F25BC0-3313-4D21-9DBB-5BAE69C25E1B}"
+      DTS:From="Package\SQL - Journal debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL - Vider Stg_Population" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C4BB8D45-D7EB-4B78-9E53-5F2F2A80F5DD}"
+      DTS:From="Package\SQL - Vider Stg_Population"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT - Excel vers Stg_Population" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{8EB7EBDD-B969-4E1E-A7C2-E9154E1CFB25}"
+      DTS:From="Package\DFT - Excel vers Stg_Population"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL - Journal fin" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{487E96AB-8ED7-4166-9330-E7A62FE4ACFD}"
+      DTS:EventID="676695296"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{DD0079E2-37F1-480F-BD8E-57F1FFAE1A81}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{F77B1CE1-4300-46CA-BC1D-C807C11B4C7C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journal erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End ?, 'FAILED', NULL, NULL, NULL, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="228.8,41.6"
+          Id="Package\DFT - Excel vers Stg_Population"
+          TopLeft="172.885714624792,226.423529214698" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Journal debut"
+          TopLeft="80.7142858861052,35.9411764390844" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SQL - Journal fin"
+          TopLeft="132.85714313996,440.070588099895" />
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\SQL - Vider Stg_Population"
+          TopLeft="170.714286077692,134.588235176146" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="166.714285886105,77.5411764390844">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="102.400000191586,57.0470587370614"
+              Start="0,0"
+              End="102.400000191586,49.5470587370614">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5235293685307" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5235293685307"
+                    Point2="0,28.5235293685307"
+                    Point3="4,28.5235293685307" />
+                  <mssgle:LineSegment
+                    End="98.4000001915864,28.5235293685307" />
+                  <mssgle:CubicBezierSegment
+                    Point1="98.4000001915864,28.5235293685307"
+                    Point2="102.400000191586,28.5235293685307"
+                    Point3="102.400000191586,32.5235293685307" />
+                  <mssgle:LineSegment
+                    End="102.400000191586,49.5470587370614" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="269.114286077692,176.188235176146">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.1714285471,50.235294038552"
+              Start="0,0"
+              End="18.1714285471,42.735294038552">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.117647019276" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.117647019276"
+                    Point2="0,25.117647019276"
+                    Point3="4,25.117647019276" />
+                  <mssgle:LineSegment
+                    End="14.1714285471,25.117647019276" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.1714285471,25.117647019276"
+                    Point2="18.1714285471,25.117647019276"
+                    Point3="18.1714285471,29.117647019276" />
+                  <mssgle:LineSegment
+                    End="18.1714285471,42.735294038552" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="287.285714624792,268.023529214698">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-76.028571484832,172.047058885197"
+              Start="0,0"
+              End="-76.028571484832,164.547058885197">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82.0235294425985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,82.0235294425985"
+                    Point2="0,86.0235294425985"
+                    Point3="-4,86.0235294425985" />
+                  <mssgle:LineSegment
+                    End="-72.028571484832,86.0235294425985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-72.028571484832,86.0235294425985"
+                    Point2="-76.028571484832,86.0235294425985"
+                    Point3="-76.028571484832,90.0235294425985" />
+                  <mssgle:LineSegment
+                    End="-76.028571484832,164.547058885197" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="118.999998226762,75.9999988675118" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT - Excel vers Stg_Population">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\XLS - Population"
+          TopLeft="40,20" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\XLS - Menages"
+          TopLeft="330,20" />
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\DER - Indicateur Population"
+          TopLeft="20,110" />
+        <NodeLayout
+          Size="210,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\DER - Indicateur Menages"
+          TopLeft="310,110" />
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\UNI - Deux tableaux"
+          TopLeft="180,200" />
+        <NodeLayout
+          Size="170,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\RC - Lignes lues"
+          TopLeft="180,290" />
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\CSPL - Exclure sous-totaux"
+          TopLeft="160,380" />
+        <NodeLayout
+          Size="170,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\UNP - Annees"
+          TopLeft="180,470" />
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\DER - Colonnes staging"
+          TopLeft="165,560" />
+        <NodeLayout
+          Size="190,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\RC - Lignes chargees"
+          TopLeft="175,650" />
+        <NodeLayout
+          Size="190,41.6"
+          Id="Package\DFT - Excel vers Stg_Population\OLE - Stg_Population"
+          TopLeft="175,740" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Excel vers Stg_Population\XLS - Population">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Excel vers Stg_Population\XLS - Menages">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
