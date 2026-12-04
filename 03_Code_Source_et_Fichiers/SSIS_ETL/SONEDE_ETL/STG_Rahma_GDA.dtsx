@@ -1,0 +1,1060 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 7:17:47 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2LT1TP5"
+  DTS:CreatorName="DESKTOP-2LT1TP5\pc-Rahma"
+  DTS:DTSID="{8E6BC877-7FD7-4C7A-B014-772D6C45C97C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="STG_Rahma_GDA"
+  DTS:PackageType="5"
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{07843B58-7EF6-4558-B676-E712BCD94D3D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{DDE1D962-6573-4FF0-977F-5F9B4648A889}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::P_DossierSources] + "gda-eau-potable-2018.xlsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SONEDE_Sources\gda-eau-potable-2018.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{237C153A-A8DD-4616-911A-72A94F6F8974}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-STG_Rahma_GDA-{237C153A-A8DD-4616-911A-72A94F6F8974}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{91B8D411-6AAE-46F8-A66C-2EFD2C449839}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{91000282-250B-4168-9EF7-2E7ED90C23E1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbChargees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{57952868-12B7-4C9B-BAA0-31417E60A773}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - GDA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{2499D9AB-142D-46A1-8C12-E5CC88D21B5A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - GDA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - GDA\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Stg_GDA_AEP]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - GDA\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Source_File"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      lineageId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie de colonne dérivée].Columns[Source_File]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[الولاية_gouvernorat]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="الولاية_gouvernorat"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[الولاية_gouvernorat]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[اسم_المجمع]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="اسم_المجمع"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Collectif]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[اسم_المجمع]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[عدد_العائلات_المنتفعة]"
+                      cachedDataType="r8"
+                      cachedName="عدد_العائلات_المنتفعة"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Familles]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_العائلات_المنتفعة]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[عدد_الوصلات_الفردية]"
+                      cachedDataType="r8"
+                      cachedName="عدد_الوصلات_الفردية"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Connexions_Individuelles]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_الوصلات_الفردية]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[عدد_المؤسسات_العمومية]"
+                      cachedDataType="r8"
+                      cachedName="عدد_المؤسسات_العمومية"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Institutions_Publiques]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المؤسسات_العمومية]" />
+                    <inputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[عدد_المنظومات_المتوقفة]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="عدد_المنظومات_المتوقفة"
+                      externalMetadataColumnId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Systemes_Arretes]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المنظومات_المتوقفة]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="255"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Collectif]"
+                      dataType="wstr"
+                      length="255"
+                      name="Collectif" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Familles]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Familles" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Connexions_Individuelles]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Connexions_Individuelles" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Institutions_Publiques]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Institutions_Publiques" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Systemes_Arretes]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nb_Systemes_Arretes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - GDA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - GDA\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - GDA\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - GDA\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT - GDA\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - GDA\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">AEP$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - GDA\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[الولاية_gouvernorat]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[الولاية_gouvernorat]"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[الولاية_gouvernorat]"
+                      name="الولاية_gouvernorat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[ع/ر]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ع/ر]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[ع/ر]"
+                      name="ع/ر"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[اسم_المجمع]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[اسم_المجمع]"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[اسم_المجمع]"
+                      name="اسم_المجمع"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_العائلات_المنتفعة]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_العائلات_المنتفعة]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_العائلات_المنتفعة]"
+                      name="عدد_العائلات_المنتفعة"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_الوصلات_الفردية]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_الوصلات_الفردية]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_الوصلات_الفردية]"
+                      name="عدد_الوصلات_الفردية"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المؤسسات_العمومية]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_المؤسسات_العمومية]"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المؤسسات_العمومية]"
+                      name="عدد_المؤسسات_العمومية"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المنظومات_المتوقفة]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_المنظومات_المتوقفة]"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].Columns[عدد_المنظومات_المتوقفة]"
+                      name="عدد_المنظومات_المتوقفة"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[الولاية_gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      name="الولاية_gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ع/ر]"
+                      dataType="r8"
+                      name="ع/ر" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[اسم_المجمع]"
+                      dataType="wstr"
+                      length="255"
+                      name="اسم_المجمع" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_العائلات_المنتفعة]"
+                      dataType="r8"
+                      name="عدد_العائلات_المنتفعة" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_الوصلات_الفردية]"
+                      dataType="r8"
+                      name="عدد_الوصلات_الفردية" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_المؤسسات_العمومية]"
+                      dataType="r8"
+                      name="عدد_المؤسسات_العمومية" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[عدد_المنظومات_المتوقفة]"
+                      dataType="wstr"
+                      length="255"
+                      name="عدد_المنظومات_المتوقفة" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[الولاية_gouvernorat]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[الولاية_gouvernorat]"
+                      name="الولاية_gouvernorat" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ع/ر]"
+                      dataType="r8"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ع/ر]"
+                      name="ع/ر" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[اسم_المجمع]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[اسم_المجمع]"
+                      name="اسم_المجمع" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_العائلات_المنتفعة]"
+                      dataType="r8"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_العائلات_المنتفعة]"
+                      name="عدد_العائلات_المنتفعة" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_الوصلات_الفردية]"
+                      dataType="r8"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_الوصلات_الفردية]"
+                      name="عدد_الوصلات_الفردية" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_المؤسسات_العمومية]"
+                      dataType="r8"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_المؤسسات_العمومية]"
+                      name="عدد_المؤسسات_العمومية" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_المنظومات_المتوقفة]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[عدد_المنظومات_المتوقفة]"
+                      name="عدد_المنظومات_المتوقفة" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - GDA\SRC - GDA AEP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="SRC - GDA AEP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - GDA\SRC - GDA AEP.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - GDA\SRC - GDA AEP.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie de colonne dérivée].Columns[Source_File]"
+                      name="Source_File"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"gda-eau-potable-2018"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"gda-eau-potable-2018"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - GDA\SRC - GDA AEP.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - GDA.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT - GDA\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT - GDA\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT - GDA.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT - GDA\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT - GDA\SRC - GDA AEP.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - GDA.Paths[Sortie de source Excel]"
+              endId="Package\DFT - GDA\SRC - GDA AEP.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source Excel"
+              startId="Package\DFT - GDA\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{03c1e118-ca62-4a20-8de8-5b16b50b0316}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{c131498f-6bd9-4888-bfff-7d180c3de514}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{A1D0F87C-B1B8-4ECF-96F9-2CCD2C9DE419}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_GDA_AEP;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{BCBDB936-B835-4CD8-A6CE-C4F1FB3015FA}"
+      DTS:From="Package\SQL - Log Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Tâche d'exécution de requêtes SQL" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D2F1CEC3-EB2B-4F14-861C-EA3E13128F6D}"
+      DTS:From="Package\DFT - GDA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL - Log End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B2E9D02-7120-4934-9844-F227AF0812F6}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT - GDA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{F47FE46B-E74A-4476-BF2A-A9F00AD84F9F}"
+      DTS:EventID="-569353984"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{0C2C3C12-FBE4-4B3D-ACF0-D020D8C566D4}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Log Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{88fa8118-fdd8-4e5d-ae5e-814b235b4e07}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Log Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'ERROR', @Err = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::LogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="4000" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="128.8,41.6"
+          Id="Package\DFT - GDA"
+          TopLeft="82.857143033524,63.4705881796597" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\SQL - Log End"
+          TopLeft="82.857143033524,165.07058817966" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\SQL - Log Start"
+          TopLeft="285.00000060669,14.4235294881783" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="147.257143033524,105.07058817966">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.39999999999998,60"
+              Start="0,0"
+              End="8.39999999999998,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="4.39999999999998,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.39999999999998,30"
+                    Point2="8.39999999999998,30"
+                    Point3="8.39999999999998,34" />
+                  <mssgle:LineSegment
+                    End="8.39999999999998,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="339.285715007965,146.058823401386" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="360.20000060669,56.0235294881783">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="101.485714401275,90.0352939132073"
+              Start="0,0"
+              End="101.485714401275,82.5352939132073">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.0176469566036" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41.0176469566036"
+                    Point2="0,45.0176469566036"
+                    Point3="4,45.0176469566036" />
+                  <mssgle:LineSegment
+                    End="97.4857144012745,45.0176469566036" />
+                  <mssgle:CubicBezierSegment
+                    Point1="97.4857144012745,45.0176469566036"
+                    Point2="101.485714401275,45.0176469566036"
+                    Point3="101.485714401275,49.0176469566036" />
+                  <mssgle:LineSegment
+                    End="101.485714401275,82.5352939132073" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="422.219048341298,146.058823401386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-254.828571974441,-40.9882352217259"
+              Start="0,0"
+              End="-254.828571974441,-33.4882352217259">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-16.3468123944108" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-16.3468123944108"
+                    Point2="0,-20.3468123944108"
+                    Point3="-4,-20.3468123944108" />
+                  <mssgle:LineSegment
+                    End="-250.828571974441,-20.3468123944108" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-250.828571974441,-20.3468123944108"
+                    Point2="-254.828571974441,-20.3468123944108"
+                    Point3="-254.828571974441,-24.3468123944108" />
+                  <mssgle:LineSegment
+                    End="-254.828571974441,-33.4882352217259" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Log Error"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\DFT - GDA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT - GDA\Source Excel"
+          TopLeft="130.000000276736,87.1764705118217" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\DFT - GDA\SRC - GDA AEP"
+          TopLeft="130.000000276736,155.99999986326" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT - GDA\Destination OLE DB"
+          TopLeft="153.571428898342,247.764705665177" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DFT - GDA\Nombre de lignes"
+          TopLeft="293.571429196365,201.011764618743" />
+        <EdgeLayout
+          Id="Package\DFT - GDA.Paths[Sortie de colonne dérivée]"
+          TopLeft="280.400000276736,176.79999986326">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93.5714289196292,24.2117647554834"
+              Start="0,0"
+              End="93.5714289196292,16.7117647554834">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="89.5714289196292,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="89.5714289196292,0"
+                    Point2="93.5714289196292,0"
+                    Point3="93.5714289196292,4" />
+                  <mssgle:LineSegment
+                    End="93.5714289196292,16.7117647554834" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - GDA.Paths[Nombre de lignes sortie 1]"
+          TopLeft="293.571429196365,221.811764618743">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-54.8000002980232,25.9529410464335"
+              Start="0,0"
+              End="-54.8000002980232,18.4529410464335">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-50.8000002980232,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-50.8000002980232,0"
+                    Point2="-54.8000002980232,0"
+                    Point3="-54.8000002980232,4" />
+                  <mssgle:LineSegment
+                    End="-54.8000002980232,18.4529410464335" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - GDA.Paths[Sortie de source Excel]"
+          TopLeft="202.200000276736,128.776470511822">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.2235293514381"
+              Start="0,0"
+              End="0,19.7235293514381">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.7235293514381" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - GDA\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - GDA\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
