@@ -421,6 +421,157 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Branchement",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Nb_Branch_Entrepreneur",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Entrepreneur"
+          },
+          {
+            "name": "Nb_Branch_Sonede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Sonede"
+          },
+          {
+            "name": "Nb_Branch_Total",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Total"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Branchement = Source{[Schema=\"dbo\",Item=\"Fact_Branchement\"]}[Data]",
+                "in",
+                "    dbo_Fact_Branchement"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Branchements",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Total])"
+          },
+          {
+            "name": "Branchements Sonede",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Sonede])"
+          },
+          {
+            "name": "Branchements Entrepreneur",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Entrepreneur])"
+          },
+          {
+            "name": "Part Branchements Sonede %",
+            "expression": " DIVIDE([Branchements Sonede], [Total Branchements], 0)"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Climat_Demo",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Pluviometrie_mm",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "Pluviometrie_mm"
+          },
+          {
+            "name": "Temp_Moy_C",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "Temp_Moy_C"
+          },
+          {
+            "name": "Population",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Population"
+          },
+          {
+            "name": "Nb_Menages",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Menages"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Climat_Demo = Source{[Schema=\"dbo\",Item=\"Fact_Climat_Demo\"]}[Data]",
+                "in",
+                "    dbo_Fact_Climat_Demo"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Population Totale",
+            "expression": " SUM(Fact_Climat_Demo[Population])"
+          },
+          {
+            "name": "Pluviometrie Cumulee (mm)",
+            "expression": " SUM(Fact_Climat_Demo[Pluviometrie_mm])"
+          },
+          {
+            "name": "Branchements par 1000 Hab",
+            "expression": " DIVIDE([Total Branchements] * 1000, [Population Totale], 0)"
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +581,164 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "d4333f22-413c-43d5-bc2d-e30dee68bac9",
+        "fromTable": "Fact_Branchement",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "d0697631-c31d-4d1d-a323-72428fc17808",
+        "fromCardinality": "one",
+        "fromTable": "Fact_Branchement",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "98ac1535-98c0-4682-b43d-ceb113c821b0",
+        "fromTable": "Fact_Climat_Demo",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "4f845df7-73b8-4c0d-b91f-0b12a79c226f",
+        "fromTable": "Fact_Climat_Demo",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK",
+        "isActive": false
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Melak_Climat_Branchement",
+        "tables": [
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Branchement",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Branch_Entrepreneur"
+              },
+              {
+                "name": "Nb_Branch_Sonede"
+              },
+              {
+                "name": "Nb_Branch_Total"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Climat_Demo",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Menages"
+              },
+              {
+                "name": "Pluviometrie_mm"
+              },
+              {
+                "name": "Population"
+              },
+              {
+                "name": "Temp_Moy_C"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
