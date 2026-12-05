@@ -1,0 +1,443 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1700,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost\\SQLEXPRESS;SONEDE_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost\\SQLEXPRESS",
+            "database": "SONEDE_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "localhost\\sqlexpress;SONEDE_DW",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Barrage",
+        "columns": [
+          {
+            "name": "Barrage_SK",
+            "dataType": "int64",
+            "sourceColumn": "Barrage_SK"
+          },
+          {
+            "name": "Nom_Barrage",
+            "dataType": "string",
+            "sourceColumn": "Nom_Barrage"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Capacite_Max_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Capacite_Max_Mm3"
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude"
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Barrage = Source{[Schema=\"dbo\",Item=\"Dim_Barrage\"]}[Data]",
+                "in",
+                "    dbo_Dim_Barrage"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Milieu",
+        "columns": [
+          {
+            "name": "Milieu_SK",
+            "dataType": "int64",
+            "sourceColumn": "Milieu_SK"
+          },
+          {
+            "name": "Milieu",
+            "dataType": "string",
+            "sourceColumn": "Milieu"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Milieu = Source{[Schema=\"dbo\",Item=\"Dim_Milieu\"]}[Data]",
+                "in",
+                "    dbo_Dim_Milieu"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Source_Eau",
+        "columns": [
+          {
+            "name": "Source_SK",
+            "dataType": "int64",
+            "sourceColumn": "Source_SK"
+          },
+          {
+            "name": "Source_Libelle",
+            "dataType": "string",
+            "sourceColumn": "Source_Libelle"
+          },
+          {
+            "name": "Type_Ressource",
+            "dataType": "string",
+            "sourceColumn": "Type_Ressource"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Source_Eau = Source{[Schema=\"dbo\",Item=\"Dim_Source_Eau\"]}[Data]",
+                "in",
+                "    dbo_Dim_Source_Eau"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Temps",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Date_Key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Date_Key"
+          },
+          {
+            "name": "Date_Complete",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "Date_Complete"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          },
+          {
+            "name": "Semestre",
+            "dataType": "int64",
+            "sourceColumn": "Semestre"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Mois",
+            "dataType": "int64",
+            "sourceColumn": "Mois"
+          },
+          {
+            "name": "Nom_Mois",
+            "dataType": "string",
+            "sourceColumn": "Nom_Mois"
+          },
+          {
+            "name": "Saison",
+            "dataType": "string",
+            "sourceColumn": "Saison"
+          },
+          {
+            "name": "Est_Ete",
+            "dataType": "boolean",
+            "sourceColumn": "Est_Ete"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Temps = Source{[Schema=\"dbo\",Item=\"Dim_Temps\"]}[Data]",
+                "in",
+                "    dbo_Dim_Temps"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendrier",
+            "levels": [
+              {
+                "name": "Annee",
+                "ordinal": 0,
+                "column": "Annee"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              },
+              {
+                "name": "Mois",
+                "ordinal": 2,
+                "column": "Mois"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Territoire",
+        "columns": [
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Code_Gouvernorat",
+            "dataType": "string",
+            "sourceColumn": "Code_Gouvernorat"
+          },
+          {
+            "name": "Gouvernorat",
+            "dataType": "string",
+            "sourceColumn": "Gouvernorat"
+          },
+          {
+            "name": "Zone",
+            "dataType": "string",
+            "sourceColumn": "Zone"
+          },
+          {
+            "name": "District",
+            "dataType": "string",
+            "sourceColumn": "District"
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude"
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Territoire = Source{[Schema=\"dbo\",Item=\"Dim_Territoire\"]}[Data]",
+                "in",
+                "    dbo_Dim_Territoire"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Géographie",
+            "levels": [
+              {
+                "name": "Zone",
+                "ordinal": 0,
+                "column": "Zone"
+              },
+              {
+                "name": "Gouvernorat",
+                "ordinal": 1,
+                "column": "Gouvernorat"
+              },
+              {
+                "name": "District",
+                "ordinal": 2,
+                "column": "District"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Type_Intervention",
+        "columns": [
+          {
+            "name": "Intervention_SK",
+            "dataType": "int64",
+            "sourceColumn": "Intervention_SK"
+          },
+          {
+            "name": "Nature",
+            "dataType": "string",
+            "sourceColumn": "Nature"
+          },
+          {
+            "name": "Origine",
+            "dataType": "string",
+            "sourceColumn": "Origine"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Type_Intervention = Source{[Schema=\"dbo\",Item=\"Dim_Type_Intervention\"]}[Data]",
+                "in",
+                "    dbo_Dim_Type_Intervention"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Type_Reseau",
+        "columns": [
+          {
+            "name": "Reseau_SK",
+            "dataType": "int64",
+            "sourceColumn": "Reseau_SK"
+          },
+          {
+            "name": "Type_Reseau",
+            "dataType": "string",
+            "sourceColumn": "Type_Reseau"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Type_Reseau = Source{[Schema=\"dbo\",Item=\"Dim_Type_Reseau\"]}[Data]",
+                "in",
+                "    dbo_Dim_Type_Reseau"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Usage",
+        "columns": [
+          {
+            "name": "Usage_SK",
+            "dataType": "int64",
+            "sourceColumn": "Usage_SK"
+          },
+          {
+            "name": "Usage_Libelle",
+            "dataType": "string",
+            "sourceColumn": "Usage_Libelle"
+          },
+          {
+            "name": "Secteur",
+            "dataType": "string",
+            "sourceColumn": "Secteur"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Dim_Usage = Source{[Schema=\"dbo\",Item=\"Dim_Usage\"]}[Data]",
+                "in",
+                "    dbo_Dim_Usage"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ad8b5833-6ed3-45bf-8fa9-1e7e2943dfbf",
+        "fromTable": "Dim_Barrage",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
