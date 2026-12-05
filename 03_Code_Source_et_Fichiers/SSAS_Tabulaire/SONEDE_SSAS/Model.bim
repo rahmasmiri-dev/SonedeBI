@@ -10,7 +10,7 @@
         "connectionDetails": {
           "protocol": "tds",
           "address": {
-            "server": "localhost\\SQLEXPRESS",
+            "server": "localhost",
             "database": "SONEDE_DW"
           },
           "authentication": null,
@@ -18,8 +18,6 @@
         },
         "credential": {
           "AuthenticationKind": "ServiceAccount",
-          "kind": "SQL",
-          "path": "localhost\\sqlexpress;SONEDE_DW",
           "EncryptConnection": false
         }
       }
@@ -421,6 +419,140 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Intervention_Reseau",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Reseau_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Reseau_SK"
+          },
+          {
+            "name": "Intervention_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Intervention_SK"
+          },
+          {
+            "name": "Nb_Interventions",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Interventions"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Intervention_Reseau = Source{[Schema=\"dbo\",Item=\"Fact_Intervention_Reseau\"]}[Data]",
+                "in",
+                "    dbo_Fact_Intervention_Reseau"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total_Interventions",
+            "expression": " SUM(Fact_Intervention_Reseau[Nb_Interventions])"
+          },
+          {
+            "name": "Part_Interventions",
+            "expression": " DIVIDE([Total_Interventions], CALCULATE([Total_Interventions], ALL(Dim_Type_Intervention)))"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Taux_Branchement",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Milieu_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Milieu_SK"
+          },
+          {
+            "name": "Effectif_Menages_1000",
+            "dataType": "double",
+            "sourceColumn": "Effectif_Menages_1000"
+          },
+          {
+            "name": "Menages_Branches_1000",
+            "dataType": "double",
+            "sourceColumn": "Menages_Branches_1000"
+          },
+          {
+            "name": "Taux_Branchement_Pct",
+            "dataType": "double",
+            "sourceColumn": "Taux_Branchement_Pct"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Taux_Branchement = Source{[Schema=\"dbo\",Item=\"Fact_Taux_Branchement\"]}[Data]",
+                "in",
+                "    dbo_Fact_Taux_Branchement"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total_Menages",
+            "expression": " SUM(Fact_Taux_Branchement[Effectif_Menages_1000])"
+          },
+          {
+            "name": "Total_Menages_Branches",
+            "expression": " SUM(Fact_Taux_Branchement[Menages_Branches_1000])"
+          },
+          {
+            "name": "Taux_Branchement",
+            "expression": " DIVIDE([Total_Menages_Branches], [Total_Menages], 0)"
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +562,227 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "8d257f6f-3e9f-45f6-bce1-f84df8675fad",
+        "fromTable": "Fact_Intervention_Reseau",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "51bb0572-1d97-427a-b914-8efdd26561e4",
+        "fromTable": "Fact_Intervention_Reseau",
+        "fromColumn": "Intervention_SK",
+        "toTable": "Dim_Type_Intervention",
+        "toColumn": "Intervention_SK"
+      },
+      {
+        "name": "bbfd06b7-bef6-4a40-ade8-249e8522bde6",
+        "fromTable": "Fact_Intervention_Reseau",
+        "fromColumn": "Reseau_SK",
+        "toTable": "Dim_Type_Reseau",
+        "toColumn": "Reseau_SK"
+      },
+      {
+        "name": "5bd507b2-83ec-4561-9d9b-6e3ddffd6546",
+        "fromTable": "Fact_Taux_Branchement",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "00503325-efd2-4d1c-9df7-35bc559296cf",
+        "fromTable": "Fact_Taux_Branchement",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "77e8f0ff-b749-496f-81c4-fefea8040394",
+        "fromTable": "Fact_Taux_Branchement",
+        "fromColumn": "Milieu_SK",
+        "toTable": "Dim_Milieu",
+        "toColumn": "Milieu_SK"
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Rihab_Reseau",
+        "tables": [
+          {
+            "name": "Dim_Milieu",
+            "columns": [
+              {
+                "name": "Milieu"
+              },
+              {
+                "name": "Milieu_SK"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Type_Intervention",
+            "columns": [
+              {
+                "name": "Intervention_SK"
+              },
+              {
+                "name": "Nature"
+              },
+              {
+                "name": "Origine"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Type_Reseau",
+            "columns": [
+              {
+                "name": "Reseau_SK"
+              },
+              {
+                "name": "Type_Reseau"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Intervention_Reseau",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Intervention_SK"
+              },
+              {
+                "name": "Nb_Interventions"
+              },
+              {
+                "name": "Reseau_SK"
+              },
+              {
+                "name": "Temps_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Part_Interventions"
+              },
+              {
+                "name": "Total_Interventions"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Taux_Branchement",
+            "columns": [
+              {
+                "name": "Effectif_Menages_1000"
+              },
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Menages_Branches_1000"
+              },
+              {
+                "name": "Milieu_SK"
+              },
+              {
+                "name": "Taux_Branchement_Pct"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Taux_Branchement"
+              },
+              {
+                "name": "Total_Menages"
+              },
+              {
+                "name": "Total_Menages_Branches"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
