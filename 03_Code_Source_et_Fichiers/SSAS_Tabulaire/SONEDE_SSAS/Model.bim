@@ -1,794 +1,1019 @@
-{
-  "name": "SemanticModel",
-  "compatibilityLevel": 1700,
-  "model": {
-    "culture": "en-US",
-    "dataSources": [
-      {
-        "type": "structured",
-        "name": "SQL/localhost\\SQLEXPRESS;SONEDE_DW",
-        "connectionDetails": {
-          "protocol": "tds",
-          "address": {
-            "server": "localhost\\SQLEXPRESS",
-            "database": "SONEDE_DW"
-          },
-          "authentication": null,
-          "query": null
-        },
-        "credential": {
-          "AuthenticationKind": "ServiceAccount",
-          "kind": "SQL",
-          "path": "localhost\\sqlexpress;SONEDE_DW",
-          "EncryptConnection": false
-        }
-      }
-    ],
-    "tables": [
-      {
-        "name": "Dim_Barrage",
-        "columns": [
-          {
-            "name": "Barrage_SK",
-            "dataType": "int64",
-            "sourceColumn": "Barrage_SK"
-          },
-          {
-            "name": "Nom_Barrage",
-            "dataType": "string",
-            "sourceColumn": "Nom_Barrage"
-          },
-          {
-            "name": "Territoire_SK",
-            "dataType": "int64",
-            "sourceColumn": "Territoire_SK"
-          },
-          {
-            "name": "Capacite_Max_Mm3",
-            "dataType": "double",
-            "sourceColumn": "Capacite_Max_Mm3"
-          },
-          {
-            "name": "Latitude",
-            "dataType": "double",
-            "sourceColumn": "Latitude"
-          },
-          {
-            "name": "Longitude",
-            "dataType": "double",
-            "sourceColumn": "Longitude"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Barrage = Source{[Schema=\"dbo\",Item=\"Dim_Barrage\"]}[Data]",
-                "in",
-                "    dbo_Dim_Barrage"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Dim_Milieu",
-        "columns": [
-          {
-            "name": "Milieu_SK",
-            "dataType": "int64",
-            "sourceColumn": "Milieu_SK"
-          },
-          {
-            "name": "Milieu",
-            "dataType": "string",
-            "sourceColumn": "Milieu"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Milieu = Source{[Schema=\"dbo\",Item=\"Dim_Milieu\"]}[Data]",
-                "in",
-                "    dbo_Dim_Milieu"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Dim_Source_Eau",
-        "columns": [
-          {
-            "name": "Source_SK",
-            "dataType": "int64",
-            "sourceColumn": "Source_SK"
-          },
-          {
-            "name": "Source_Libelle",
-            "dataType": "string",
-            "sourceColumn": "Source_Libelle"
-          },
-          {
-            "name": "Type_Ressource",
-            "dataType": "string",
-            "sourceColumn": "Type_Ressource"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Source_Eau = Source{[Schema=\"dbo\",Item=\"Dim_Source_Eau\"]}[Data]",
-                "in",
-                "    dbo_Dim_Source_Eau"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Dim_Temps",
-        "dataCategory": "Time",
-        "columns": [
-          {
-            "name": "Temps_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Temps_SK"
-          },
-          {
-            "name": "Date_Key",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Date_Key"
-          },
-          {
-            "name": "Date_Complete",
-            "dataType": "dateTime",
-            "isKey": true,
-            "sourceColumn": "Date_Complete"
-          },
-          {
-            "name": "Annee",
-            "dataType": "int64",
-            "sourceColumn": "Annee"
-          },
-          {
-            "name": "Semestre",
-            "dataType": "int64",
-            "sourceColumn": "Semestre"
-          },
-          {
-            "name": "Trimestre",
-            "dataType": "int64",
-            "sourceColumn": "Trimestre"
-          },
-          {
-            "name": "Mois",
-            "dataType": "int64",
-            "sourceColumn": "Mois"
-          },
-          {
-            "name": "Nom_Mois",
-            "dataType": "string",
-            "sourceColumn": "Nom_Mois"
-          },
-          {
-            "name": "Saison",
-            "dataType": "string",
-            "sourceColumn": "Saison"
-          },
-          {
-            "name": "Est_Ete",
-            "dataType": "boolean",
-            "sourceColumn": "Est_Ete"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Temps = Source{[Schema=\"dbo\",Item=\"Dim_Temps\"]}[Data]",
-                "in",
-                "    dbo_Dim_Temps"
-              ]
-            }
-          }
-        ],
-        "hierarchies": [
-          {
-            "name": "Calendrier",
-            "levels": [
-              {
-                "name": "Annee",
-                "ordinal": 0,
-                "column": "Annee"
+﻿{
+    "name":  "SemanticModel",
+    "compatibilityLevel":  1700,
+    "model":  {
+                  "culture":  "en-US",
+                  "dataSources":  [
+                                      {
+                                          "type":  "structured",
+                                          "name":  "SQL/localhost\\SQLEXPRESS;SONEDE_DW",
+                                          "connectionDetails":  {
+                                                                    "protocol":  "tds",
+                                                                    "address":  {
+                                                                                    "server":  "localhost\\SQLEXPRESS",
+                                                                                    "database":  "SONEDE_DW"
+                                                                                },
+                                                                    "authentication":  null,
+                                                                    "query":  null
+                                                                },
+                                          "credential":  {
+                                                             "AuthenticationKind":  "ServiceAccount",
+                                                             "kind":  "SQL",
+                                                             "path":  "localhost\\sqlexpress;SONEDE_DW",
+                                                             "EncryptConnection":  false
+                                                         }
+                                      }
+                                  ],
+                  "tables":  [
+                                 {
+                                     "name":  "Dim_Barrage",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Barrage_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Barrage_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Nom_Barrage",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Nom_Barrage"
+                                                     },
+                                                     {
+                                                         "name":  "Territoire_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Territoire_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Capacite_Max_Mm3",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Capacite_Max_Mm3"
+                                                     },
+                                                     {
+                                                         "name":  "Latitude",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Latitude"
+                                                     },
+                                                     {
+                                                         "name":  "Longitude",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Longitude"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Barrage = Source{[Schema=\"dbo\",Item=\"Dim_Barrage\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Barrage"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Dim_Milieu",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Milieu_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Milieu_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Milieu",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Milieu"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Milieu = Source{[Schema=\"dbo\",Item=\"Dim_Milieu\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Milieu"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Dim_Source_Eau",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Source_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Source_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Source_Libelle",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Source_Libelle"
+                                                     },
+                                                     {
+                                                         "name":  "Type_Ressource",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Type_Ressource"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Source_Eau = Source{[Schema=\"dbo\",Item=\"Dim_Source_Eau\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Source_Eau"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Dim_Temps",
+                                     "dataCategory":  "Time",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Temps_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Temps_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Date_Key",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Date_Key"
+                                                     },
+                                                     {
+                                                         "name":  "Date_Complete",
+                                                         "dataType":  "dateTime",
+                                                         "isKey":  true,
+                                                         "sourceColumn":  "Date_Complete"
+                                                     },
+                                                     {
+                                                         "name":  "Annee",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Annee"
+                                                     },
+                                                     {
+                                                         "name":  "Semestre",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Semestre"
+                                                     },
+                                                     {
+                                                         "name":  "Trimestre",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Trimestre"
+                                                     },
+                                                     {
+                                                         "name":  "Mois",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Mois"
+                                                     },
+                                                     {
+                                                         "name":  "Nom_Mois",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Nom_Mois"
+                                                     },
+                                                     {
+                                                         "name":  "Saison",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Saison"
+                                                     },
+                                                     {
+                                                         "name":  "Est_Ete",
+                                                         "dataType":  "boolean",
+                                                         "sourceColumn":  "Est_Ete"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Temps = Source{[Schema=\"dbo\",Item=\"Dim_Temps\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Temps"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "hierarchies":  [
+                                                         {
+                                                             "name":  "Calendrier",
+                                                             "levels":  [
+                                                                            {
+                                                                                "name":  "Annee",
+                                                                                "ordinal":  0,
+                                                                                "column":  "Annee"
+                                                                            },
+                                                                            {
+                                                                                "name":  "Trimestre",
+                                                                                "ordinal":  1,
+                                                                                "column":  "Trimestre"
+                                                                            },
+                                                                            {
+                                                                                "name":  "Mois",
+                                                                                "ordinal":  2,
+                                                                                "column":  "Mois"
+                                                                            }
+                                                                        ]
+                                                         }
+                                                     ]
+                                 },
+                                 {
+                                     "name":  "Dim_Territoire",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Territoire_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Territoire_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Code_Gouvernorat",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Code_Gouvernorat"
+                                                     },
+                                                     {
+                                                         "name":  "Gouvernorat",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Gouvernorat"
+                                                     },
+                                                     {
+                                                         "name":  "Zone",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Zone"
+                                                     },
+                                                     {
+                                                         "name":  "District",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "District"
+                                                     },
+                                                     {
+                                                         "name":  "Latitude",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Latitude"
+                                                     },
+                                                     {
+                                                         "name":  "Longitude",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Longitude"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Territoire = Source{[Schema=\"dbo\",Item=\"Dim_Territoire\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Territoire"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "hierarchies":  [
+                                                         {
+                                                             "name":  "Géographie",
+                                                             "levels":  [
+                                                                            {
+                                                                                "name":  "Zone",
+                                                                                "ordinal":  0,
+                                                                                "column":  "Zone"
+                                                                            },
+                                                                            {
+                                                                                "name":  "Gouvernorat",
+                                                                                "ordinal":  1,
+                                                                                "column":  "Gouvernorat"
+                                                                            },
+                                                                            {
+                                                                                "name":  "District",
+                                                                                "ordinal":  2,
+                                                                                "column":  "District"
+                                                                            }
+                                                                        ]
+                                                         }
+                                                     ]
+                                 },
+                                 {
+                                     "name":  "Dim_Type_Intervention",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Intervention_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Intervention_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Nature",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Nature"
+                                                     },
+                                                     {
+                                                         "name":  "Origine",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Origine"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Type_Intervention = Source{[Schema=\"dbo\",Item=\"Dim_Type_Intervention\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Type_Intervention"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Dim_Type_Reseau",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Reseau_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Reseau_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Type_Reseau",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Type_Reseau"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Type_Reseau = Source{[Schema=\"dbo\",Item=\"Dim_Type_Reseau\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Type_Reseau"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Dim_Usage",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Usage_SK",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Usage_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Usage_Libelle",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Usage_Libelle"
+                                                     },
+                                                     {
+                                                         "name":  "Secteur",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "Secteur"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Dim_Usage = Source{[Schema=\"dbo\",Item=\"Dim_Usage\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Dim_Usage"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 },
+                                 {
+                                     "name":  "Fact_Barrage",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Fact_ID",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Fact_ID"
+                                                     },
+                                                     {
+                                                         "name":  "Temps_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Temps_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Barrage_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Barrage_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Reserve_Mm3",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Reserve_Mm3"
+                                                     },
+                                                     {
+                                                         "name":  "Capacite_Mm3",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Capacite_Mm3"
+                                                     },
+                                                     {
+                                                         "name":  "Taux_Remplissage_Pct",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Taux_Remplissage_Pct"
+                                                     },
+                                                     {
+                                                         "name":  "Apports_Mm3",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Apports_Mm3"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Fact_Barrage = Source{[Schema=\"dbo\",Item=\"Fact_Barrage\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Fact_Barrage"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Reserve Totale Barrages (Mm3)",
+                                                          "expression":  " SUM(Fact_Barrage[Reserve_Mm3])"
+                                                      },
+                                                      {
+                                                          "name":  "Apports Cumules Barrages (Mm3)",
+                                                          "expression":  " SUM(Fact_Barrage[Apports_Mm3])"
+                                                      },
+                                                      {
+                                                          "name":  "Taux Remplissage Moyen (%)",
+                                                          "expression":  " AVERAGE(Fact_Barrage[Taux_Remplissage_Pct])"
+                                                      },
+                                                      {
+                                                          "name":  "Taux Remplissage Pondere (%)",
+                                                          "expression":  [
+                                                                             "",
+                                                                             "100 * DIVIDE(",
+                                                                             "    SUM(Fact_Barrage[Reserve_Mm3]),",
+                                                                             "    SUM(Fact_Barrage[Capacite_Mm3])",
+                                                                             ")"
+                                                                         ]
+                                                      }
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "Fact_Desserte",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Fact_ID",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Fact_ID"
+                                                     },
+                                                     {
+                                                         "name":  "Temps_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Temps_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Territoire_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Territoire_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Milieu_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Milieu_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Population_Desservie_1000",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "Population_Desservie_1000"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Fact_Desserte = Source{[Schema=\"dbo\",Item=\"Fact_Desserte\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Fact_Desserte"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Population Desservie (1000 hab)",
+                                                          "expression":  " SUM(Fact_Desserte[Population_Desservie_1000])"
+                                                      }
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "Fact_Abonnes",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "Abonne_Fact_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Abonne_Fact_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Temps_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Temps_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Territoire_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Territoire_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Usage_SK",
+                                                         "dataType":  "int64",
+                                                         "isHidden":  true,
+                                                         "sourceColumn":  "Usage_SK"
+                                                     },
+                                                     {
+                                                         "name":  "Nb_Abonnes",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "Nb_Abonnes"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "Partition",
+                                                            "dataView":  "full",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                                                                                              "    dbo_Fact_Abonnes = Source{[Schema=\"dbo\",Item=\"Fact_Abonnes\"]}[Data]",
+                                                                                              "in",
+                                                                                              "    dbo_Fact_Abonnes"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Total Abonnes",
+                                                          "expression":  " SUM(Fact_Abonnes[Nb_Abonnes])",
+                                                          "formatString":  "0"
+                                                      },
+                                                      {
+                                                          "name":  "Abonnes Domestiques",
+                                                          "expression":  " CALCULATE([Total Abonnes], Dim_Usage[Secteur] = \"Domestique\")",
+                                                          "formatString":  "0"
+                                                      },
+                                                      {
+                                                          "name":  "Abonnes Domestiques Branches",
+                                                          "expression":  " CALCULATE([Total Abonnes], Dim_Usage[Usage_Libelle] = \"Domestique branché\")",
+                                                          "formatString":  "0"
+                                                      },
+                                                      {
+                                                          "name":  "Part Abonnes Domestiques (%)",
+                                                          "expression":  " DIVIDE([Abonnes Domestiques], [Total Abonnes], 0)",
+                                                          "formatString":  "0.00 %;-0.00 %;0.00 %"
+                                                      },
+                                                      {
+                                                          "name":  "Croissance Abonnes YoY (%)",
+                                                          "expression":  " VAR AbPrev = CALCULATE([Total Abonnes], SAMEPERIODLASTYEAR(Dim_Temps[Date_Complete])) RETURN DIVIDE([Total Abonnes] - AbPrev, AbPrev, 0)",
+                                                          "formatString":  "0.00 %;-0.00 %;0.00 %"
+                                                      }
+                                                  ]
+                                 }
+                             ],
+                  "relationships":  [
+                                        {
+                                            "name":  "ad8b5833-6ed3-45bf-8fa9-1e7e2943dfbf",
+                                            "fromTable":  "Dim_Barrage",
+                                            "fromColumn":  "Territoire_SK",
+                                            "toTable":  "Dim_Territoire",
+                                            "toColumn":  "Territoire_SK"
+                                        },
+                                        {
+                                            "name":  "d60f1218-311e-4fe8-a409-47b22164c7eb",
+                                            "fromTable":  "Fact_Barrage",
+                                            "fromColumn":  "Barrage_SK",
+                                            "toTable":  "Dim_Barrage",
+                                            "toColumn":  "Barrage_SK"
+                                        },
+                                        {
+                                            "name":  "6a1f3a40-213d-4afd-aaf3-6fa9e89a1dbd",
+                                            "fromTable":  "Fact_Barrage",
+                                            "fromColumn":  "Temps_SK",
+                                            "toTable":  "Dim_Temps",
+                                            "toColumn":  "Temps_SK"
+                                        },
+                                        {
+                                            "name":  "186689f9-ba0e-4be2-902e-a7b3d6e4eebd",
+                                            "fromTable":  "Fact_Desserte",
+                                            "fromColumn":  "Temps_SK",
+                                            "toTable":  "Dim_Temps",
+                                            "toColumn":  "Temps_SK"
+                                        },
+                                        {
+                                            "name":  "73d43472-ac87-49a1-b3bf-449250687caf",
+                                            "fromTable":  "Fact_Desserte",
+                                            "fromColumn":  "Territoire_SK",
+                                            "toTable":  "Dim_Territoire",
+                                            "toColumn":  "Territoire_SK"
+                                        },
+                                        {
+                                            "name":  "5b0dcd93-edcb-4dbe-9b8b-445cec04c105",
+                                            "fromTable":  "Fact_Desserte",
+                                            "fromColumn":  "Milieu_SK",
+                                            "toTable":  "Dim_Milieu",
+                                            "toColumn":  "Milieu_SK"
+                                        },
+                                        {
+                                            "name":  "79ee9a0d-ada8-4175-857d-40e12f5c4de1",
+                                            "fromTable":  "Fact_Abonnes",
+                                            "fromColumn":  "Temps_SK",
+                                            "toTable":  "Dim_Temps",
+                                            "toColumn":  "Temps_SK"
+                                        },
+                                        {
+                                            "name":  "ab511ddb-7579-43e1-9ec1-b39924265f8c",
+                                            "fromTable":  "Fact_Abonnes",
+                                            "fromColumn":  "Territoire_SK",
+                                            "toTable":  "Dim_Territoire",
+                                            "toColumn":  "Territoire_SK"
+                                        },
+                                        {
+                                            "name":  "4858e39a-cc28-4d82-9ea5-d7b5962b3a34",
+                                            "fromTable":  "Fact_Abonnes",
+                                            "fromColumn":  "Usage_SK",
+                                            "toTable":  "Dim_Usage",
+                                            "toColumn":  "Usage_SK"
+                                        }
+                                    ],
+                  "perspectives":  [
+                                       {
+                                           "name":  "Persp_Nour_Barrages_Desserte",
+                                           "tables":  [
+                                                          {
+                                                              "name":  "Dim_Barrage",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Barrage_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Capacite_Max_Mm3"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Latitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Longitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Nom_Barrage"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Territoire_SK"
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "name":  "Dim_Milieu",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Milieu"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Milieu_SK"
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "name":  "Dim_Temps",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Annee"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Date_Complete"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Date_Key"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Est_Ete"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Mois"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Nom_Mois"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Saison"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Semestre"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Temps_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Trimestre"
+                                                                              }
+                                                                          ],
+                                                              "hierarchies":  [
+                                                                                  {
+                                                                                      "name":  "Calendrier"
+                                                                                  }
+                                                                              ]
+                                                          },
+                                                          {
+                                                              "name":  "Dim_Territoire",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Code_Gouvernorat"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "District"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Gouvernorat"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Latitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Longitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Territoire_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Zone"
+                                                                              }
+                                                                          ],
+                                                              "hierarchies":  [
+                                                                                  {
+                                                                                      "name":  "Géographie"
+                                                                                  }
+                                                                              ]
+                                                          },
+                                                          {
+                                                              "name":  "Fact_Barrage",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Apports_Mm3"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Barrage_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Capacite_Mm3"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Fact_ID"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Reserve_Mm3"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Taux_Remplissage_Pct"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Temps_SK"
+                                                                              }
+                                                                          ],
+                                                              "measures":  [
+                                                                               {
+                                                                                   "name":  "Apports Cumules Barrages (Mm3)"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Reserve Totale Barrages (Mm3)"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Taux Remplissage Moyen (%)"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Taux Remplissage Pondere (%)"
+                                                                               }
+                                                                           ]
+                                                          },
+                                                          {
+                                                              "name":  "Fact_Desserte",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Fact_ID"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Milieu_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Population_Desservie_1000"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Temps_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Territoire_SK"
+                                                                              }
+                                                                          ],
+                                                              "measures":  [
+                                                                               {
+                                                                                   "name":  "Population Desservie (1000 hab)"
+                                                                               }
+                                                                           ]
+                                                          }
+                                                      ]
+                                       },
+                                       {
+                                           "name":  "Persp_Ahlem_Abonnes",
+                                           "tables":  [
+                                                          {
+                                                              "name":  "Dim_Temps",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Annee"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Date_Complete"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Date_Key"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Est_Ete"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Mois"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Nom_Mois"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Saison"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Semestre"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Temps_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Trimestre"
+                                                                              }
+                                                                          ],
+                                                              "hierarchies":  [
+                                                                                  {
+                                                                                      "name":  "Calendrier"
+                                                                                  }
+                                                                              ]
+                                                          },
+                                                          {
+                                                              "name":  "Dim_Territoire",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Code_Gouvernorat"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "District"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Gouvernorat"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Latitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Longitude"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Territoire_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Zone"
+                                                                              }
+                                                                          ],
+                                                              "hierarchies":  [
+                                                                                  {
+                                                                                      "name":  "Géographie"
+                                                                                  }
+                                                                              ]
+                                                          },
+                                                          {
+                                                              "name":  "Dim_Usage",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Secteur"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Usage_Libelle"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Usage_SK"
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "name":  "Fact_Abonnes",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "name":  "Abonne_Fact_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Nb_Abonnes"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Temps_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Territoire_SK"
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Usage_SK"
+                                                                              }
+                                                                          ],
+                                                              "measures":  [
+                                                                               {
+                                                                                   "name":  "Abonnes Domestiques"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Abonnes Domestiques Branches"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Croissance Abonnes YoY (%)"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Part Abonnes Domestiques (%)"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Total Abonnes"
+                                                                               }
+                                                                           ]
+                                                          }
+                                                      ]
+                                       }
+                                   ],
+                  "annotations":  [
+                                      {
+                                          "name":  "ClientCompatibilityLevel",
+                                          "value":  "800"
+                                      }
+                                  ]
               },
-              {
-                "name": "Trimestre",
-                "ordinal": 1,
-                "column": "Trimestre"
-              },
-              {
-                "name": "Mois",
-                "ordinal": 2,
-                "column": "Mois"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Dim_Territoire",
-        "columns": [
-          {
-            "name": "Territoire_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Territoire_SK"
-          },
-          {
-            "name": "Code_Gouvernorat",
-            "dataType": "string",
-            "sourceColumn": "Code_Gouvernorat"
-          },
-          {
-            "name": "Gouvernorat",
-            "dataType": "string",
-            "sourceColumn": "Gouvernorat"
-          },
-          {
-            "name": "Zone",
-            "dataType": "string",
-            "sourceColumn": "Zone"
-          },
-          {
-            "name": "District",
-            "dataType": "string",
-            "sourceColumn": "District"
-          },
-          {
-            "name": "Latitude",
-            "dataType": "double",
-            "sourceColumn": "Latitude"
-          },
-          {
-            "name": "Longitude",
-            "dataType": "double",
-            "sourceColumn": "Longitude"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Territoire = Source{[Schema=\"dbo\",Item=\"Dim_Territoire\"]}[Data]",
-                "in",
-                "    dbo_Dim_Territoire"
-              ]
-            }
-          }
-        ],
-        "hierarchies": [
-          {
-            "name": "Géographie",
-            "levels": [
-              {
-                "name": "Zone",
-                "ordinal": 0,
-                "column": "Zone"
-              },
-              {
-                "name": "Gouvernorat",
-                "ordinal": 1,
-                "column": "Gouvernorat"
-              },
-              {
-                "name": "District",
-                "ordinal": 2,
-                "column": "District"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Dim_Type_Intervention",
-        "columns": [
-          {
-            "name": "Intervention_SK",
-            "dataType": "int64",
-            "sourceColumn": "Intervention_SK"
-          },
-          {
-            "name": "Nature",
-            "dataType": "string",
-            "sourceColumn": "Nature"
-          },
-          {
-            "name": "Origine",
-            "dataType": "string",
-            "sourceColumn": "Origine"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Type_Intervention = Source{[Schema=\"dbo\",Item=\"Dim_Type_Intervention\"]}[Data]",
-                "in",
-                "    dbo_Dim_Type_Intervention"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Dim_Type_Reseau",
-        "columns": [
-          {
-            "name": "Reseau_SK",
-            "dataType": "int64",
-            "sourceColumn": "Reseau_SK"
-          },
-          {
-            "name": "Type_Reseau",
-            "dataType": "string",
-            "sourceColumn": "Type_Reseau"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Type_Reseau = Source{[Schema=\"dbo\",Item=\"Dim_Type_Reseau\"]}[Data]",
-                "in",
-                "    dbo_Dim_Type_Reseau"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Dim_Usage",
-        "columns": [
-          {
-            "name": "Usage_SK",
-            "dataType": "int64",
-            "sourceColumn": "Usage_SK"
-          },
-          {
-            "name": "Usage_Libelle",
-            "dataType": "string",
-            "sourceColumn": "Usage_Libelle"
-          },
-          {
-            "name": "Secteur",
-            "dataType": "string",
-            "sourceColumn": "Secteur"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Dim_Usage = Source{[Schema=\"dbo\",Item=\"Dim_Usage\"]}[Data]",
-                "in",
-                "    dbo_Dim_Usage"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "Fact_Barrage",
-        "columns": [
-          {
-            "name": "Fact_ID",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Fact_ID"
-          },
-          {
-            "name": "Temps_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Temps_SK"
-          },
-          {
-            "name": "Barrage_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Barrage_SK"
-          },
-          {
-            "name": "Reserve_Mm3",
-            "dataType": "double",
-            "sourceColumn": "Reserve_Mm3"
-          },
-          {
-            "name": "Capacite_Mm3",
-            "dataType": "double",
-            "sourceColumn": "Capacite_Mm3"
-          },
-          {
-            "name": "Taux_Remplissage_Pct",
-            "dataType": "double",
-            "sourceColumn": "Taux_Remplissage_Pct"
-          },
-          {
-            "name": "Apports_Mm3",
-            "dataType": "double",
-            "sourceColumn": "Apports_Mm3"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Fact_Barrage = Source{[Schema=\"dbo\",Item=\"Fact_Barrage\"]}[Data]",
-                "in",
-                "    dbo_Fact_Barrage"
-              ]
-            }
-          }
-        ],
-        "measures": [
-          {
-            "name": "Reserve Totale Barrages (Mm3)",
-            "expression": " SUM(Fact_Barrage[Reserve_Mm3])"
-          },
-          {
-            "name": "Apports Cumules Barrages (Mm3)",
-            "expression": " SUM(Fact_Barrage[Apports_Mm3])"
-          },
-          {
-            "name": "Taux Remplissage Moyen (%)",
-            "expression": " AVERAGE(Fact_Barrage[Taux_Remplissage_Pct])"
-          },
-          {
-            "name": "Taux Remplissage Pondere (%)",
-            "expression": [
-              "",
-              "100 * DIVIDE(",
-              "    SUM(Fact_Barrage[Reserve_Mm3]),",
-              "    SUM(Fact_Barrage[Capacite_Mm3])",
-              ")"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Fact_Desserte",
-        "columns": [
-          {
-            "name": "Fact_ID",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Fact_ID"
-          },
-          {
-            "name": "Temps_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Temps_SK"
-          },
-          {
-            "name": "Territoire_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Territoire_SK"
-          },
-          {
-            "name": "Milieu_SK",
-            "dataType": "int64",
-            "isHidden": true,
-            "sourceColumn": "Milieu_SK"
-          },
-          {
-            "name": "Population_Desservie_1000",
-            "dataType": "double",
-            "sourceColumn": "Population_Desservie_1000"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Partition",
-            "dataView": "full",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
-                "    dbo_Fact_Desserte = Source{[Schema=\"dbo\",Item=\"Fact_Desserte\"]}[Data]",
-                "in",
-                "    dbo_Fact_Desserte"
-              ]
-            }
-          }
-        ],
-        "measures": [
-          {
-            "name": "Population Desservie (1000 hab)",
-            "expression": " SUM(Fact_Desserte[Population_Desservie_1000])"
-          }
-        ]
-      }
-    ],
-    "relationships": [
-      {
-        "name": "ad8b5833-6ed3-45bf-8fa9-1e7e2943dfbf",
-        "fromTable": "Dim_Barrage",
-        "fromColumn": "Territoire_SK",
-        "toTable": "Dim_Territoire",
-        "toColumn": "Territoire_SK"
-      },
-      {
-        "name": "d60f1218-311e-4fe8-a409-47b22164c7eb",
-        "fromTable": "Fact_Barrage",
-        "fromColumn": "Barrage_SK",
-        "toTable": "Dim_Barrage",
-        "toColumn": "Barrage_SK"
-      },
-      {
-        "name": "6a1f3a40-213d-4afd-aaf3-6fa9e89a1dbd",
-        "fromTable": "Fact_Barrage",
-        "fromColumn": "Temps_SK",
-        "toTable": "Dim_Temps",
-        "toColumn": "Temps_SK"
-      },
-      {
-        "name": "186689f9-ba0e-4be2-902e-a7b3d6e4eebd",
-        "fromTable": "Fact_Desserte",
-        "fromColumn": "Temps_SK",
-        "toTable": "Dim_Temps",
-        "toColumn": "Temps_SK"
-      },
-      {
-        "name": "73d43472-ac87-49a1-b3bf-449250687caf",
-        "fromTable": "Fact_Desserte",
-        "fromColumn": "Territoire_SK",
-        "toTable": "Dim_Territoire",
-        "toColumn": "Territoire_SK"
-      },
-      {
-        "name": "5b0dcd93-edcb-4dbe-9b8b-445cec04c105",
-        "fromTable": "Fact_Desserte",
-        "fromColumn": "Milieu_SK",
-        "toTable": "Dim_Milieu",
-        "toColumn": "Milieu_SK"
-      }
-    ],
-    "perspectives": [
-      {
-        "name": "Persp_Nour_Barrages_Desserte",
-        "tables": [
-          {
-            "name": "Dim_Barrage",
-            "columns": [
-              {
-                "name": "Barrage_SK"
-              },
-              {
-                "name": "Capacite_Max_Mm3"
-              },
-              {
-                "name": "Latitude"
-              },
-              {
-                "name": "Longitude"
-              },
-              {
-                "name": "Nom_Barrage"
-              },
-              {
-                "name": "Territoire_SK"
-              }
-            ]
-          },
-          {
-            "name": "Dim_Milieu",
-            "columns": [
-              {
-                "name": "Milieu"
-              },
-              {
-                "name": "Milieu_SK"
-              }
-            ]
-          },
-          {
-            "name": "Dim_Temps",
-            "columns": [
-              {
-                "name": "Annee"
-              },
-              {
-                "name": "Date_Complete"
-              },
-              {
-                "name": "Date_Key"
-              },
-              {
-                "name": "Est_Ete"
-              },
-              {
-                "name": "Mois"
-              },
-              {
-                "name": "Nom_Mois"
-              },
-              {
-                "name": "Saison"
-              },
-              {
-                "name": "Semestre"
-              },
-              {
-                "name": "Temps_SK"
-              },
-              {
-                "name": "Trimestre"
-              }
-            ],
-            "hierarchies": [
-              {
-                "name": "Calendrier"
-              }
-            ]
-          },
-          {
-            "name": "Dim_Territoire",
-            "columns": [
-              {
-                "name": "Code_Gouvernorat"
-              },
-              {
-                "name": "District"
-              },
-              {
-                "name": "Gouvernorat"
-              },
-              {
-                "name": "Latitude"
-              },
-              {
-                "name": "Longitude"
-              },
-              {
-                "name": "Territoire_SK"
-              },
-              {
-                "name": "Zone"
-              }
-            ],
-            "hierarchies": [
-              {
-                "name": "Géographie"
-              }
-            ]
-          },
-          {
-            "name": "Fact_Barrage",
-            "columns": [
-              {
-                "name": "Apports_Mm3"
-              },
-              {
-                "name": "Barrage_SK"
-              },
-              {
-                "name": "Capacite_Mm3"
-              },
-              {
-                "name": "Fact_ID"
-              },
-              {
-                "name": "Reserve_Mm3"
-              },
-              {
-                "name": "Taux_Remplissage_Pct"
-              },
-              {
-                "name": "Temps_SK"
-              }
-            ],
-            "measures": [
-              {
-                "name": "Apports Cumules Barrages (Mm3)"
-              },
-              {
-                "name": "Reserve Totale Barrages (Mm3)"
-              },
-              {
-                "name": "Taux Remplissage Moyen (%)"
-              },
-              {
-                "name": "Taux Remplissage Pondere (%)"
-              }
-            ]
-          },
-          {
-            "name": "Fact_Desserte",
-            "columns": [
-              {
-                "name": "Fact_ID"
-              },
-              {
-                "name": "Milieu_SK"
-              },
-              {
-                "name": "Population_Desservie_1000"
-              },
-              {
-                "name": "Temps_SK"
-              },
-              {
-                "name": "Territoire_SK"
-              }
-            ],
-            "measures": [
-              {
-                "name": "Population Desservie (1000 hab)"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "annotations": [
-      {
-        "name": "ClientCompatibilityLevel",
-        "value": "800"
-      }
-    ]
-  },
-  "id": "SemanticModel"
+    "id":  "SemanticModel"
 }
