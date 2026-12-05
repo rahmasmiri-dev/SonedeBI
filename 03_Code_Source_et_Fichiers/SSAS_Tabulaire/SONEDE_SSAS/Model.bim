@@ -10,7 +10,7 @@
         "connectionDetails": {
           "protocol": "tds",
           "address": {
-            "server": "localhost\\SQLEXPRESS",
+            "server": "localhost",
             "database": "SONEDE_DW"
           },
           "authentication": null,
@@ -18,8 +18,6 @@
         },
         "credential": {
           "AuthenticationKind": "ServiceAccount",
-          "kind": "SQL",
-          "path": "localhost\\sqlexpress;SONEDE_DW",
           "EncryptConnection": false
         }
       }
@@ -421,6 +419,165 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Distribution",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Volume_Distribue_1000m3",
+            "dataType": "double",
+            "sourceColumn": "Volume_Distribue_1000m3"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Distribution = Source{[Schema=\"dbo\",Item=\"Fact_Distribution\"]}[Data]",
+                "in",
+                "    dbo_Fact_Distribution"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Volume Distribue (1000m3)",
+            "expression": " SUM(Fact_Distribution[Volume_Distribue_1000m3])"
+          },
+          {
+            "name": "Volume Distribue (Mm3)",
+            "expression": " DIVIDE([Volume Distribue (1000m3)], 1000, 0)"
+          },
+          {
+            "name": "Rendement Reseau (%)",
+            "expression": " DIVIDE([Volume Distribue (1000m3)], SUM(Fact_Production[Volume_Produit_1000m3]), 0)"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Qualite",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Nb_Analyses",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Analyses"
+          },
+          {
+            "name": "Nb_Non_Conformes",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Non_Conformes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Qualite = Source{[Schema=\"dbo\",Item=\"Fact_Qualite\"]}[Data]",
+                "in",
+                "    dbo_Fact_Qualite"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Analyses",
+            "expression": " SUM(Fact_Qualite[Nb_Analyses])"
+          },
+          {
+            "name": "Total Non Conformes",
+            "expression": " SUM(Fact_Qualite[Nb_Non_Conformes])"
+          },
+          {
+            "name": "Taux Conformite Bacterio (%)",
+            "expression": " DIVIDE([Total Analyses] - [Total Non Conformes], [Total Analyses], 0)"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Production",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Source_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Source_SK"
+          },
+          {
+            "name": "Volume_Produit_1000m3",
+            "dataType": "double",
+            "sourceColumn": "Volume_Produit_1000m3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Production = Source{[Schema=\"dbo\",Item=\"Fact_Production\"]}[Data]",
+                "in",
+                "    dbo_Fact_Production"
+              ]
+            }
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +587,165 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "d37e7e92-c59e-4001-a832-9e162fb3d74d",
+        "fromTable": "Fact_Distribution",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "be4b3209-ba21-4049-a7dc-ea083c1cbb8e",
+        "fromTable": "Fact_Production",
+        "fromColumn": "Source_SK",
+        "toTable": "Dim_Source_Eau",
+        "toColumn": "Source_SK"
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Fadi_Distribution_Qualite",
+        "tables": [
+          {
+            "name": "Dim_Milieu",
+            "columns": [
+              {
+                "name": "Milieu"
+              },
+              {
+                "name": "Milieu_SK"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Distribution",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Volume_Distribue_1000m3"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Rendement Reseau (%)"
+              },
+              {
+                "name": "Volume Distribue (1000m3)"
+              },
+              {
+                "name": "Volume Distribue (Mm3)"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Qualite",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Analyses"
+              },
+              {
+                "name": "Nb_Non_Conformes"
+              },
+              {
+                "name": "Temps_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Taux Conformite Bacterio (%)"
+              },
+              {
+                "name": "Total Analyses"
+              },
+              {
+                "name": "Total Non Conformes"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
