@@ -698,13 +698,11 @@
         "toColumn": "Temps_SK"
       },
       {
-        "name": "d0697631-c31d-4d1d-a323-72428fc17808",
-        "fromCardinality": "one",
-        "fromTable": "Fact_Branchement",
-        "fromColumn": "Territoire_SK",
-        "toTable": "Dim_Territoire",
-        "toColumn": "Territoire_SK",
-        "crossFilteringBehavior": "bothDirections"
+    	"name": "d0697631-c31d-4d1d-a323-72428fc17808",
+    	"fromTable": "Fact_Branchement",
+    	"fromColumn": "Territoire_SK",
+    	"toTable": "Dim_Territoire",
+    	"toColumn": "Territoire_SK"
       },
       {
         "name": "98ac1535-98c0-4682-b43d-ceb113c821b0",
@@ -719,7 +717,7 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK",
-        "isActive": false
+        
       }
     ],
     "perspectives": [
