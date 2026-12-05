@@ -10,7 +10,7 @@
         "connectionDetails": {
           "protocol": "tds",
           "address": {
-            "server": "localhost\\SQLEXPRESS",
+            "server": "localhost",
             "database": "SONEDE_DW"
           },
           "authentication": null,
@@ -18,8 +18,6 @@
         },
         "credential": {
           "AuthenticationKind": "ServiceAccount",
-          "kind": "SQL",
-          "path": "localhost\\sqlexpress;SONEDE_DW",
           "EncryptConnection": false
         }
       }
@@ -145,7 +143,6 @@
       },
       {
         "name": "Dim_Temps",
-        "dataCategory": "Time",
         "columns": [
           {
             "name": "Temps_SK",
@@ -162,7 +159,6 @@
           {
             "name": "Date_Complete",
             "dataType": "dateTime",
-            "isKey": true,
             "sourceColumn": "Date_Complete"
           },
           {
@@ -421,6 +417,83 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Abonnes",
+        "columns": [
+          {
+            "name": "Abonne_Fact_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Abonne_Fact_SK"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Usage_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Usage_SK"
+          },
+          {
+            "name": "Nb_Abonnes",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Abonnes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Abonnes = Source{[Schema=\"dbo\",Item=\"Fact_Abonnes\"]}[Data]",
+                "in",
+                "    dbo_Fact_Abonnes"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Abonnes",
+            "expression": " SUM(Fact_Abonnes[Nb_Abonnes])",
+            "formatString": "0"
+          },
+          {
+            "name": "Abonnes Domestiques",
+            "expression": " CALCULATE([Total Abonnes], Dim_Usage[Secteur] = \"Domestique\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Abonnes Domestiques Branches",
+            "expression": " CALCULATE([Total Abonnes], Dim_Usage[Usage_Libelle] = \"Domestique branché\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Part Abonnes Domestiques (%)",
+            "expression": " DIVIDE([Abonnes Domestiques], [Total Abonnes], 0)",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "Croissance Abonnes YoY (%)",
+            "expression": " VAR AbPrev = CALCULATE([Total Abonnes], SAMEPERIODLASTYEAR(Dim_Temps[Date_Complete])) RETURN DIVIDE([Total Abonnes] - AbPrev, AbPrev, 0)",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +503,156 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "79ee9a0d-ada8-4175-857d-40e12f5c4de1",
+        "fromTable": "Fact_Abonnes",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "ab511ddb-7579-43e1-9ec1-b39924265f8c",
+        "fromTable": "Fact_Abonnes",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "4858e39a-cc28-4d82-9ea5-d7b5962b3a34",
+        "fromTable": "Fact_Abonnes",
+        "fromColumn": "Usage_SK",
+        "toTable": "Dim_Usage",
+        "toColumn": "Usage_SK"
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Ahlem_Abonnes",
+        "tables": [
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Usage",
+            "columns": [
+              {
+                "name": "Secteur"
+              },
+              {
+                "name": "Usage_Libelle"
+              },
+              {
+                "name": "Usage_SK"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Abonnes",
+            "columns": [
+              {
+                "name": "Abonne_Fact_SK"
+              },
+              {
+                "name": "Nb_Abonnes"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Usage_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Abonnes Domestiques"
+              },
+              {
+                "name": "Abonnes Domestiques Branches"
+              },
+              {
+                "name": "Croissance Abonnes YoY (%)"
+              },
+              {
+                "name": "Part Abonnes Domestiques (%)"
+              },
+              {
+                "name": "Total Abonnes"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
