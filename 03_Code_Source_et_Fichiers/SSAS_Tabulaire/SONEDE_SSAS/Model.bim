@@ -424,6 +424,8 @@
       {
         "name": "Fact_Consommation",
         "isHidden": true,
+
+        "name": "Fact_Branchement",
         "columns": [
           {
             "name": "Fact_ID",
@@ -434,11 +436,15 @@
           {
             "name": "Temps_SK",
             "dataType": "int64",
+
+            "isHidden": true,
+
             "sourceColumn": "Temps_SK"
           },
           {
             "name": "Territoire_SK",
             "dataType": "int64",
+
             "sourceColumn": "Territoire_SK"
           },
           {
@@ -460,6 +466,28 @@
             "name": "Conso_Par_Abonne_m3",
             "dataType": "double",
             "sourceColumn": "Conso_Par_Abonne_m3"
+
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Nb_Branch_Entrepreneur",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Entrepreneur"
+          },
+          {
+            "name": "Nb_Branch_Sonede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Sonede"
+          },
+          {
+            "name": "Nb_Branch_Total",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Nb_Branch_Total"
+
           }
         ],
         "partitions": [
@@ -471,15 +499,22 @@
               "expression": [
                 "let",
                 "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+
                 "    dbo_Fact_Consommation = Source{[Schema=\"dbo\",Item=\"Fact_Consommation\"]}[Data]",
                 "in",
                 "    dbo_Fact_Consommation"
+
+                "    dbo_Fact_Branchement = Source{[Schema=\"dbo\",Item=\"Fact_Branchement\"]}[Data]",
+                "in",
+                "    dbo_Fact_Branchement"
+
               ]
             }
           }
         ],
         "measures": [
           {
+
             "name": "Volume Consomme (Mm3)",
             "expression": " DIVIDE(SUM(Fact_Consommation[Volume_Facture_1000m3]), 1000, 0)"
           },
@@ -505,6 +540,98 @@
               "VAR ConsoPrev = CALCULATE([Volume Consomme (Mm3)], SAMEPERIODLASTYEAR(Dim_Temps[Date_Complete]))",
               "RETURN DIVIDE([Volume Consomme (Mm3)] - ConsoPrev, ConsoPrev, 0)"
             ]
+
+            "name": "Total Branchements",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Total])"
+          },
+          {
+            "name": "Branchements Sonede",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Sonede])"
+          },
+          {
+            "name": "Branchements Entrepreneur",
+            "expression": " SUM(Fact_Branchement[Nb_Branch_Entrepreneur])"
+          },
+          {
+            "name": "Part Branchements Sonede %",
+            "expression": " DIVIDE([Branchements Sonede], [Total Branchements], 0)"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Climat_Demo",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Pluviometrie_mm",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "Pluviometrie_mm"
+          },
+          {
+            "name": "Temp_Moy_C",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "Temp_Moy_C"
+          },
+          {
+            "name": "Population",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Population"
+          },
+          {
+            "name": "Nb_Menages",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Menages"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Climat_Demo = Source{[Schema=\"dbo\",Item=\"Fact_Climat_Demo\"]}[Data]",
+                "in",
+                "    dbo_Fact_Climat_Demo"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Population Totale",
+            "expression": " SUM(Fact_Climat_Demo[Population])"
+          },
+          {
+            "name": "Pluviometrie Cumulee (mm)",
+            "expression": " SUM(Fact_Climat_Demo[Pluviometrie_mm])"
+          },
+          {
+            "name": "Branchements par 1000 Hab",
+            "expression": " DIVIDE([Total Branchements] * 1000, [Population Totale], 0)"
+
           }
         ]
       }
@@ -518,13 +645,18 @@
         "toColumn": "Territoire_SK"
       },
       {
+
         "name": "50dc8434-a4d1-4984-8484-ac4b9e0de33e",
         "fromTable": "Fact_Consommation",
+        "name": "d4333f22-413c-43d5-bc2d-e30dee68bac9",
+        "fromTable": "Fact_Branchement",
+
         "fromColumn": "Temps_SK",
         "toTable": "Dim_Temps",
         "toColumn": "Temps_SK"
       },
       {
+
         "name": "a4309d92-ee9c-440c-8880-f26750381671",
         "fromTable": "Fact_Consommation",
         "fromColumn": "Usage_SK",
@@ -537,11 +669,38 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+        "name": "d0697631-c31d-4d1d-a323-72428fc17808",
+        "fromCardinality": "one",
+        "fromTable": "Fact_Branchement",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "98ac1535-98c0-4682-b43d-ceb113c821b0",
+        "fromTable": "Fact_Climat_Demo",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "4f845df7-73b8-4c0d-b91f-0b12a79c226f",
+        "fromTable": "Fact_Climat_Demo",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK",
+        "isActive": false
+
       }
     ],
     "perspectives": [
       {
+
         "name": "Persp_Wael_Consommation",
+
+        "name": "Persp_Melak_Climat_Branchement",
+
         "tables": [
           {
             "name": "Dim_Temps",
@@ -639,18 +798,61 @@
               },
               {
                 "name": "Nb_Abonnes"
+            "name": "Fact_Branchement",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Branch_Entrepreneur"
+              },
+              {
+                "name": "Nb_Branch_Sonede"
+              },
+              {
+                "name": "Nb_Branch_Total"
+
               },
               {
                 "name": "Temps_SK"
               },
               {
                 "name": "Territoire_SK"
+
               },
               {
                 "name": "Usage_SK"
               },
               {
                 "name": "Volume_Facture_1000m3"
+
+              }
+            ]
+          },
+          {
+            "name": "Fact_Climat_Demo",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Menages"
+              },
+              {
+                "name": "Pluviometrie_mm"
+              },
+              {
+                "name": "Population"
+              },
+              {
+                "name": "Temp_Moy_C"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+
               }
             ]
           }
