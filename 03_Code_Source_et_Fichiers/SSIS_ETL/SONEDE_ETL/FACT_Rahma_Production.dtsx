@@ -11,36 +11,10 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="FACT_Rahma_Production"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{A95C9858-91F5-4E06-84EB-0AAD1D9D86BA}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{06A2B1F9-D883-449C-9504-A5B7A3600C54}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{76068B8A-135B-4E8E-B225-9E7584B14C18}"
-      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-FACT_Rahma_Production-{76068B8A-135B-4E8E-B225-9E7584B14C18}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{811DF2B6-FFD1-4E90-9321-7D0ED887FD34}"
-      DTS:ObjectName="localhost\SQLEXPRESS.SONEDE_DW">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-FACT_Rahma_Production-{811DF2B6-FFD1-4E90-9321-7D0ED887FD34}localhost\SQLEXPRESS.SONEDE_DW;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-  </DTS:ConnectionManagers>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
@@ -619,8 +593,8 @@ GROUP BY
               <connections>
                 <connection
                   refId="Package\DFT - Chargement Fact_Production\Source OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -789,11 +763,11 @@ GROUP BY
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="244,41.6"
+          Size="244,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production"
           TopLeft="374.28571508247,87.9411763935044" />
         <NodeLayout
-          Size="244.8,41.6"
+          Size="244.666666666667,41.3333333333334"
           Id="Package\Tâche d'exécution de requêtes SQL"
           TopLeft="42.1428572325682,91.7647058019176" />
         <EdgeLayout
@@ -827,23 +801,23 @@ GROUP BY
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="149.6,41.6"
+          Size="149.333333333334,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production\Source OLE DB"
           TopLeft="464.285715274057,49.7058823093721" />
         <NodeLayout
-          Size="137.6,41.6"
+          Size="137.333333333334,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production\LKP - Temps"
           TopLeft="460.000000979219,148.352941046434" />
         <NodeLayout
-          Size="127.2,41.6"
+          Size="127.333333333334,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production\Recherche"
           TopLeft="467.142858137282,224.823529214698" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production\Destination OLE DB"
           TopLeft="269.97142874933,327.176470375082" />
         <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\DFT - Chargement Fact_Production\Nombre de lignes"
           TopLeft="236.400000106437,242.27058806571" />
         <EdgeLayout

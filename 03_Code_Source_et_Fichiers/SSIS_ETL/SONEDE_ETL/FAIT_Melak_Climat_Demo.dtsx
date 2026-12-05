@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="FAIT_Melak_Climat_Demo"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{F47109B8-D416-4495-8829-7DB5F8ADAE45}">
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{F4742310-C2C5-4D27-BE35-1341928DDD55}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -556,17 +556,17 @@ where [refTable].[Code_Gouvernorat] = ? and [refTable].[District] = ?</property>
                     <inputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Pluviometrie_mm]"
                       cachedDataType="numeric"
+                      cachedName="Pluviometrie_mm"
                       cachedPrecision="18"
                       cachedScale="3"
-                      cachedName="Pluviometrie_mm"
                       externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]" />
                     <inputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].Columns[Temp_Moy_C]"
                       cachedDataType="numeric"
+                      cachedName="Temp_Moy_C"
                       cachedPrecision="18"
                       cachedScale="3"
-                      cachedName="Temp_Moy_C"
                       externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]" />
                     <inputColumn
@@ -599,15 +599,15 @@ where [refTable].[Code_Gouvernorat] = ? and [refTable].[District] = ?</property>
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Pluviometrie_mm]"
                       dataType="numeric"
+                      name="Pluviometrie_mm"
                       precision="18"
-                      scale="3"
-                      name="Pluviometrie_mm" />
+                      scale="3" />
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Temp_Moy_C]"
                       dataType="numeric"
+                      name="Temp_Moy_C"
                       precision="18"
-                      scale="3"
-                      name="Temp_Moy_C" />
+                      scale="3" />
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo.Inputs[Entrée de destination OLE DB].ExternalColumns[Population]"
                       dataType="i8"
@@ -743,24 +743,24 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]"
                       dataType="numeric"
-                      precision="18"
-                      scale="3"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Pluviometrie_mm]"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Pluviometrie_mm]"
                       name="Pluviometrie_mm"
+                      precision="18"
+                      scale="3"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]"
                       dataType="numeric"
-                      precision="18"
-                      scale="3"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Temp_Moy_C]"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Temp_Moy_C]"
                       name="Temp_Moy_C"
+                      precision="18"
+                      scale="3"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].Columns[Population]"
@@ -802,15 +802,15 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Pluviometrie_mm]"
                       dataType="numeric"
+                      name="Pluviometrie_mm"
                       precision="18"
-                      scale="3"
-                      name="Pluviometrie_mm" />
+                      scale="3" />
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Temp_Moy_C]"
                       dataType="numeric"
+                      name="Temp_Moy_C"
                       precision="18"
-                      scale="3"
-                      name="Temp_Moy_C" />
+                      scale="3" />
                     <externalMetadataColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie de source OLE DB].ExternalColumns[Population]"
                       dataType="i8"
@@ -848,17 +848,17 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Pluviometrie_mm]"
                       dataType="numeric"
-                      precision="18"
-                      scale="3"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Pluviometrie_mm]"
-                      name="Pluviometrie_mm" />
+                      name="Pluviometrie_mm"
+                      precision="18"
+                      scale="3" />
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Temp_Moy_C]"
                       dataType="numeric"
-                      precision="18"
-                      scale="3"
                       lineageId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Temp_Moy_C]"
-                      name="Temp_Moy_C" />
+                      name="Temp_Moy_C"
+                      precision="18"
+                      scale="3" />
                     <outputColumn
                       refId="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat.Outputs[Sortie d'erreur de source OLE DB].Columns[Population]"
                       dataType="i8"
@@ -1156,53 +1156,19 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="236,41.6"
+          Size="236,41.3333333333334"
           Id="Package\DFT - Charger Fact_Climat_Demo"
           TopLeft="136.428571718992,282.176470340897" />
         <NodeLayout
-          Size="172,41.6"
+          Size="172,41.3333333333334"
           Id="Package\SQL - Journal debut"
           TopLeft="135.00000028738,2.29411764504794" />
         <NodeLayout
-          Size="156.8,41.6"
+          Size="156.666666666667,41.3333333333334"
           Id="Package\SQL - Journal fin"
           TopLeft="162.857143203822,394.247058759851" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="254.428571718992,323.776470340897">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-13.1714285151704,70.4705884189544"
-              Start="0,0"
-              End="-13.1714285151704,62.9705884189544">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.2352942094772" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,31.2352942094772"
-                    Point2="0,35.2352942094772"
-                    Point3="-4,35.2352942094772" />
-                  <mssgle:LineSegment
-                    End="-9.17142851517036,35.2352942094772" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-9.17142851517036,35.2352942094772"
-                    Point2="-13.1714285151704,35.2352942094772"
-                    Point3="-13.1714285151704,39.2352942094772" />
-                  <mssgle:LineSegment
-                    End="-13.1714285151704,62.9705884189544" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="223.2,41.6"
+          Size="223.333333333334,41.3333333333334"
           Id="Package\SQL - Vider Fact_Climat_Demo"
           TopLeft="184.285714422562,141.47058811129" />
         <EdgeLayout
@@ -1231,6 +1197,40 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
                     Point3="74.8857141351821,52.7882352331209" />
                   <mssgle:LineSegment
                     End="74.8857141351821,90.0764704662417" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="254.428571718992,323.776470340897">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.1714285151704,70.4705884189544"
+              Start="0,0"
+              End="-13.1714285151704,62.9705884189544">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.2352942094772" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.2352942094772"
+                    Point2="0,35.2352942094772"
+                    Point3="-4,35.2352942094772" />
+                  <mssgle:LineSegment
+                    End="-9.17142851517036,35.2352942094772" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.17142851517036,35.2352942094772"
+                    Point2="-13.1714285151704,35.2352942094772"
+                    Point3="-13.1714285151704,39.2352942094772" />
+                  <mssgle:LineSegment
+                    End="-13.1714285151704,62.9705884189544" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1294,13 +1294,33 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="232.8,41.6"
+          Size="154.666666666667,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues"
+          TopLeft="161.514286056404,142.235293992972" />
+        <NodeLayout
+          Size="195.333333333334,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo"
+          TopLeft="154.657143150605,592.764705608203" />
+        <NodeLayout
+          Size="162.666666666667,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps"
+          TopLeft="161.428571772211,222.52941156965" />
+        <NodeLayout
+          Size="232.666666666667,41.3333333333334"
           Id="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat"
           TopLeft="118.514285939324,72.6470587598514" />
         <NodeLayout
-          Size="154.4,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes lues"
-          TopLeft="161.514286056404,142.235293992972" />
+          Size="192,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu"
+          TopLeft="147.285714582217,422.67058790618" />
+        <NodeLayout
+          Size="177.333333333334,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees"
+          TopLeft="160.371428877055,519.670587940364" />
+        <NodeLayout
+          Size="174.666666666667,41.3333333333334"
+          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire"
+          TopLeft="153.571428898342,295.411764482004" />
         <EdgeLayout
           Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de source OLE DB]"
           TopLeft="236.814285997864,114.247058759851">
@@ -1323,64 +1343,6 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Temps"
-          TopLeft="161.428571772211,222.52941156965" />
-        <EdgeLayout
-          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 1]"
-          TopLeft="240.671428914307,183.835293992972">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.694117576678"
-              Start="0,0"
-              End="0,31.194117576678">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.194117576678" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="174.4,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\LKP - Dim_Territoire"
-          TopLeft="153.571428898342,295.411764482004" />
-        <EdgeLayout
-          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance]"
-          TopLeft="241.700000335276,264.12941156965">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,31.2823529123538"
-              Start="0,0"
-              End="0,23.7823529123538">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.7823529123538" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-91.67701171875,6.08648895617688,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="192,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\DER - Territoire inconnu"
-          TopLeft="147.285714582217,422.67058790618" />
         <EdgeLayout
           Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance1]"
           TopLeft="242.028571740279,337.011764482004">
@@ -1405,10 +1367,30 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="177.6,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\RC - Lignes chargees"
-          TopLeft="160.371428877055,519.670587940364" />
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="241.700000335276,264.12941156965">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.2823529123538"
+              Start="0,0"
+              End="0,23.7823529123538">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.7823529123538" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,6.08648895617688,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Sortie de colonne dérivée]"
           TopLeft="246.228571729636,464.27058790618">
@@ -1431,10 +1413,6 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="195.2,41.6"
-          Id="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo"
-          TopLeft="154.657143150605,592.764705608203" />
         <EdgeLayout
           Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 11]"
           TopLeft="250.71428601383,561.270587940365">
@@ -1457,14 +1435,41 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Charger Fact_Climat_Demo.Paths[Nombre de lignes sortie 1]"
+          TopLeft="240.671428914307,183.835293992972">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.694117576678"
+              Start="0,0"
+              End="0,31.194117576678">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.194117576678" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat">
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -1474,7 +1479,7 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1484,8 +1489,16 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - vw_Climat_Demo_Gouvernorat">
+    <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -1497,7 +1510,7 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1507,23 +1520,10 @@ FROM dbo.vw_Climat_Demo_Gouvernorat;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Charger Fact_Climat_Demo\OLE - Fact_Climat_Demo">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

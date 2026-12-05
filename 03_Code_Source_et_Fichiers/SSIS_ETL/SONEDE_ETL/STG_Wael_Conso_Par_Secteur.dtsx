@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Wael_Conso_Par_Secteur"
   DTS:PackageType="5"
-  DTS:VersionBuild="50"
-  DTS:VersionGUID="{BEF94D99-C881-4320-BD19-89F608F09F60}">
+  DTS:VersionBuild="51"
+  DTS:VersionGUID="{39649338-BA7E-4035-BF2D-33F893EF2713}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -210,12 +210,6 @@
                       cachedName="Secteur collectif"
                       externalMetadataColumnId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Collectif]"
                       lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur collectif]" />
-                    <inputColumn
-                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Consommation_eau_potable_m3_par an_par abonné]"
-                      cachedDataType="r8"
-                      cachedName="Consommation_eau_potable_m3_par an_par abonné"
-                      externalMetadataColumnId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
-                      lineageId="Package\DFT - Load Collectif\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par an_par abonné]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -232,18 +226,18 @@
                     <externalMetadataColumn
                       refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       dataType="wstr"
-                      length="50"
+                      length="20"
                       name="Annee" />
-                    <externalMetadataColumn
-                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
-                      dataType="wstr"
-                      length="100"
-                      name="Conso_M3_An_Abonne" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Collectif]"
                       dataType="wstr"
                       length="200"
                       name="Secteur_Collectif" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Collectif\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_Par_Abonne]"
+                      dataType="wstr"
+                      length="60"
+                      name="Conso_M3_Par_Abonne" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -682,12 +676,6 @@
                       externalMetadataColumnId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Annee]" />
                     <inputColumn
-                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Conso_M3_An_Abonne]"
-                      cachedDataType="r8"
-                      cachedName="Conso_M3_An_Abonne"
-                      externalMetadataColumnId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
-                      lineageId="Package\DFT - Load Domestique\Supprimer le tableau croisé dynamique.Outputs[Sortie Unpivot].Columns[Conso_M3_An_Abonne]" />
-                    <inputColumn
                       refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[designation]"
                       cachedDataType="wstr"
                       cachedLength="255"
@@ -705,13 +693,8 @@
                     <externalMetadataColumn
                       refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       dataType="wstr"
-                      length="50"
+                      length="20"
                       name="Annee" />
-                    <externalMetadataColumn
-                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
-                      dataType="wstr"
-                      length="100"
-                      name="Conso_M3_An_Abonne" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
@@ -722,6 +705,11 @@
                       dataType="dbTimeStamp2"
                       name="Load_Date"
                       scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Domestique\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_Par_Abonne]"
+                      dataType="wstr"
+                      length="60"
+                      name="Conso_M3_Par_Abonne" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1792,12 +1780,6 @@
                       cachedName="Secteur industriel"
                       externalMetadataColumnId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Industriel]"
                       lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Secteur industriel]" />
-                    <inputColumn
-                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Consommation_eau_potable_m3_par_an_par_abonné]"
-                      cachedDataType="r8"
-                      cachedName="Consommation_eau_potable_m3_par_an_par_abonné"
-                      externalMetadataColumnId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
-                      lineageId="Package\DFT - Load Industriel\Source Excel.Outputs[Sortie de source Excel].Columns[Consommation_eau_potable_m3_par_an_par_abonné]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1814,7 +1796,7 @@
                     <externalMetadataColumn
                       refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       dataType="wstr"
-                      length="50"
+                      length="20"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Secteur_Industriel]"
@@ -1822,10 +1804,10 @@
                       length="200"
                       name="Secteur_Industriel" />
                     <externalMetadataColumn
-                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_An_Abonne]"
+                      refId="Package\DFT - Load Industriel\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Conso_M3_Par_Abonne]"
                       dataType="wstr"
-                      length="100"
-                      name="Conso_M3_An_Abonne" />
+                      length="60"
+                      name="Conso_M3_Par_Abonne" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -2406,21 +2388,63 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171.333333333334,41.3333333333334"
           Id="Package\DFT - Load Collectif"
           TopLeft="395.000000840851,178.635293970182" />
         <NodeLayout
-          Size="189.6,41.6"
+          Size="189.333333333334,41.3333333333334"
           Id="Package\DFT - Load Domestique"
           TopLeft="407.142858009557,306.905882104262" />
         <NodeLayout
-          Size="178.4,41.6"
+          Size="178.666666666667,41.3333333333334"
           Id="Package\DFT - Load Industriel"
           TopLeft="36.2142855880819,160.194117599468" />
         <NodeLayout
-          Size="188,41.6"
+          Size="172,41.3333333333334"
+          Id="Package\SQL - Journal debut"
+          TopLeft="227.642857551879,23.0235292260932" />
+        <NodeLayout
+          Size="156.666666666667,41.3333333333334"
+          Id="Package\SQL - Journal fin"
+          TopLeft="75.0000001596554,243.623529283068" />
+        <NodeLayout
+          Size="188,41.3333333333334"
           Id="Package\SQL - Truncate Staging"
           TopLeft="2.64285707291295,81.0764705574018" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="227.642857551879,43.8235292260932">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-37.000000478966,58.0529413313086"
+              Start="0,0"
+              End="-29.500000478966,58.0529413313086">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-14.500000239483,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-14.500000239483,0"
+                    Point2="-18.500000239483,0"
+                    Point3="-18.500000239483,4" />
+                  <mssgle:LineSegment
+                    End="-18.500000239483,54.0529413313086" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.500000239483,54.0529413313086"
+                    Point2="-18.500000239483,58.0529413313086"
+                    Point3="-22.500000239483,58.0529413313086" />
+                  <mssgle:LineSegment
+                    End="-29.500000478966,58.0529413313086" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="96.6428570729129,122.676470557401">
@@ -2447,6 +2471,40 @@
                     Point3="28.7714285151689,22.7588235210333" />
                   <mssgle:LineSegment
                     End="28.7714285151689,30.0176470420666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="407.142858009557,327.705882104262">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-175.342857849902,-63.2823528211942"
+              Start="0,0"
+              End="-167.842857849902,-63.2823528211942">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-83.6714289249508,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-83.6714289249508,0"
+                    Point2="-87.6714289249508,0"
+                    Point3="-87.6714289249508,-4" />
+                  <mssgle:LineSegment
+                    End="-87.6714289249508,-59.2823528211942" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-87.6714289249508,-59.2823528211942"
+                    Point2="-87.6714289249508,-63.2823528211942"
+                    Point3="-91.6714289249508,-63.2823528211942" />
+                  <mssgle:LineSegment
+                    End="-167.842857849902,-63.2823528211942" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2503,82 +2561,6 @@
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,79.1705881340797" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\SQL - Journal debut"
-          TopLeft="227.642857551879,23.0235292260932" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="227.642857551879,43.8235292260932">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-37.000000478966,58.0529413313086"
-              Start="0,0"
-              End="-29.500000478966,58.0529413313086">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-14.500000239483,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-14.500000239483,0"
-                    Point2="-18.500000239483,0"
-                    Point3="-18.500000239483,4" />
-                  <mssgle:LineSegment
-                    End="-18.500000239483,54.0529413313086" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-18.500000239483,54.0529413313086"
-                    Point2="-18.500000239483,58.0529413313086"
-                    Point3="-22.500000239483,58.0529413313086" />
-                  <mssgle:LineSegment
-                    End="-29.500000478966,58.0529413313086" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\SQL - Journal fin"
-          TopLeft="75.0000001596554,243.623529283068" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte 2]"
-          TopLeft="407.142858009557,327.705882104262">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-175.342857849902,-63.2823528211942"
-              Start="0,0"
-              End="-167.842857849902,-63.2823528211942">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-83.6714289249508,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-83.6714289249508,0"
-                    Point2="-87.6714289249508,0"
-                    Point3="-87.6714289249508,-4" />
-                  <mssgle:LineSegment
-                    End="-87.6714289249508,-59.2823528211942" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-87.6714289249508,-59.2823528211942"
-                    Point2="-87.6714289249508,-63.2823528211942"
-                    Point3="-91.6714289249508,-63.2823528211942" />
-                  <mssgle:LineSegment
-                    End="-167.842857849902,-63.2823528211942" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2964,23 +2946,23 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="138.4,41.6"
+          Size="138.666666666667,41.3333333333334"
           Id="Package\DFT - Load Industriel\Source Excel"
           TopLeft="237.142857647672,24.4705882138447" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Load Industriel\Nombre de lignes 1"
           TopLeft="412.857143736007,258.470588008735" />
         <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\DFT - Load Industriel\Nombre de lignes"
           TopLeft="317.857143533777,116.235294015762" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Load Industriel\Destination OLE DB"
           TopLeft="432.857143778582,313.105882115657" />
         <NodeLayout
-          Size="212,41.6"
+          Size="212,41.3333333333334"
           Id="Package\DFT - Load Industriel\Fractionnement conditionnel"
           TopLeft="342.857143586996,180.470588077105" />
         <EdgeLayout

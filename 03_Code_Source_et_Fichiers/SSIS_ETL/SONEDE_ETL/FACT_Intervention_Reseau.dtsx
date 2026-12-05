@@ -11,8 +11,8 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="FACT_Intervention_Reseau"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{984D795C-E567-4C23-A8AC-98D93A9ABB6E}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{861884BE-7573-4A38-AEB0-F37ACFD5BB2D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -815,7 +815,7 @@ where [refTable].[Type_Reseau] = ?</property>
     AS VARCHAR(30)) AS Origine,
     TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Casses)), ' ', '') AS INT) AS Nb_Interventions
 FROM dbo.Stg_Casses
-WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
+WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) &gt;= 2007
   AND TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Casses)), ' ', '') AS INT) IS NOT NULL
   AND Type_Reseau IS NOT NULL
   AND Origine IS NOT NULL
@@ -833,7 +833,7 @@ SELECT
     CAST('Non applicable' AS VARCHAR(30)) AS Origine,
     TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Fuites)), ' ', '') AS INT) AS Nb_Interventions
 FROM dbo.Stg_Fuites
-WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
+WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) &gt;= 2007
   AND TRY_CAST(REPLACE(LTRIM(RTRIM(Nb_Fuites)), ' ', '') AS INT) IS NOT NULL
   AND Type_Reseau IS NOT NULL;</property>
                 <property
@@ -1236,13 +1236,21 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="229.6,41.6"
+          Size="229.333333333334,41.3333333333334"
           Id="Package\DFT_Charger_Fact_Intervention"
           TopLeft="48.5714286748244,181.235293958788" />
         <NodeLayout
-          Size="232,41.6"
+          Size="232,41.3333333333334"
           Id="Package\EST_Nettoyer_Fact_Intervention"
           TopLeft="36.4285715061183,100.941176382109" />
+        <NodeLayout
+          Size="172,41.3333333333334"
+          Id="Package\SQL - Journal debut"
+          TopLeft="25.0000000532184,18.3529411603835" />
+        <NodeLayout
+          Size="156.666666666667,41.3333333333334"
+          Id="Package\SQL - Journal fin"
+          TopLeft="54.2857144012743,264.588235062196" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="152.428571506118,142.541176382109">
@@ -1277,10 +1285,6 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\SQL - Journal debut"
-          TopLeft="25.0000000532184,18.3529411603835" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="111.000000053218,59.9529411603835">
@@ -1315,10 +1319,6 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\SQL - Journal fin"
-          TopLeft="54.2857144012743,264.588235062196" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 2]"
           TopLeft="163.371428674824,222.835293958788">
@@ -1356,61 +1356,51 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
+          TopLeft="196.999997064471,132.999998018146" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\DFT_Charger_Fact_Intervention">
     <LayoutInfo>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="188.8,41.6"
+          Size="188.666666666667,41.3333333333334"
           Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau"
           TopLeft="91.4285716231988,135.152941069224" />
         <NodeLayout
-          Size="157.6,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
-          TopLeft="122.057142990949,263.964705744942" />
-        <NodeLayout
-          Size="184,41.6"
+          Size="184,41.3333333333334"
           Id="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions"
           TopLeft="87.8571430441676,1.99999997720999" />
         <NodeLayout
-          Size="212.8,41.6"
+          Size="157.333333333334,41.3333333333334"
+          Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps"
+          TopLeft="288.723802207035,283.46470481511" />
+        <NodeLayout
+          Size="160.666666666667,41.3333333333334"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
+          TopLeft="97.1428573496488,71.505882297977" />
+        <NodeLayout
+          Size="212.666666666667,41.3333333333334"
           Id="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention"
           TopLeft="89.2857144757801,201.682352775613" />
         <NodeLayout
-          Size="249.6,41.6"
+          Size="249.333333333334,41.3333333333334"
           Id="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau"
           TopLeft="101.428571644486,415.799999646755" />
-        <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
-          TopLeft="195.68571447578,243.282352775613">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-73.6285714848313,41.4823529693292"
-              Start="0,0"
-              End="-66.1285714848313,41.4823529693292">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,37.4823529693292" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,37.4823529693292"
-                    Point2="0,41.4823529693292"
-                    Point3="-4,41.4823529693292" />
-                  <mssgle:LineSegment
-                    End="-66.1285714848313,41.4823529693292" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-126.741297461166,46.4823529693292,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="170.666666666667,41.3333333333334"
+          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
+          TopLeft="121.428571687061,343.905882138447" />
         <EdgeLayout
           Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance]"
           TopLeft="185.828571623199,176.752941069224">
@@ -1447,24 +1437,32 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="160.8,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes"
-          TopLeft="97.1428573496488,71.505882297977" />
         <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
-          TopLeft="178.700000196908,43.59999997721">
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
+          TopLeft="206.628571687061,385.505882138447">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,27.905882320767"
+              EndConnector="19.5999999574254,30.2941175083083"
               Start="0,0"
-              End="0,20.405882320767">
+              End="19.5999999574254,22.7941175083083">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.405882320767" />
+                    End="0,11.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1470587541541"
+                    Point2="0,15.1470587541541"
+                    Point3="4,15.1470587541541" />
+                  <mssgle:LineSegment
+                    End="15.5999999574254,15.1470587541541" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5999999574254,15.1470587541541"
+                    Point2="19.5999999574254,15.1470587541541"
+                    Point3="19.5999999574254,19.1470587541541" />
+                  <mssgle:LineSegment
+                    End="19.5999999574254,22.7941175083083" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1507,60 +1505,20 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\DFT_Charger_Fact_Intervention\Nombre de lignes 1"
-          TopLeft="121.428571687061,343.905882138447" />
         <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
-          TopLeft="203.742857339005,305.564705744943">
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de source OLE DB]"
+          TopLeft="178.700000196908,43.59999997721">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.3411763935044"
+              EndConnector="0,27.905882320767"
               Start="0,0"
-              End="0,30.8411763935044">
+              End="0,20.405882320767">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.8411763935044" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-91.67701171875,9.61590069675222,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DFT_Charger_Fact_Intervention.Paths[Nombre de lignes sortie 11]"
-          TopLeft="206.628571687061,385.505882138447">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="19.5999999574254,30.2941175083083"
-              Start="0,0"
-              End="19.5999999574254,22.7941175083083">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,11.1470587541541" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.1470587541541"
-                    Point2="0,15.1470587541541"
-                    Point3="4,15.1470587541541" />
-                  <mssgle:LineSegment
-                    End="15.5999999574254,15.1470587541541" />
-                  <mssgle:CubicBezierSegment
-                    Point1="15.5999999574254,15.1470587541541"
-                    Point2="19.5999999574254,15.1470587541541"
-                    Point3="19.5999999574254,19.1470587541541" />
-                  <mssgle:LineSegment
-                    End="19.5999999574254,22.7941175083083" />
+                    End="0,20.405882320767" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1569,53 +1527,75 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="288.723802207035,304.131371481776">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-81.961897186641,39.7745106566707"
+              Start="0,0"
+              End="-81.961897186641,32.2745106566707">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-77.961897186641,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-77.961897186641,0"
+                    Point2="-81.961897186641,0"
+                    Point3="-81.961897186641,4" />
+                  <mssgle:LineSegment
+                    End="-81.961897186641,32.2745106566707" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-173.638908905391,-17.609375,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Charger_Fact_Intervention.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="195.619047809113,243.015686108946">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="171.771421064589,40.4490187061633"
+              Start="0,0"
+              End="171.771421064589,32.9490187061633">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.2245093530816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.2245093530816"
+                    Point2="0,20.2245093530816"
+                    Point3="4,20.2245093530816" />
+                  <mssgle:LineSegment
+                    End="167.771421064589,20.2245093530816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="167.771421064589,20.2245093530816"
+                    Point2="171.771421064589,20.2245093530816"
+                    Point3="171.771421064589,24.2245093530816" />
+                  <mssgle:LineSegment
+                    End="171.771421064589,32.9490187061633" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-5.79130118645574,25.2245093530816,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Dim_Type_Intervention]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Reseau">
     <Properties>
@@ -1640,12 +1620,20 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\SRC_SA_Interventions">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Temps">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1662,17 +1650,41 @@ WHERE TRY_CAST(LTRIM(RTRIM(Annee)) AS SMALLINT) IS NOT NULL
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="173.6,41.6"
-          Id="Package.EventHandlers[OnError]\SQL - Journal erreur"
-          TopLeft="196.999997064471,132.999998018146" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\LKP_Dim_Type_Intervention">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Type_Intervention]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_Fact_Intervention\DST_DW_Fact_Intervention_Reseau">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Fadi_ProdDistribDesserteQualite"
   DTS:PackageType="5"
-  DTS:VersionBuild="64"
-  DTS:VersionGUID="{E86CB7BA-7526-4F6D-8FBC-12AFCEABD334}">
+  DTS:VersionBuild="62"
+  DTS:VersionGUID="{5BD7CA1A-E34D-41FD-8CE3-AF04C991FD9D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -348,7 +348,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Desserte]</property>
+                  name="OpenRowset">[dbo].[Stg_Desserte]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -437,7 +437,8 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -445,33 +446,25 @@
                       length="50"
                       name="Milieu" />
                     <externalMetadataColumn
+                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="100"
+                      name="Region" />
+                    <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Population_Desservie_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Population_Desservie_1000" />
                     <externalMetadataColumn
                       refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Operateur]"
-                      dataType="wstr"
-                      length="50"
-                      name="Operateur" />
-                    <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Population_1000]"
-                      dataType="wstr"
-                      length="50"
-                      name="Effectif_Population_1000" />
-                    <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Desserte Globale Annuelle\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1174,7 +1167,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Distribution_Mensuelle]</property>
+                  name="OpenRowset">[dbo].[Stg_Distribution]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -1245,61 +1238,35 @@
                       externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File_New]" />
                     <inputColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Territoire_Str]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Territoire_Str"
-                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
-                      lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Territoire_Str]" />
-                    <inputColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Mois_Clean]"
-                      cachedDataType="wstr"
-                      cachedLength="30"
-                      cachedName="Mois_Clean"
-                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
-                      lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Mois_Clean]" />
-                    <inputColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="Volume_Str"
-                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      externalMetadataColumnId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
                       lineageId="Package\Distribution Mensuelle Nationale\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
+                      dataType="wstr"
+                      length="30"
+                      name="Volume_Distribue_1000m3" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
-                      dataType="wstr"
-                      length="30"
-                      name="Mois" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
-                      dataType="wstr"
-                      length="100"
-                      name="Territoire" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
-                      dataType="wstr"
-                      length="50"
-                      name="Volume_1000m3" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Distribution Mensuelle Nationale\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -2042,7 +2009,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Distribution_Mensuelle]</property>
+                  name="OpenRowset">[dbo].[Stg_Distribution]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -2106,19 +2073,12 @@
                       externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Annee_Str]" />
                     <inputColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Mois_Clean]"
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
                       cachedDataType="wstr"
-                      cachedLength="30"
-                      cachedName="Mois_Clean"
-                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
-                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Mois_Clean]" />
-                    <inputColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Territoire_Clean]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Territoire_Clean"
-                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
-                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Territoire_Clean]" />
+                      cachedLength="50"
+                      cachedName="Volume_Str"
+                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
+                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
                     <inputColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_File_New]"
                       cachedDataType="wstr"
@@ -2126,48 +2086,29 @@
                       cachedName="Source_File_New"
                       externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File_New]" />
-                    <inputColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Volume_Str]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="Volume_Str"
-                      externalMetadataColumnId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
-                      lineageId="Package\Distribution Mensuelle par District\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Volume_Str]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_Distribue_1000m3]"
+                      dataType="wstr"
+                      length="30"
+                      name="Volume_Distribue_1000m3" />
                     <externalMetadataColumn
                       refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
-                      dataType="wstr"
-                      length="30"
-                      name="Mois" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Territoire]"
-                      dataType="wstr"
-                      length="100"
-                      name="Territoire" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
-                      dataType="wstr"
-                      length="50"
-                      name="Volume_1000m3" />
-                    <externalMetadataColumn
-                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Distribution Mensuelle par District\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -4356,7 +4297,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Fadi_Distribution_Mensuelle; TRUNCATE TABLE dbo.Stg_Fadi_Desserte; TRUNCATE TABLE dbo.Stg_Fadi_Taux_Branchement_Gouv; DELETE FROM dbo.Stg_Production WHERE Source_File = N'ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx'; DELETE FROM dbo.Stg_Qualite WHERE Source_File = N'variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Stg_Production WHERE Source_File = N'ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx';&#xA;DELETE FROM dbo.Stg_Taux_Branchement_Menages WHERE Source_File IN (N'taux-de-branchement-des-menages-par-gouvernorat.xlsx', N'taux-de-branchement-des-menages-par-gouvernorat-milliers-de-menages.xlsx');&#xA;DELETE FROM dbo.Stg_Distribution WHERE Source_File IN (N'volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx', N'volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx');&#xA;DELETE FROM dbo.Stg_Desserte WHERE Source_File = N'desserte-globale-annuelle-en-1000-habitants.xlsx';&#xA;DELETE FROM dbo.Stg_Qualite WHERE Source_File = N'variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -4705,7 +4646,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
+                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -4783,13 +4724,6 @@
                       externalMetadataColumnId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       lineageId="Package\Taux Branchement Milliers\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File_New]" />
                     <inputColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Gouvernorat_Clean]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Gouvernorat_Clean"
-                      externalMetadataColumnId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      lineageId="Package\Taux Branchement Milliers\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Clean]" />
-                    <inputColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Milieu_Comm]"
                       cachedDataType="wstr"
                       cachedLength="50"
@@ -4801,7 +4735,8 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -4811,36 +4746,28 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      dataType="wstr"
-                      length="100"
-                      name="Gouvernorat" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -4885,7 +4812,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
+                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -4963,13 +4890,6 @@
                       externalMetadataColumnId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       lineageId="Package\Taux Branchement Milliers\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Source_File_New]" />
                     <inputColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Gouvernorat_Clean]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Gouvernorat_Clean"
-                      externalMetadataColumnId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      lineageId="Package\Taux Branchement Milliers\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Clean]" />
-                    <inputColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Milieu_NonComm]"
                       cachedDataType="wstr"
                       cachedLength="50"
@@ -4981,7 +4901,8 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -4991,36 +4912,28 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      dataType="wstr"
-                      length="100"
-                      name="Gouvernorat" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Taux Branchement Milliers\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -5713,7 +5626,7 @@
                 <property
                   dataType="System.String"
                   description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
-                  name="OpenRowset">[dbo].[Stg_Fadi_Taux_Branchement_Gouv]</property>
+                  name="OpenRowset">[dbo].[Stg_Taux_Branchement_Menages]</property>
                 <property
                   dataType="System.String"
                   description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
@@ -5784,13 +5697,6 @@
                       externalMetadataColumnId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
                       lineageId="Package\Taux Branchement Unitaire\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Milieu_Clean]" />
                     <inputColumn
-                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Gouvernorat_Clean]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Gouvernorat_Clean"
-                      externalMetadataColumnId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      lineageId="Package\Taux Branchement Unitaire\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[Gouvernorat_Clean]" />
-                    <inputColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Taux_Str]"
                       cachedDataType="wstr"
                       cachedLength="50"
@@ -5809,7 +5715,8 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="10"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Milieu]"
@@ -5819,36 +5726,28 @@
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Effectif_Menages_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Effectif_Menages_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Menages_Branches_1000]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Menages_Branches_1000" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Branchement]"
                       dataType="wstr"
-                      length="50"
+                      length="30"
                       name="Taux_Branchement" />
                     <externalMetadataColumn
                       refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
                       dataType="wstr"
-                      length="255"
+                      length="200"
                       name="Source_File" />
                     <externalMetadataColumn
-                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      dataType="wstr"
-                      length="100"
-                      name="Gouvernorat" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id]"
-                      dataType="i4"
-                      name="Id" />
-                    <externalMetadataColumn
-                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
-                      dataType="dbTimeStamp"
-                      name="Date_Chargement" />
+                      refId="Package\Taux Branchement Unitaire\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -6565,7 +6464,7 @@
         <NodeLayout
           Size="172,42.6666666666667"
           Id="Package\Production par Pôle"
-          TopLeft="127.499994300306,672.749967920782" />
+          TopLeft="54.3749975692482,544.699974026681" />
         <NodeLayout
           Size="188,42.6666666666667"
           Id="Package\Qualité Bactériologique"
@@ -6588,30 +6487,30 @@
           TopLeft="394.083323107411,1130.71664444367" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="149.708331126099,345.566652223271">
+          TopLeft="149.708331126099,345.56665222327">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="63.7916631742073,327.183315697511"
+              EndConnector="-9.33333355685065,199.133321803411"
               Start="0,0"
-              End="63.7916631742073,319.683315697511">
+              End="-9.33333355685065,191.633321803411">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,159.591657848755" />
+                    End="0,95.5666609017053" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,159.591657848755"
-                    Point2="0,163.591657848755"
-                    Point3="4,163.591657848755" />
+                    Point1="0,95.5666609017053"
+                    Point2="0,99.5666609017053"
+                    Point3="-4,99.5666609017053" />
                   <mssgle:LineSegment
-                    End="59.7916631742073,163.591657848755" />
+                    End="-5.33333355685065,99.5666609017053" />
                   <mssgle:CubicBezierSegment
-                    Point1="59.7916631742073,163.591657848755"
-                    Point2="63.7916631742073,163.591657848755"
-                    Point3="63.7916631742073,167.591657848755" />
+                    Point1="-5.33333355685065,99.5666609017053"
+                    Point2="-9.33333355685065,99.5666609017053"
+                    Point3="-9.33333355685065,103.566660901705" />
                   <mssgle:LineSegment
-                    End="63.7916631742073,319.683315697511" />
+                    End="-9.33333355685065,191.633321803411" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6622,24 +6521,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="299.499994300306,694.083301254115">
+          TopLeft="140.374997569248,587.366640693347">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-63.0416661358128,41.3500145983692"
+              EndConnector="96.0833305952451,148.066675159136"
               Start="0,0"
-              End="-63.0416661358128,33.8500145983692">
+              End="96.0833305952451,140.566675159136">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-59.0416661358128,0" />
+                    End="0,70.0333375795681" />
                   <mssgle:CubicBezierSegment
-                    Point1="-59.0416661358128,0"
-                    Point2="-63.0416661358128,0"
-                    Point3="-63.0416661358128,4" />
+                    Point1="0,70.0333375795681"
+                    Point2="0,74.0333375795681"
+                    Point3="4,74.0333375795681" />
                   <mssgle:LineSegment
-                    End="-63.0416661358128,33.8500145983692" />
+                    End="92.0833305952451,74.0333375795681" />
+                  <mssgle:CubicBezierSegment
+                    Point1="92.0833305952451,74.0333375795681"
+                    Point2="96.0833305952451,74.0333375795681"
+                    Point3="96.0833305952451,78.0333375795681" />
+                  <mssgle:LineSegment
+                    End="96.0833305952451,140.566675159136" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6907,9 +6812,9 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="262.666666666667,42.6666666666667"
-          Id="Package\Desserte Globale Annuelle\Supprimer le tableau croisé dynamique"
-          TopLeft="231.499993264675,203.49999409914" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Desserte Globale Annuelle\Nombre de lignes"
+          TopLeft="311.333329757055,131.299993739128" />
         <NodeLayout
           Size="139.333333333334,42.6666666666667"
           Id="Package\Desserte Globale Annuelle\Source Excel"
@@ -6919,6 +6824,10 @@
           Id="Package\Desserte Globale Annuelle\Destination OLE DB"
           TopLeft="281.499992668629,498.499986201525" />
         <NodeLayout
+          Size="262.666666666667,42.6666666666667"
+          Id="Package\Desserte Globale Annuelle\Supprimer le tableau croisé dynamique"
+          TopLeft="231.499993264675,203.49999409914" />
+        <NodeLayout
           Size="162.666666666667,42.6666666666667"
           Id="Package\Desserte Globale Annuelle\Nombre de lignes 1"
           TopLeft="319.791656245167,394.066653153102" />
@@ -6926,10 +6835,40 @@
           Size="154.666666666667,42.6666666666667"
           Id="Package\Desserte Globale Annuelle\Colonne dérivée"
           TopLeft="298.499990992248,288.799992415905" />
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Desserte Globale Annuelle\Nombre de lignes"
-          TopLeft="311.333329757055,131.299993739128" />
+        <EdgeLayout
+          Id="Package\Desserte Globale Annuelle.Paths[Nombre de lignes sortie 1]"
+          TopLeft="392.666663090388,173.966660405795">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-29.8333364923798,29.533333693345"
+              Start="0,0"
+              End="-29.8333364923798,22.033333693345">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.7666668466725" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.7666668466725"
+                    Point2="0,14.7666668466725"
+                    Point3="-4,14.7666668466725" />
+                  <mssgle:LineSegment
+                    End="-25.8333364923798,14.7666668466725" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-25.8333364923798,14.7666668466725"
+                    Point2="-29.8333364923798,14.7666668466725"
+                    Point3="-29.8333364923798,18.7666668466725" />
+                  <mssgle:LineSegment
+                    End="-29.8333364923798,22.033333693345" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Desserte Globale Annuelle.Paths[Sortie Unpivot]"
           TopLeft="362.833326598008,246.166660765807">
@@ -7058,40 +6997,6 @@
                     Point3="-33.6249969098718,34.8833331908781" />
                   <mssgle:LineSegment
                     End="-33.6249969098718,54.2666663817562" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Desserte Globale Annuelle.Paths[Nombre de lignes sortie 1]"
-          TopLeft="392.666663090388,173.966660405795">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-29.8333364923798,29.533333693345"
-              Start="0,0"
-              End="-29.8333364923798,22.033333693345">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.7666668466725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.7666668466725"
-                    Point2="0,14.7666668466725"
-                    Point3="-4,14.7666668466725" />
-                  <mssgle:LineSegment
-                    End="-25.8333364923798,14.7666668466725" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-25.8333364923798,14.7666668466725"
-                    Point2="-29.8333364923798,14.7666668466725"
-                    Point3="-29.8333364923798,18.7666668466725" />
-                  <mssgle:LineSegment
-                    End="-29.8333364923798,22.033333693345" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7562,7 +7467,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle par District\Source Excel">
+    design-time-name="Package\Distribution Mensuelle par District\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7575,7 +7480,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Distribution Mensuelle par District\Destination OLE DB">
+    design-time-name="Package\Distribution Mensuelle par District\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7823,55 +7728,25 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\Qualité Bactériologique\Destination OLE DB"
-          TopLeft="350.999989539385,486.999985486269" />
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Qualité Bactériologique\Nombre de lignes"
+          TopLeft="377.999988734723,168.923071888777" />
         <NodeLayout
           Size="139.333333333334,42"
           Id="Package\Qualité Bactériologique\Source Excel"
           TopLeft="292.99999126792,97.9999970793725" />
         <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Qualité Bactériologique\Destination OLE DB"
+          TopLeft="350.999989539385,486.999985486269" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Qualité Bactériologique\Nombre de lignes 1"
+          TopLeft="372.307681212059,340.769220613517" />
+        <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Qualité Bactériologique\Colonne dérivée"
           TopLeft="323.999990344048,248.999992579222" />
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Qualité Bactériologique\Nombre de lignes"
-          TopLeft="377.999988734723,168.923071888777" />
-        <EdgeLayout
-          Id="Package\Qualité Bactériologique.Paths[Sortie de source Excel]"
-          TopLeft="362.666657934587,139.999997079373">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="96.6666641334692,28.9230748094045"
-              Start="0,0"
-              End="96.6666641334692,21.4230748094045">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.4615374047023" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.4615374047023"
-                    Point2="0,14.4615374047023"
-                    Point3="4,14.4615374047023" />
-                  <mssgle:LineSegment
-                    End="92.6666641334692,14.4615374047023" />
-                  <mssgle:CubicBezierSegment
-                    Point1="92.6666641334692,14.4615374047023"
-                    Point2="96.6666641334692,14.4615374047023"
-                    Point3="96.6666641334692,18.4615374047023" />
-                  <mssgle:LineSegment
-                    End="96.6666641334692,21.4230748094045" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Qualité Bactériologique.Paths[Nombre de lignes sortie 1]"
           TopLeft="459.333322068056,211.589738555444">
@@ -7906,10 +7781,40 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\Qualité Bactériologique\Nombre de lignes 1"
-          TopLeft="372.307681212059,340.769220613517" />
+        <EdgeLayout
+          Id="Package\Qualité Bactériologique.Paths[Sortie de source Excel]"
+          TopLeft="362.666657934587,139.999997079373">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="96.6666641334692,28.9230748094045"
+              Start="0,0"
+              End="96.6666641334692,21.4230748094045">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.4615374047023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.4615374047023"
+                    Point2="0,14.4615374047023"
+                    Point3="4,14.4615374047023" />
+                  <mssgle:LineSegment
+                    End="92.6666641334692,14.4615374047023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="92.6666641334692,14.4615374047023"
+                    Point2="96.6666641334692,14.4615374047023"
+                    Point3="96.6666641334692,18.4615374047023" />
+                  <mssgle:LineSegment
+                    End="96.6666641334692,21.4230748094045" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Qualité Bactériologique.Paths[Sortie de colonne dérivée]"
           TopLeft="401.333323677381,291.666659245889">
@@ -8328,6 +8233,19 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
+    design-time-name="Package\Taux Branchement Milliers\Destination OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Taux Branchement Milliers\Source Excel">
     <Properties>
       <Property>
@@ -8342,19 +8260,6 @@
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Taux Branchement Milliers\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Taux Branchement Milliers\Destination OLE DB 1">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8609,7 +8514,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Taux Branchement Unitaire\Destination OLE DB">
+    design-time-name="Package\Taux Branchement Unitaire\Source Excel">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8622,7 +8527,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Taux Branchement Unitaire\Source Excel">
+    design-time-name="Package\Taux Branchement Unitaire\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

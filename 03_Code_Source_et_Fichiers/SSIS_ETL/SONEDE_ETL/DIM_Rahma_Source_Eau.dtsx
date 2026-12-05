@@ -11,36 +11,10 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="DIM_Rahma_Source_Eau"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{873C72F9-D0C9-4538-9CA7-5EF44D5532EB}">
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{2DE70966-C6A1-4C04-A6D1-37C96FCCF4E7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{0DF7F1AC-8B39-49D8-80BC-798F55BAB0C1}"
-      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-DIM_Rahma_Source_Eau-{0DF7F1AC-8B39-49D8-80BC-798F55BAB0C1}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SONEDE_DW]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{5A1D629A-3DE0-4B24-BE2D-366A73A8F481}"
-      DTS:ObjectName="localhost\SQLEXPRESS.SONEDE_DW">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-DIM_Rahma_Source_Eau-{5A1D629A-3DE0-4B24-BE2D-366A73A8F481}localhost\SQLEXPRESS.SONEDE_DW;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-  </DTS:ConnectionManagers>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
@@ -443,8 +417,8 @@ WHERE Source_Eau IS NOT NULL AND LTRIM(RTRIM(Source_Eau)) &lt;&gt; '';</property
               <connections>
                 <connection
                   refId="Package\DFT - Chargement Dim_Source_Eau\Source OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerID="{73ACEB0E-3C1A-4C92-BE55-38CCE56AD79D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SA_SONEDE]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -615,8 +589,8 @@ WHERE Source_Eau IS NOT NULL AND LTRIM(RTRIM(Source_Eau)) &lt;&gt; '';</property
       </DTS:EventHandlers>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{0DF7F1AC-8B39-49D8-80BC-798F55BAB0C1}"
-          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @Status = 'SUCCESS', @Read = ?, @Loaded = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          SQLTask:Connection="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Log_End @LogID = ?, @RowsRead = ?, @RowsInserted = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
             SQLTask:DtsVariableName="User::LogID"
@@ -651,7 +625,7 @@ WHERE Source_Eau IS NOT NULL AND LTRIM(RTRIM(Source_Eau)) &lt;&gt; '';</property
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{0DF7F1AC-8B39-49D8-80BC-798F55BAB0C1}"
+          SQLTask:Connection="{C62CCA62-93F2-4463-8C92-25797BC2A0CA}"
           SQLTask:SqlStatementSource="EXEC dbo.usp_Log_Start @Package = ?, @LogID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -753,15 +727,15 @@ WHERE Source_Eau IS NOT NULL AND LTRIM(RTRIM(Source_Eau)) &lt;&gt; '';</property
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="248.8,41.6"
+          Size="248.666666666667,41.3333333333334"
           Id="Package\DFT - Chargement Dim_Source_Eau"
           TopLeft="133.571428855767,116.235294015762" />
         <NodeLayout
-          Size="145.6,41.6"
+          Size="145.333333333334,41.3333333333334"
           Id="Package\SQL - Log End"
           TopLeft="84.2857143374122,198.305882320767" />
         <NodeLayout
-          Size="150.4,41.6"
+          Size="150.666666666667,41.3333333333334"
           Id="Package\SQL - Log Start"
           TopLeft="56.4285714209688,11.0588235723106" />
         <EdgeLayout
@@ -853,19 +827,19 @@ WHERE Source_Eau IS NOT NULL AND LTRIM(RTRIM(Source_Eau)) &lt;&gt; '';</property
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="149.6,41.6"
+          Size="149.333333333334,41.3333333333334"
           Id="Package\DFT - Chargement Dim_Source_Eau\Source OLE DB"
           TopLeft="157.142857477373,34.4117646757191" />
         <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\DFT - Chargement Dim_Source_Eau\Nombre de lignes"
           TopLeft="62.8571429909493,230.941176268159" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Chargement Dim_Source_Eau\Destination OLE DB"
           TopLeft="247.857143384766,280.011764493399" />
         <NodeLayout
-          Size="127.2,41.6"
+          Size="127.333333333334,41.3333333333334"
           Id="Package\DFT - Chargement Dim_Source_Eau\Recherche"
           TopLeft="191.428571836073,155.99999986326" />
         <EdgeLayout

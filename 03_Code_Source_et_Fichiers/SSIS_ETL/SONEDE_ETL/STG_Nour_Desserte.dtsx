@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Nour_Desserte"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{E7DCD4F2-0757-4099-B179-487AA2AC1363}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{8AE4B5CB-4611-4E82-B33B-6BD77B1923EF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -450,53 +450,53 @@
                       cachedName="Gouvernorat_Unicode"
                       externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
                       lineageId="Package\Tâche de flux de données\Conversion de données.Outputs[Sortie de conversion de données].Columns[Gouvernorat_Unicode]" />
-                    <inputColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Population_Unicode]"
-                      cachedDataType="wstr"
-                      cachedLength="100"
-                      cachedName="Population_Unicode"
-                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Population]"
-                      lineageId="Package\Tâche de flux de données\Conversion de données.Outputs[Sortie de conversion de données].Columns[Population_Unicode]" />
-                    <inputColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Desserte_Unicode]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="Desserte_Unicode"
-                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Desserte_Milliers_Habitants]"
-                      lineageId="Package\Tâche de flux de données\Conversion de données.Outputs[Sortie de conversion de données].Columns[Desserte_Unicode]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="wstr"
-                      length="20"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
                       name="Annee" />
                     <externalMetadataColumn
                       refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
-                      dataType="wstr"
-                      length="100"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
                       name="Gouvernorat" />
                     <externalMetadataColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Population]"
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_ de_ la_ population]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Type_ de_ la_ population" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Desserte_en_eau _milliers_ d'habitants]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Desserte_en_eau _milliers_ d'habitants" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee_Unicode]"
+                      dataType="wstr"
+                      length="20"
+                      name="Annee_Unicode" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat_Unicode]"
                       dataType="wstr"
                       length="100"
-                      name="Type_Population" />
+                      name="Gouvernorat_Unicode" />
                     <externalMetadataColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Desserte_Milliers_Habitants]"
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Population_Unicode]"
+                      dataType="wstr"
+                      length="100"
+                      name="Population_Unicode" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Desserte_Unicode]"
                       dataType="wstr"
                       length="50"
-                      name="Desserte_Milliers_Habitants" />
-                    <externalMetadataColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
-                      dataType="wstr"
-                      length="200"
-                      name="Source_File" />
-                    <externalMetadataColumn
-                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
-                      dataType="dbTimeStamp2"
-                      name="Load_Date"
-                      scale="7" />
+                      name="Desserte_Unicode" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -880,21 +880,21 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="200,41.6"
-          Id="Package\Tâche de flux de données"
-          TopLeft="76.4285715486931,288.294117394358" />
-        <NodeLayout
-          Size="172,41.6"
+          Size="172,41.3333333333334"
           Id="Package\SQL - Journal début"
           TopLeft="45.0000000957932,129.894117622258" />
         <NodeLayout
-          Size="159.2,41.6"
+          Size="156.666666666667,41.3333333333334"
+          Id="Package\SQL - Journal fin"
+          TopLeft="96.4285716338425,364.447058771247" />
+        <NodeLayout
+          Size="159.333333333334,41.3333333333334"
           Id="Package\SQL_Vider_Tarifs"
           TopLeft="83.5714287493302,219.258823515336" />
         <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\SQL - Journal fin"
-          TopLeft="96.4285716338425,364.447058771247" />
+          Size="200,41.3333333333334"
+          Id="Package\Tâche de flux de données"
+          TopLeft="76.4285715486931,288.294117394358" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="131.000000095793,171.494117622258">
@@ -988,25 +988,41 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package.EventHandlers[OnError]\SQL_Journal_Echec"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\Tâche de flux de données">
     <LayoutInfo>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="178.4,41.6"
+          Size="178.666666666667,41.3333333333334"
           Id="Package\Tâche de flux de données\Source du fichier plat"
           TopLeft="105.000000223517,28.2941176222579" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\Tâche de flux de données\Destination OLE DB"
           TopLeft="102.142857360292,252.352940955274" />
         <NodeLayout
-          Size="188,41.6"
+          Size="170.666666666667,41.3333333333334"
+          Id="Package\Tâche de flux de données\Nombre de lignes 1"
+          TopLeft="105.714285939323,198.717646973696" />
+        <NodeLayout
+          Size="188,41.3333333333334"
           Id="Package\Tâche de flux de données\Conversion de données"
           TopLeft="101.428571644486,136.117646939511" />
         <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\Tâche de flux de données\Nombre de lignes"
           TopLeft="109.285714518355,81.0588234583605" />
         <EdgeLayout
@@ -1043,44 +1059,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Tâche de flux de données.Paths[Nombre de lignes sortie 1]"
-          TopLeft="109.285714518355,101.858823458361">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-7.85714287386895,55.0588234811505"
-              Start="0,0"
-              End="-15.357142873869,55.0588234811505">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-26.357142873869,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-26.357142873869,0"
-                    Point2="-30.357142873869,0"
-                    Point3="-30.357142873869,4" />
-                  <mssgle:LineSegment
-                    End="-30.357142873869,51.0588234811505" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-30.357142873869,51.0588234811505"
-                    Point2="-30.357142873869,55.0588234811505"
-                    Point3="-26.357142873869,55.0588234811505" />
-                  <mssgle:LineSegment
-                    End="-15.357142873869,55.0588234811505" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Tâche de flux de données\Nombre de lignes 1"
-          TopLeft="105.714285939323,198.717646973696" />
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de conversion de données]"
           TopLeft="289.428571644486,156.917646939511">
@@ -1149,6 +1127,40 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Nombre de lignes sortie 1]"
+          TopLeft="109.285714518355,101.858823458361">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-7.85714287386895,55.0588234811505"
+              Start="0,0"
+              End="-15.357142873869,55.0588234811505">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-26.357142873869,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.357142873869,0"
+                    Point2="-30.357142873869,0"
+                    Point3="-30.357142873869,4" />
+                  <mssgle:LineSegment
+                    End="-30.357142873869,51.0588234811505" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.357142873869,51.0588234811505"
+                    Point2="-30.357142873869,55.0588234811505"
+                    Point3="-26.357142873869,55.0588234811505" />
+                  <mssgle:LineSegment
+                    End="-15.357142873869,55.0588234811505" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -1165,17 +1177,5 @@
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package.EventHandlers[OnError]\SQL_Journal_Echec"
-          TopLeft="60,60" />
-      </GraphLayout>
-    </LayoutInfo>
-  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

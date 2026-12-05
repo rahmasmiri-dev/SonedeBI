@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Wael_Conso_Par_Usage"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{07B5701D-F27F-48E2-BB7E-F8123F588FD9}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{D646E421-9748-42FF-9127-AB6FD2B3BBD5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -184,13 +184,6 @@
                       externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
                       lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Année]" />
                     <inputColumn
-                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Usage]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Usage"
-                      externalMetadataColumnId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
-                      lineageId="Package\DFT - Load Conso Par Usage\Source Excel.Outputs[Sortie de source Excel].Columns[Usage]" />
-                    <inputColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Domestique-branché]"
                       cachedDataType="r8"
                       cachedName="Domestique-branché"
@@ -219,49 +212,69 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="20"
                       name="Annee" />
                     <externalMetadataColumn
-                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District]"
-                      dataType="wstr"
-                      length="100"
-                      name="District" />
-                    <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_District]"
-                      dataType="i4"
+                      dataType="wstr"
+                      length="20"
                       name="Code_District" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Branche]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Domestique_Branche" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Domestique_Non_Branche]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Domestique_Non_Branche" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Commerce]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Commerce" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Administration]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Administration" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Municipal]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Municipal" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Industrie]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Industrie" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Tourisme]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Tourisme" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Divers]"
-                      dataType="r8"
+                      dataType="wstr"
+                      length="60"
                       name="Divers" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[District_Brut]"
+                      dataType="wstr"
+                      length="200"
+                      name="District_Brut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_File]"
+                      dataType="wstr"
+                      length="200"
+                      name="Source_File" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Conso Par Usage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Load_Date]"
+                      dataType="dbTimeStamp2"
+                      name="Load_Date"
+                      scale="7" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -847,11 +860,19 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="213.6,41.6"
+          Size="213.333333333334,41.3333333333334"
           Id="Package\DFT - Load Conso Par Usage"
           TopLeft="280.714286311853,119.294117542493" />
         <NodeLayout
-          Size="181.6,41.6"
+          Size="172,41.3333333333334"
+          Id="Package\SQL - Journal debut"
+          TopLeft="40.0000000851495,123.117646950906" />
+        <NodeLayout
+          Size="156.666666666667,41.3333333333334"
+          Id="Package\SQL - Journal fin"
+          TopLeft="227.857143342191,202.447058657296" />
+        <NodeLayout
+          Size="181.333333333334,41.3333333333334"
           Id="Package\SQL - Truncate Usage"
           TopLeft="206.428571868004,49.705882309372" />
         <EdgeLayout
@@ -888,14 +909,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\SQL - Journal debut"
-          TopLeft="40.0000000851495,123.117646950906" />
-        <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\SQL - Journal fin"
-          TopLeft="227.857143342191,202.447058657296" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="126.000000085149,123.117646950906">
@@ -985,21 +998,21 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="138.4,41.6"
-          Id="Package\DFT - Load Conso Par Usage\Source Excel"
-          TopLeft="383.999994277954,42.9999993592501" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\DFT - Load Conso Par Usage\Destination OLE DB"
-          TopLeft="532.10203552876,184.40335899506" />
-        <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\DFT - Load Conso Par Usage\Nombre de lignes"
           TopLeft="195.918367763998,95.0420167234147" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Load Conso Par Usage\Nombre de lignes 1"
           TopLeft="193.877551433123,170.420167917847" />
+        <NodeLayout
+          Size="170.666666666667,41.3333333333334"
+          Id="Package\DFT - Load Conso Par Usage\Destination OLE DB"
+          TopLeft="532.10203552876,184.40335899506" />
+        <NodeLayout
+          Size="138.666666666667,41.3333333333334"
+          Id="Package\DFT - Load Conso Par Usage\Source Excel"
+          TopLeft="383.999994277954,42.9999993592501" />
         <EdgeLayout
           Id="Package\DFT - Load Conso Par Usage.Paths[Sortie de source Excel]"
           TopLeft="383.999994277954,63.7999993592501">
@@ -1035,28 +1048,6 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\DFT - Load Conso Par Usage.Paths[Nombre de lignes sortie 1]"
-          TopLeft="277.69795959856,136.642016723415">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,33.7781511944324"
-              Start="0,0"
-              End="0,26.2781511944324">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26.2781511944324" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\DFT - Load Conso Par Usage.Paths[Nombre de lignes sortie 11]"
           TopLeft="364.277551433123,191.220167917847">
           <EdgeLayout.Curve>
@@ -1082,6 +1073,28 @@
                     Point3="87.9122420478187,13.9831910772131" />
                   <mssgle:LineSegment
                     End="160.324484095637,13.9831910772131" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Conso Par Usage.Paths[Nombre de lignes sortie 1]"
+          TopLeft="277.69795959856,136.642016723415">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.7781511944324"
+              Start="0,0"
+              End="0,26.2781511944324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.2781511944324" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

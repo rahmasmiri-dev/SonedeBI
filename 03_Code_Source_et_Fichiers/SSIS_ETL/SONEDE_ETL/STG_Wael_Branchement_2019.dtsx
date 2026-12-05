@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="STG_Wael_Branchement_2019"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{AACCD348-52EF-4141-B69A-A5FA1F29CD39}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{B544EB57-3078-4C86-B06E-DA55845E0ED7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -732,19 +732,19 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="222.4,41.6"
+          Size="222.666666666667,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019"
           TopLeft="36.2142855880819,152.852941126199" />
         <NodeLayout
-          Size="145.6,41.6"
+          Size="145.333333333334,41.3333333333334"
           Id="Package\SQL - Log End"
           TopLeft="350.714286460864,192.705882184027" />
         <NodeLayout
-          Size="150.4,41.6"
+          Size="150.666666666667,41.3333333333334"
           Id="Package\SQL - Log Start"
           TopLeft="35.5000000638622,5.5" />
         <NodeLayout
-          Size="188,41.6"
+          Size="188,41.3333333333334"
           Id="Package\SQL - Truncate Staging"
           TopLeft="2.64285707291295,73.7352940841324" />
         <EdgeLayout
@@ -870,23 +870,23 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="138.4,41.6"
+          Size="138.666666666667,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019\Source Excel"
           TopLeft="237.142857647672,24.4705882138447" />
         <NodeLayout
-          Size="212,41.6"
+          Size="212,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019\Fractionnement conditionnel"
           TopLeft="342.857143586996,180.470588077105" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019\Nombre de lignes 1"
           TopLeft="412.857143736007,258.470588008735" />
         <NodeLayout
-          Size="160.8,41.6"
+          Size="160.666666666667,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019\Nombre de lignes"
           TopLeft="317.857143533777,116.235294015762" />
         <NodeLayout
-          Size="170.4,41.6"
+          Size="170.666666666667,41.3333333333334"
           Id="Package\DFT - Load Branchement 2019\Destination OLE DB"
           TopLeft="432.857143778582,313.105882115657" />
         <EdgeLayout
