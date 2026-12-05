@@ -421,6 +421,145 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Barrage",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Barrage_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Barrage_SK"
+          },
+          {
+            "name": "Reserve_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Reserve_Mm3"
+          },
+          {
+            "name": "Capacite_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Capacite_Mm3"
+          },
+          {
+            "name": "Taux_Remplissage_Pct",
+            "dataType": "double",
+            "sourceColumn": "Taux_Remplissage_Pct"
+          },
+          {
+            "name": "Apports_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Apports_Mm3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Barrage = Source{[Schema=\"dbo\",Item=\"Fact_Barrage\"]}[Data]",
+                "in",
+                "    dbo_Fact_Barrage"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reserve Totale Barrages (Mm3)",
+            "expression": " SUM(Fact_Barrage[Reserve_Mm3])"
+          },
+          {
+            "name": "Apports Cumules Barrages (Mm3)",
+            "expression": " SUM(Fact_Barrage[Apports_Mm3])"
+          },
+          {
+            "name": "Taux Remplissage Moyen (%)",
+            "expression": " AVERAGE(Fact_Barrage[Taux_Remplissage_Pct])"
+          },
+          {
+            "name": "Taux Remplissage Pondere (%)",
+            "expression": [
+              "",
+              "100 * DIVIDE(",
+              "    SUM(Fact_Barrage[Reserve_Mm3]),",
+              "    SUM(Fact_Barrage[Capacite_Mm3])",
+              ")"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fact_Desserte",
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Milieu_SK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Milieu_SK"
+          },
+          {
+            "name": "Population_Desservie_1000",
+            "dataType": "double",
+            "sourceColumn": "Population_Desservie_1000"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Desserte = Source{[Schema=\"dbo\",Item=\"Fact_Desserte\"]}[Data]",
+                "in",
+                "    dbo_Fact_Desserte"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Population Desservie (1000 hab)",
+            "expression": " SUM(Fact_Desserte[Population_Desservie_1000])"
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +569,218 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "d60f1218-311e-4fe8-a409-47b22164c7eb",
+        "fromTable": "Fact_Barrage",
+        "fromColumn": "Barrage_SK",
+        "toTable": "Dim_Barrage",
+        "toColumn": "Barrage_SK"
+      },
+      {
+        "name": "6a1f3a40-213d-4afd-aaf3-6fa9e89a1dbd",
+        "fromTable": "Fact_Barrage",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "186689f9-ba0e-4be2-902e-a7b3d6e4eebd",
+        "fromTable": "Fact_Desserte",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "73d43472-ac87-49a1-b3bf-449250687caf",
+        "fromTable": "Fact_Desserte",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "5b0dcd93-edcb-4dbe-9b8b-445cec04c105",
+        "fromTable": "Fact_Desserte",
+        "fromColumn": "Milieu_SK",
+        "toTable": "Dim_Milieu",
+        "toColumn": "Milieu_SK"
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Nour_Barrages_Desserte",
+        "tables": [
+          {
+            "name": "Dim_Barrage",
+            "columns": [
+              {
+                "name": "Barrage_SK"
+              },
+              {
+                "name": "Capacite_Max_Mm3"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Nom_Barrage"
+              },
+              {
+                "name": "Territoire_SK"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Milieu",
+            "columns": [
+              {
+                "name": "Milieu"
+              },
+              {
+                "name": "Milieu_SK"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Barrage",
+            "columns": [
+              {
+                "name": "Apports_Mm3"
+              },
+              {
+                "name": "Barrage_SK"
+              },
+              {
+                "name": "Capacite_Mm3"
+              },
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Reserve_Mm3"
+              },
+              {
+                "name": "Taux_Remplissage_Pct"
+              },
+              {
+                "name": "Temps_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Apports Cumules Barrages (Mm3)"
+              },
+              {
+                "name": "Reserve Totale Barrages (Mm3)"
+              },
+              {
+                "name": "Taux Remplissage Moyen (%)"
+              },
+              {
+                "name": "Taux Remplissage Pondere (%)"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Desserte",
+            "columns": [
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Milieu_SK"
+              },
+              {
+                "name": "Population_Desservie_1000"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              }
+            ],
+            "measures": [
+              {
+                "name": "Population Desservie (1000 hab)"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
