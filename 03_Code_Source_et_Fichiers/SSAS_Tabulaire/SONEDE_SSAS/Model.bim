@@ -18,8 +18,6 @@
         },
         "credential": {
           "AuthenticationKind": "ServiceAccount",
-          "kind": "SQL",
-          "path": "localhost\\sqlexpress;SONEDE_DW",
           "EncryptConnection": false
         }
       }
@@ -392,6 +390,7 @@
           {
             "name": "Usage_SK",
             "dataType": "int64",
+            "isHidden": true,
             "sourceColumn": "Usage_SK"
           },
           {
@@ -421,6 +420,93 @@
             }
           }
         ]
+      },
+      {
+        "name": "Fact_Consommation",
+        "isHidden": true,
+        "columns": [
+          {
+            "name": "Fact_ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Fact_ID"
+          },
+          {
+            "name": "Temps_SK",
+            "dataType": "int64",
+            "sourceColumn": "Temps_SK"
+          },
+          {
+            "name": "Territoire_SK",
+            "dataType": "int64",
+            "sourceColumn": "Territoire_SK"
+          },
+          {
+            "name": "Usage_SK",
+            "dataType": "int64",
+            "sourceColumn": "Usage_SK"
+          },
+          {
+            "name": "Volume_Facture_1000m3",
+            "dataType": "double",
+            "sourceColumn": "Volume_Facture_1000m3"
+          },
+          {
+            "name": "Nb_Abonnes",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Abonnes"
+          },
+          {
+            "name": "Conso_Par_Abonne_m3",
+            "dataType": "double",
+            "sourceColumn": "Conso_Par_Abonne_m3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SQLEXPRESS;SONEDE_DW\",",
+                "    dbo_Fact_Consommation = Source{[Schema=\"dbo\",Item=\"Fact_Consommation\"]}[Data]",
+                "in",
+                "    dbo_Fact_Consommation"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Volume Consomme (Mm3)",
+            "expression": " DIVIDE(SUM(Fact_Consommation[Volume_Facture_1000m3]), 1000, 0)"
+          },
+          {
+            "name": "Conso Domestique (Mm3)",
+            "expression": [
+              " CALCULATE([Volume Consomme (Mm3)], CONTAINSSTRING(Dim_Usage[Secteur], \"Domestique\"))",
+              ""
+            ]
+          },
+          {
+            "name": "Conso Industrielle (Mm3)",
+            "expression": " CALCULATE([Volume Consomme (Mm3)], CONTAINSSTRING(Dim_Usage[Secteur], \"Industriel\"))"
+          },
+          {
+            "name": "Conso Moyenne par Abonne (m3)",
+            "expression": " DIVIDE(SUM(Fact_Consommation[Volume_Facture_1000m3]) * 1000, SUM(Fact_Consommation[Nb_Abonnes]), 0)"
+          },
+          {
+            "name": "Evolution Conso YoY (%)",
+            "expression": [
+              " ",
+              "VAR ConsoPrev = CALCULATE([Volume Consomme (Mm3)], SAMEPERIODLASTYEAR(Dim_Temps[Date_Complete]))",
+              "RETURN DIVIDE([Volume Consomme (Mm3)] - ConsoPrev, ConsoPrev, 0)"
+            ]
+          }
+        ]
       }
     ],
     "relationships": [
@@ -430,6 +516,145 @@
         "fromColumn": "Territoire_SK",
         "toTable": "Dim_Territoire",
         "toColumn": "Territoire_SK"
+      },
+      {
+        "name": "50dc8434-a4d1-4984-8484-ac4b9e0de33e",
+        "fromTable": "Fact_Consommation",
+        "fromColumn": "Temps_SK",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_SK"
+      },
+      {
+        "name": "a4309d92-ee9c-440c-8880-f26750381671",
+        "fromTable": "Fact_Consommation",
+        "fromColumn": "Usage_SK",
+        "toTable": "Dim_Usage",
+        "toColumn": "Usage_SK"
+      },
+      {
+        "name": "5c57605e-345f-45b3-b4b4-d2cef4cce59f",
+        "fromTable": "Fact_Consommation",
+        "fromColumn": "Territoire_SK",
+        "toTable": "Dim_Territoire",
+        "toColumn": "Territoire_SK"
+      }
+    ],
+    "perspectives": [
+      {
+        "name": "Persp_Wael_Consommation",
+        "tables": [
+          {
+            "name": "Dim_Temps",
+            "columns": [
+              {
+                "name": "Annee"
+              },
+              {
+                "name": "Date_Complete"
+              },
+              {
+                "name": "Date_Key"
+              },
+              {
+                "name": "Est_Ete"
+              },
+              {
+                "name": "Mois"
+              },
+              {
+                "name": "Nom_Mois"
+              },
+              {
+                "name": "Saison"
+              },
+              {
+                "name": "Semestre"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Trimestre"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Calendrier"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Territoire",
+            "columns": [
+              {
+                "name": "Code_Gouvernorat"
+              },
+              {
+                "name": "District"
+              },
+              {
+                "name": "Gouvernorat"
+              },
+              {
+                "name": "Latitude"
+              },
+              {
+                "name": "Longitude"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Zone"
+              }
+            ],
+            "hierarchies": [
+              {
+                "name": "Géographie"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Usage",
+            "columns": [
+              {
+                "name": "Secteur"
+              },
+              {
+                "name": "Usage_Libelle"
+              },
+              {
+                "name": "Usage_SK"
+              }
+            ]
+          },
+          {
+            "name": "Fact_Consommation",
+            "columns": [
+              {
+                "name": "Conso_Par_Abonne_m3"
+              },
+              {
+                "name": "Fact_ID"
+              },
+              {
+                "name": "Nb_Abonnes"
+              },
+              {
+                "name": "Temps_SK"
+              },
+              {
+                "name": "Territoire_SK"
+              },
+              {
+                "name": "Usage_SK"
+              },
+              {
+                "name": "Volume_Facture_1000m3"
+              }
+            ]
+          }
+        ]
       }
     ],
     "annotations": [
